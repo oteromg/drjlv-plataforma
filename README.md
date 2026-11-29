@@ -6,7 +6,7 @@ Monorepo de la web y la plataforma. Marca madre: **Dr. Juan Luis Vicente**. Rese
 apps/web                 Web pública (Astro, estática). Cloudflare Pages.
 apps/web/functions       API en Cloudflare Pages Functions: /api/lead, /api/contacto, /api/pv, /r/<slug>
 supabase/migrations      Base de datos (contactos, consentimientos, enlaces, clics, test en esquema `salud`)
-packages/design-tokens   Sistema de diseño: jlv-tokens.css, jlv-componentes.css, tokens.json
+packages/design-tokens   Sistema de diseño v2 "Clara": tokens.css, components.css, tokens.json
 scripts/check-design.mjs Control: rechaza colores, fuentes o clases fuera del sistema
 .github/workflows        Build y control del sistema en cada PR
 ```
@@ -68,4 +68,4 @@ Todo lo marcado `PENDIENTE` en `apps/web/src/config/site.ts`:
 
 ## Reglas del sistema de diseño
 
-Ningún color, fuente o radio escrito a mano: todo sale de `var(--…)` y de las clases `jlv-`. Si falta algo, se añade primero al sistema de diseño. `npm run check:design` lo comprueba.
+Sistema v2 "Clara" (29 nov 2026): fondo claro, una sola fuente (Figtree, autoalojada) y el verde vital #4FD1C5 solo como relleno; el texto verde usa `--vital` (#0A6E65). Ningún color, fuente o radio escrito a mano: todo sale de `var(--…)` y de las clases `jlv-`. Si falta algo, se añade primero al sistema de diseño. `npm run check:design` lo comprueba.

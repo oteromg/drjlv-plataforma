@@ -10,7 +10,7 @@ const pilares = [...new Set(lista.map((v) => v.pilar))];
 ---
 <Base title="Contenidos" description="Vídeos gratis del Dr. Juan Luis Vicente sobre la UCI, primeros auxilios, señales de alarma y reserva física.">
   <header class="wrap page-head">
-    <p class="jlv-eyebrow"><b>Contenidos</b> · gratis</p>
+    <p class="jlv-eyebrow">Contenidos · gratis</p>
     <h1 class="h-xl">Lo que más os ha <span class="jlv-em">servido</span></h1>
     <p class="lead">Los vídeos más vistos de cada tema. Cada semana publico uno largo en YouTube y varios cortos en TikTok e Instagram.</p>
   </header>
@@ -20,7 +20,7 @@ const pilares = [...new Set(lista.map((v) => v.pilar))];
       {pilares.map((p) => <button class="jlv-chip" type="button" aria-pressed="false" data-f={p}>{p}</button>)}
     </div>
     <div class="grid grid--2 lib__list">
-      {lista.map((v) => <VideoCard titulo={v.titulo} pilar={v.pilar} vistas={v.vistas} href={site.redes.tiktok} />)}
+      {lista.map((v) => <VideoCard titulo={v.titulo} pilar={v.pilar} vistas={v.vistas} href={site.redes.tiktok} compact />)}
     </div>
     <p class="muted">Sígueme en <a href={site.redes.youtube} target="_blank" rel="noopener">YouTube</a>, <a href={site.redes.tiktok} target="_blank" rel="noopener">TikTok</a> e <a href={site.redes.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
   </section>

@@ -10,7 +10,7 @@ import { preguntas, PUNTUACION_MAX, CONSENTIMIENTOS } from '../data/test';
     <div class="draft"><b>Borrador</b><span>Preguntas y puntos de corte pendientes de validación del doctor antes del lanzamiento del 21 dic.</span></div>
 
     <div class="step" data-step="intro">
-      <p class="jlv-eyebrow"><b>Test de Reserva</b> · gratis</p>
+      <p class="jlv-eyebrow">Test de Reserva · gratis</p>
       <h1 class="h-xl">¿Cuánta <span class="jlv-em">reserva</span> tiene tu cuerpo hoy?</h1>
       <p class="lead">Cinco pruebas sencillas que puedes hacer ahora, en casa y sin material. Al final verás tu resultado y qué hacer con él.</p>
       <ul class="ticks">
@@ -43,7 +43,7 @@ import { preguntas, PUNTUACION_MAX, CONSENTIMIENTOS } from '../data/test';
     ))}
 
     <div class="step res" data-step={String(preguntas.length + 1)} hidden>
-      <p class="jlv-eyebrow"><b>Tu resultado</b></p>
+      <p class="jlv-eyebrow">Tu resultado</p>
       <h1 class="h-l" id="res-title">Tu reserva es <span class="jlv-em" id="res-word">Ajustada</span></h1>
       <div class="jlv-scale">
         <div class="jlv-scale__bands"><div class="jlv-scale__band jlv-scale__band--low"></div><div class="jlv-scale__band jlv-scale__band--mid"></div><div class="jlv-scale__band jlv-scale__band--high"></div><span class="jlv-scale__marker" id="res-marker" style="left:50%"></span></div>
@@ -118,15 +118,15 @@ import { preguntas, PUNTUACION_MAX, CONSENTIMIENTOS } from '../data/test';
   .q legend{padding:0;margin-bottom:0}
   .q__help{margin:0}
   .opts{display:grid;gap:var(--space-3)}
-  .opt{display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font-size:17px;transition:border-color .2s,background .2s}
+  .opt{display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font-size:18px;font-weight:500;transition:border-color .2s,background .2s;box-shadow:var(--shadow-card)}
   .opt:hover{background:var(--panel-2)}
   .opt input{width:22px;height:22px;accent-color:var(--vital);flex:none;margin:0}
-  .opt:has(input:checked){border-color:var(--vital-line);background:var(--vital-soft)}
+  .opt:has(input:checked){border-color:var(--vital);background:var(--brand-soft);box-shadow:none}
   .q__nav{display:flex;justify-content:space-between;gap:var(--space-3);position:sticky;bottom:0;padding-block:var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom,0px));background:var(--bg)}
   .q__nav .jlv-btn--primary{flex:1;max-width:260px}
   .res .jlv-panel--main{padding:var(--space-6)}
   .lead{display:flex;flex-direction:column;gap:var(--space-4)}
-  .lead__t{margin:0;font-family:var(--font-display);font-size:28px;line-height:1.1}
+  .lead__t{margin:0;font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.02em}
   .lead__x{margin:0;color:var(--muted)}
   .lead__row{display:grid;gap:var(--space-4)}
   @media (min-width:640px){.lead__row{grid-template-columns:1fr 1fr}.lead .jlv-btn{align-self:flex-start}}
