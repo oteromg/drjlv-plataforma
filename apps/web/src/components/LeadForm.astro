@@ -1,0 +1,51 @@
+---
+// Alta en la lista (Brevo en fase 3). Sin endpoint configurado, muestra el estado de éxito sin enviar nada.
+import { site } from '../config/site';
+interface Props { id: string; interes: string; boton?: string; titulo?: string; texto?: string; compact?: boolean }
+const { id, interes, boton = 'Apuntarme', titulo, texto, compact = false } = Astro.props;
+---
+<form class={`lead${compact ? ' lead--compact' : ''}`} id={id} data-endpoint={site.formularios.lista} data-interes={interes} novalidate>
+  {titulo && <p class="lead__t">{titulo}</p>}
+  {texto && <p class="lead__x">{texto}</p>}
+  <div class="lead__row">
+    <div class="jlv-field">
+      <label for={`${id}-nombre`}>Nombre</label>
+      <input class="jlv-input" id={`${id}-nombre`} name="nombre" autocomplete="given-name" placeholder="Carmen" required />
+    </div>
+    <div class="jlv-field">
+      <label for={`${id}-email`}>Email</label>
+      <input class="jlv-input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" required />
+      <span class="jlv-field__hint" id={`${id}-email-hint`}>Solo para enviarte lo que pides. Baja con un clic.</span>
+    </div>
+  </div>
+  <label class="jlv-check"><input type="checkbox" name="consentimiento" id={`${id}-ok`} required /><span>Acepto recibir emails del Dr. Juan Luis Vicente y la <a href="/privacidad">política de privacidad</a>.</span></label>
+  <div class="hp" aria-hidden="true"><label for={`${id}-web`}>No rellenar</label><input id={`${id}-web`} name="web" tabindex="-1" autocomplete="off" /></div>
+  <button class="jlv-btn jlv-btn--primary" type="submit">{boton}</button>
+  <p class="lead__ok" role="status" hidden>Listo. Revisa tu correo: te he enviado un email para confirmar.</p>
+</form>
+<style>
+  .lead{display:flex;flex-direction:column;gap:var(--space-4)}
+  .lead__t{margin:0;font-family:var(--font-display);font-size:28px;line-height:1.1}
+  .lead__x{margin:0;color:var(--muted)}
+  .lead__row{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}
+  @media (min-width:640px){.lead__row{grid-template-columns:repeat(2,minmax(0,1fr))}.lead .jlv-btn{align-self:flex-start}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .lead__ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm);color:var(--ink)}
+</style>
+<script is:inline>
+  (function(){document.querySelectorAll('form.lead').forEach(function(f){if(f.dataset.bound)return;f.dataset.bound='1';
+    f.addEventListener('submit',function(e){e.preventDefault();
+      var em=f.querySelector('input[type=email]'),ok=f.querySelector('input[type=checkbox]'),fld=em.closest('.jlv-field'),hint=fld.querySelector('.jlv-field__hint');
+      var valid=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+      fld.classList.toggle('jlv-field--error',!valid);
+      hint.textContent=valid?'Solo para enviarte lo que pides. Baja con un clic.':'Error: escribe un email con @ y dominio, por ejemplo carmen@correo.es.';
+      if(!valid){em.focus();return}
+      if(!ok.checked){ok.focus();ok.closest('.jlv-check').style.color='var(--critical)';return}
+      var btn=f.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Enviando…';
+      var done=function(){btn.hidden=true;f.querySelector('.lead__ok').hidden=false};
+      var url=f.dataset.endpoint;
+      if(!url){setTimeout(done,500);return}
+      fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:f.nombre.value,email:em.value.trim(),interes:f.dataset.interes,consentimiento:true,ruta:location.pathname,r:window.__r?window.__r():'',web:f.web.value})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');done()})}).catch(function(e){btn.disabled=false;btn.textContent=label;hint.textContent='Error: '+(e&&e.message?e.message:'no se ha podido enviar. Prueba de nuevo en un momento.');fld.classList.add('jlv-field--error')});
+    });});})();
+</script>

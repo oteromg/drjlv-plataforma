@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Callout from '../components/Callout.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site';
+const servicios = [
+  { id: 'prequirurgica', t: 'Valoración prequirúrgica', min: '45 min', precio: '49 €', para: 'Si te vas a operar y quieres saber cómo llegar a la cirugía en mejor forma.', puntos: ['Repaso de tu situación física', 'Pruebas funcionales guiadas', 'Recomendaciones por escrito'], href: site.reservas.prequirurgica, main: true },
+  { id: 'familiar', t: 'Valoración familiar UCI', min: '15 min', precio: '15 €', para: 'Si tienes a alguien en la UCI y necesitas entender qué está pasando.', puntos: ['Dudas sobre el ingreso', 'Qué preguntar al equipo', 'Orientación, no segunda opinión'], href: site.reservas.familiarUci },
+];
+---
+<Base title="Consultas" description="Videollamadas con el Dr. Juan Luis Vicente: valoración prequirúrgica y valoración familiar UCI." cta={{ href: '#prequirurgica', label: 'Reservar llamada', note: 'Por videollamada' }}>
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow"><b>Consultas</b> · por videollamada</p>
+    <h1 class="h-xl">Hablemos de tu caso, <span class="jlv-em">cara a cara</span></h1>
+    <p class="lead">Plazas limitadas: atiendo estas llamadas fuera de mis guardias. Eliges día y hora en el calendario.</p>
+  </header>
+  <section class="wrap grid grid--2">
+    {servicios.map((s) => (
+      <article class={`jlv-product${s.main ? ' jlv-product--main' : ''}`} id={s.id}>
+        <div class="row"><span class="jlv-badge"><Icon name="clock" size={14} /> {s.min}</span><span class="jlv-badge">Videollamada</span></div>
+        <h2 class="h-s">{s.t}</h2>
+        <p class="jlv-product__for">{s.para}</p>
+        <ul>{s.puntos.map((p) => <li>{p}</li>)}</ul>
+        <p class="fee"><span>Honorarios</span><span class="mono">{s.precio}</span></p>
+        <a class={`jlv-btn ${s.main ? 'jlv-btn--primary' : 'jlv-btn--secondary'}`} href={s.href}><Icon name="calendar" size={20} /> Reservar llamada</a>
+      </article>
+    ))}
+  </section>
+  <section class="sec" id="prehab">
+    <div class="wrap grid grid--2 prehab">
+      <div class="stack">
+        <p class="jlv-eyebrow"><b>Marzo 2027</b></p>
+        <div class="jlv-endorse"><span class="jlv-endorse__product">Prehabilitación antes de operarte</span><span class="jlv-endorse__by">del Dr. Juan Luis Vicente</span></div>
+        <p class="lead">Valoración individual, plan de seis semanas y dos revisiones para llegar a la cirugía con más margen.</p>
+        <Callout>La prehabilitación complementa la preparación de tu cirujano y tu anestesista. No la sustituye.</Callout>
+      </div>
+      <div class="jlv-panel jlv-panel--main box">
+        <LeadForm id="lista-prehab" interes="prehab" titulo="Avísame cuando abra" boton="Avisarme" compact />
+      </div>
+    </div>
+  </section>
+  <section class="wrap narrow">
+    <Callout level="urgencia">Estas consultas no son para urgencias. Si hay una urgencia, llama al 112.</Callout>
+  </section>
+</Base>
+<style>
+  .row{display:flex;gap:var(--space-2);flex-wrap:wrap}
+  .jlv-badge .ic{width:14px;height:14px}
+  .jlv-product h2{margin:0}
+  .jlv-product ul{flex:1}
+  .fee{margin:0;display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--space-3);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .fee .mono{font-size:17px;color:var(--ink)}
+  .stack{display:flex;flex-direction:column;gap:var(--space-4);align-items:flex-start}
+  .stack .jlv-eyebrow{margin:0}
+  .prehab{align-items:center;gap:var(--space-8)}
+  .box{padding:var(--space-6)}
+</style>

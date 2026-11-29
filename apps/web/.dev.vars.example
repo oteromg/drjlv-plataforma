@@ -1,0 +1,10 @@
+# Copia a .dev.vars para probar en local con `npx wrangler pages dev dist`. En Cloudflare Pages van como variables cifradas.
+SUPABASE_URL=https://<ref>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=
+BREVO_API_KEY=
+BREVO_LIST_ID=
+BREVO_DOI_TEMPLATE_ID=
+BREVO_INFORME_TEMPLATE_ID=
+SENDER_EMAIL=hola@<dominio>
+NOTIFY_EMAIL=
+SITE_URL=https://<dominio>

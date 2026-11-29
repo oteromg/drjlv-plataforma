@@ -1,0 +1,13 @@
+---
+// Retrato del doctor en WebP con respaldo JPG. Guía de fotografía: luz fría, fondo clínico real, ligeramente desaturado.
+interface Props { kind?: 'cuadrado' | 'retrato'; alt?: string; sizes?: string; eager?: boolean; class?: string }
+const { kind = 'cuadrado', alt = 'El Dr. Juan Luis Vicente, con pijama de UCI y fonendoscopio, en una unidad de cuidados intensivos', sizes = '(min-width: 1024px) 560px, 100vw', eager = false, class: cls = '' } = Astro.props;
+const set = kind === 'cuadrado'
+  ? { w: [480, 800, 1200], base: '/img/dr-jlv-', fallback: '/img/dr-jlv-800.jpg', wh: [1200, 1200] }
+  : { w: [640, 960], base: '/img/dr-jlv-retrato-', fallback: '/img/dr-jlv-retrato-640.jpg', wh: [960, 1200] };
+const srcset = (ext: string) => set.w.map((w) => `${set.base}${w}.${ext} ${w}w`).join(', ');
+---
+<picture class={cls}>
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img src={set.fallback} srcset={srcset('jpg')} sizes={sizes} alt={alt} width={set.wh[0]} height={set.wh[1]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+</picture>

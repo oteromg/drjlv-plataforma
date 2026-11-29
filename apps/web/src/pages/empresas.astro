@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Callout from '../components/Callout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+---
+<Base title="Empresas y prensa" description="Talleres de RCP para empresas y colegios, colaboraciones con marcas y prensa." cta={{ href: '#contacto', label: 'Escribirme', note: 'Respuesta en 48 h' }}>
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow"><b>Empresas y prensa</b></p>
+    <h1 class="h-xl">Llevo la UCI a tu equipo, tu colegio o tu <span class="jlv-em">medio</span></h1>
+    <p class="lead">Formación práctica en primeros auxilios, colaboraciones responsables y divulgación con rigor.</p>
+  </header>
+  <section class="wrap grid grid--3">
+    <div class="jlv-panel card"><Icon name="heart-pulse" size={24} /><h2 class="h-s">Talleres de RCP</h2><p>Para empresas y colegios. RCP, desfibrilador, atragantamiento y hemorragias, con práctica en maniquí.</p></div>
+    <div class="jlv-panel card"><Icon name="users" size={24} /><h2 class="h-s">Marcas</h2><p>Solo productos que uso o recomendaría: desfibriladores, botiquines, seguros, material de fuerza. Nunca suplementos ni fármacos.</p></div>
+    <div class="jlv-panel card"><Icon name="file-text" size={24} /><h2 class="h-s">Prensa</h2><p>Entrevistas y divulgación sobre UCI, músculo y primeros auxilios. Infobae, septiembre de 2026.</p></div>
+  </section>
+  <section class="sec" id="contacto">
+    <div class="wrap narrow">
+      <form class="jlv-panel contact" id="form-contacto" novalidate data-endpoint={site.formularios.contacto}>
+        <h2 class="h-m">Cuéntame qué necesitas</h2>
+        <div class="grid grid--2">
+          <div class="jlv-field"><label for="c-nombre">Nombre y apellidos</label><input class="jlv-input" id="c-nombre" name="nombre" autocomplete="name" required /></div>
+          <div class="jlv-field"><label for="c-email">Email</label><input class="jlv-input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required /><span class="jlv-field__hint">Te respondo en 48 horas laborables.</span></div>
+          <div class="jlv-field"><label for="c-org">Empresa o medio</label><input class="jlv-input" id="c-org" name="organizacion" autocomplete="organization" /></div>
+          <div class="jlv-field"><label for="c-tipo">Motivo</label><select class="jlv-input" id="c-tipo" name="motivo"><option>Taller de RCP</option><option>Colaboración con marca</option><option>Prensa</option><option>Otro</option></select></div>
+        </div>
+        <div class="jlv-field"><label for="c-msg">Mensaje</label><textarea class="jlv-input" id="c-msg" name="mensaje" rows="5" placeholder="Número de personas, fechas, ciudad…"></textarea></div>
+        <label class="jlv-check"><input type="checkbox" id="c-ok" required /><span>He leído la <a href="/privacidad">política de privacidad</a>.</span></label>
+        <div class="hp" aria-hidden="true"><label for="c-web">No rellenar</label><input id="c-web" name="web" tabindex="-1" autocomplete="off" /></div>
+        <button class="jlv-btn jlv-btn--primary" type="submit">Enviar mensaje</button>
+        <p class="ok" role="status" hidden>Mensaje enviado. Te respondo en 48 horas laborables.</p>
+      </form>
+      <p class="muted alt">¿Prefieres el correo? <span class="mono">{site.email}</span></p>
+      <Callout>No atiendo consultas médicas por este formulario. Para tu caso, reserva una <a href="/consultas">consulta</a>. Si es urgente, llama al 112.</Callout>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+(function(){var f=document.getElementById('form-contacto');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+var bad=null;['c-nombre','c-email'].forEach(function(id){var i=document.getElementById(id),fl=i.closest('.jlv-field'),v=id==='c-email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()):i.value.trim().length>1;fl.classList.toggle('jlv-field--error',!v);if(!v&&!bad)bad=i});
+if(bad){bad.focus();return}var ok=document.getElementById('c-ok');if(!ok.checked){ok.focus();return}
+var b=f.querySelector('button[type=submit]'),label=b.textContent;b.disabled=true;b.textContent='Enviando…';var done=function(){b.hidden=true;f.querySelector('.ok').hidden=false};
+if(!f.dataset.endpoint){setTimeout(done,500);return}
+var v=function(id){return document.getElementById(id).value};
+fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:v('c-nombre'),email:v('c-email').trim(),organizacion:v('c-org'),motivo:v('c-tipo'),mensaje:v('c-msg'),consentimiento:true,r:window.__r?window.__r():'',web:v('c-web')})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');done()})})
+.catch(function(e){b.disabled=false;b.textContent=label;var h=f.querySelector('#c-email').closest('.jlv-field').querySelector('.jlv-field__hint');h.textContent='Error: '+(e&&e.message?e.message:'no se ha podido enviar.');})})})();
+</script>
+<style>
+  .card{display:flex;flex-direction:column;gap:var(--space-3)}.card .ic{color:var(--vital)}.card p{font-size:15px}
+  .contact{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6)}
+  @media (min-width:640px){.contact{padding:var(--space-12)}.contact .jlv-btn{align-self:flex-start}}
+  textarea.jlv-input{padding-block:12px;min-height:120px;resize:vertical}
+  select.jlv-input{appearance:auto}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm)}
+  .alt{margin:var(--space-6) 0}
+</style>

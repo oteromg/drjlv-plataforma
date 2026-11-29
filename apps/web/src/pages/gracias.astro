@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Suscripción confirmada" cta={false}>
+  <section class="wrap narrow page-head">
+    <p class="jlv-eyebrow"><b>Confirmado</b></p>
+    <h1 class="h-xl">Ya estás <span class="jlv-em">dentro</span></h1>
+    <p class="lead">Gracias por confirmar tu email. La próxima carta desde la UCI llegará a tu correo. Mientras tanto, puedes empezar por aquí.</p>
+    <div class="actions actions--stack">
+      <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test <Icon name="arrow-right" size={20} /></a>
+      <a class="jlv-btn jlv-btn--secondary" href="/contenidos">Ver los contenidos</a>
+    </div>
+  </section>
+</Base>

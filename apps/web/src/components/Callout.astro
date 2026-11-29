@@ -1,0 +1,7 @@
+---
+interface Props { level?: 'nota' | 'alarma' | 'urgencia' }
+const { level = 'nota' } = Astro.props;
+const mod = { nota: '', alarma: ' jlv-callout--alarm', urgencia: ' jlv-callout--critical' }[level];
+const mark = { nota: 'Nota', alarma: 'Alarma', urgencia: 'Urgencia' }[level];
+---
+<div class={`jlv-callout${mod}`} role="note"><span class="jlv-callout__mark">{mark}</span><p><slot /></p></div>

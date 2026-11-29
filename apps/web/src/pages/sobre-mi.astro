@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Thesis from '../components/Thesis.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../config/site';
+---
+<Base title="Sobre mí" description="Juan Luis Vicente, médico intensivista y doctor en Biomedicina. Por qué divulgo sobre la UCI y la reserva física.">
+  <header class="wrap page-head about">
+    <div class="about__copy">
+      <p class="jlv-eyebrow"><b>Sobre mí</b></p>
+      <h1 class="h-xl">Trabajo donde se ve quién tiene <span class="jlv-em">reserva</span></h1>
+      <p class="lead">Soy Juan Luis Vicente, médico intensivista. En la UCI he aprendido que la edad no lo decide todo: decide el margen con el que llegas.</p>
+    </div>
+    <div class="about__photo"><Photo kind="retrato" eager sizes="(min-width: 900px) 420px, 100vw" /></div>
+  </header>
+  <section class="wrap prose">
+    <div class="draft"><b>Borrador</b><span>Texto para que el doctor lo revise y lo cuente con sus palabras.</span></div>
+    <h2>Por qué cuento lo que pasa en la UCI</h2>
+    <p>Cada semana veo a pacientes de la misma edad evolucionar de forma muy distinta. Muchas veces la diferencia está en algo que se puede trabajar antes: la fuerza, el músculo, la preparación.</p>
+    <p>También veo a familias que esperan horas sin entender qué pasa. Por eso empecé a explicarlo en vídeo, en abril de 2026. Hoy más de 79.000 personas siguen esos vídeos.</p>
+    <h2>Qué encontrarás aquí</h2>
+    <ul>
+      <li>El Test de Reserva, para saber cuánto margen tienes hoy.</li>
+      <li>Guías y cursos para familias: la UCI por dentro y primeros auxilios.</li>
+      <li>Programas para ganar fuerza y llegar mejor a una cirugía.</li>
+    </ul>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="jlv-readouts creds">
+        <div class="jlv-readout"><span class="jlv-readout__k">Especialidad</span><span class="jlv-readout__v">UCI</span><span class="jlv-readout__s">Medicina Intensiva</span></div>
+        <div class="jlv-readout"><span class="jlv-readout__k">Doctorado</span><span class="jlv-readout__v">PhD</span><span class="jlv-readout__s">en Biomedicina</span></div>
+        <div class="jlv-readout"><span class="jlv-readout__k">Comunidad</span><span class="jlv-readout__v">79.600</span><span class="jlv-readout__s">en TikTok e Instagram</span></div>
+        <div class="jlv-readout"><span class="jlv-readout__k">Prensa</span><span class="jlv-readout__v">Infobae</span><span class="jlv-readout__s">entrevistas, sep 2026</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap"><Thesis>Prefiero que me conozcas por un vídeo en tu casa que por primera vez en una UCI.</Thesis></section>
+  <section class="sec">
+    <div class="wrap actions actions--stack">
+      <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test <Icon name="arrow-right" size={20} /></a>
+      <a class="jlv-btn jlv-btn--secondary" href={site.redes.youtube} target="_blank" rel="noopener">Ver mi canal de YouTube</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .about{display:grid;gap:var(--space-8);align-items:end}
+  .about__copy{display:flex;flex-direction:column;gap:var(--space-4)}
+  .about__copy .jlv-eyebrow{margin:0}
+  @media (min-width:900px){.about{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}}
+  @media (max-width:899px){.about__photo{order:-1}}
+  .about__photo{display:block;max-width:100%;border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden}
+  .about__photo :global(img){width:100%;height:auto;display:block}
+  @media (min-width:1024px){.creds{grid-template-columns:repeat(4,minmax(0,1fr))}.creds .jlv-readout{border-bottom:0}.creds .jlv-readout:nth-child(2n){border-right:1px solid var(--line)}.creds .jlv-readout:last-child{border-right:0}}
+  .prose .draft{margin-bottom:var(--space-6)}
+</style>

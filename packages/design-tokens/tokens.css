@@ -1,0 +1,100 @@
+/* Dr. Juan Luis Vicente — generated from tokens.json */
+:root, [data-theme="monitor"] {
+  --bg: #0A1119;
+  --panel: #101924;
+  --panel-2: #152131;
+  --screen: #0B141E;
+  --grid: rgba(79,209,197,0.06);
+  --line: #22303F;
+  --ink: #E9EEF3;
+  --muted: #97A7B8;
+  --faint: #62748A;
+  --vital: #4FD1C5;
+  --on-vital: #0A1119;
+  --vital-deep: #12403D;
+  --vital-soft: rgba(79,209,197,0.10);
+  --vital-line: rgba(79,209,197,0.40);
+  --amber: #F2A65A;
+  --on-amber: #0A1119;
+  --critical: #E06A6A;
+  --serious: #EC835A;
+  --warning: #FAB219;
+  --ok: #4FD1C5;
+  --net-tiktok: #4FD1C5;
+  --net-instagram: #E58BB0;
+  --net-youtube: #F07A6A;
+  --net-linkedin: #7FB2F0;
+  --net-email: #B9A6F5;
+  --logo-tile: #12403D;
+  --logo-beat: #4FD1C5;
+  --focus: #4FD1C5;
+  --shadow-monitor: 0 30px 80px -40px rgba(0,0,0,0.8);
+  --shadow-inset: inset 0 0 0 1px #22303F;
+}
+[data-theme="papel"] {
+  --bg: #F4F7F8;
+  --panel: #FFFFFF;
+  --panel-2: #E8EFF1;
+  --screen: #EEF4F5;
+  --grid: rgba(11,113,104,0.08);
+  --line: #D0DBE0;
+  --ink: #0E1A24;
+  --muted: #4A5C6C;
+  --faint: #5E7083;
+  --vital: #0B7168;
+  --on-vital: #FFFFFF;
+  --vital-deep: #CFECE8;
+  --vital-soft: rgba(11,113,104,0.08);
+  --vital-line: rgba(11,113,104,0.40);
+  --amber: #A8520E;
+  --on-amber: #FFFFFF;
+  --critical: #B02A2A;
+  --serious: #A9461C;
+  --warning: #8A5B00;
+  --ok: #0B7168;
+  --net-tiktok: #0B7168;
+  --net-instagram: #A8336A;
+  --net-youtube: #B8332A;
+  --net-linkedin: #2A5FAE;
+  --net-email: #5A43BF;
+  --logo-tile: #0E1A24;
+  --logo-beat: #4FD1C5;
+  --focus: #0B7168;
+  --shadow-monitor: 0 24px 60px -36px rgba(14,26,36,0.28);
+  --shadow-inset: inset 0 0 0 1px #D0DBE0;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-22: 88px;
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+.display-xl { font-family: var(--font-display); font-size: 80px; line-height: 1.02; font-weight: 400; letter-spacing: -0.01em; }
+.display-l { font-family: var(--font-display); font-size: 46px; line-height: 1.08; font-weight: 400; }
+.display-m { font-family: var(--font-display); font-size: 31px; line-height: 1.25; font-weight: 400; }
+.display-s { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-weight: 400; }
+.title { font-family: var(--font-body); font-size: 17px; line-height: 1.35; font-weight: 600; }
+.lead { font-family: var(--font-body); font-size: 20px; line-height: 1.55; font-weight: 400; }
+.body { font-family: var(--font-body); font-size: 16px; line-height: 1.6; font-weight: 400; }
+.body-l { font-family: var(--font-body); font-size: 18px; line-height: 1.65; font-weight: 400; }
+.body-s { font-family: var(--font-body); font-size: 14.5px; line-height: 1.55; font-weight: 400; }
+.caption { font-family: var(--font-body); font-size: 13px; line-height: 1.5; font-weight: 400; }
+.button { font-family: var(--font-body); font-size: 15px; line-height: 1; font-weight: 600; }
+.readout { font-family: var(--font-mono); font-size: 32px; line-height: 1.1; font-weight: 500; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; font-weight: 400; letter-spacing: 0.14em; }
+.label { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.4; font-weight: 500; letter-spacing: 0.12em; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; font-weight: 400; }

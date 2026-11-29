@@ -1,0 +1,12 @@
+---
+// Iconos Lucide (trazo 1,5 px, 20 o 24 px) leídos en build. Sistema de diseño: Iconografía.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+interface Props { name: string; size?: number; label?: string; class?: string }
+const { name, size = 20, label, class: cls = '' } = Astro.props;
+const require = createRequire(import.meta.url);
+const file = require.resolve(`lucide-static/icons/${name}.svg`);
+const raw = readFileSync(file, 'utf8');
+const inner = raw.slice(raw.indexOf('>', raw.indexOf('<svg')) + 1, raw.lastIndexOf('</svg>'));
+---
+<svg class={`ic ${cls}`} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />

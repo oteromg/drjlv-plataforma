@@ -1,0 +1,17 @@
+---
+// Cabecera de sección. `num` solo cuando las secciones son una secuencia real; si no, el nombre del pilar.
+interface Props { num?: string; kicker?: string; id?: string }
+const { num, kicker, id } = Astro.props;
+---
+<div class="jlv-sec-head" id={id}>
+  <div class="jlv-sec-num">{num ?? kicker}</div>
+  <div>
+    <h2><slot name="title" /></h2>
+    <p><slot /></p>
+  </div>
+</div>
+<style>
+  .jlv-sec-num{text-transform:uppercase}
+  @media (max-width:720px){.jlv-sec-num{width:auto!important;justify-self:start;padding-right:var(--space-4)}}
+  @media (min-width:721px) and (max-width:1023px){.jlv-sec-head{grid-template-columns:96px minmax(0,1fr)}}
+</style>

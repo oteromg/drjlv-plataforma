@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import LeadForm from '../components/LeadForm.astro';
+import videos from '../data/videos.json';
+import { site } from '../config/site';
+// Biblioteca: de momento los vídeos más vistos de cada tema enlazan al perfil. En fase 3 se conecta con YouTube y los enlaces /r/.
+const lista = videos.filter((v) => v.pilar !== 'Actualidad');
+const pilares = [...new Set(lista.map((v) => v.pilar))];
+---
+<Base title="Contenidos" description="Vídeos gratis del Dr. Juan Luis Vicente sobre la UCI, primeros auxilios, señales de alarma y reserva física.">
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow"><b>Contenidos</b> · gratis</p>
+    <h1 class="h-xl">Lo que más os ha <span class="jlv-em">servido</span></h1>
+    <p class="lead">Los vídeos más vistos de cada tema. Cada semana publico uno largo en YouTube y varios cortos en TikTok e Instagram.</p>
+  </header>
+  <section class="wrap lib">
+    <div class="jlv-chips" role="group" aria-label="Filtrar por tema">
+      <button class="jlv-chip" type="button" aria-pressed="true" data-f="todos">Todos</button>
+      {pilares.map((p) => <button class="jlv-chip" type="button" aria-pressed="false" data-f={p}>{p}</button>)}
+    </div>
+    <div class="grid grid--2 lib__list">
+      {lista.map((v) => <VideoCard titulo={v.titulo} pilar={v.pilar} vistas={v.vistas} href={site.redes.tiktok} />)}
+    </div>
+    <p class="muted">Sígueme en <a href={site.redes.youtube} target="_blank" rel="noopener">YouTube</a>, <a href={site.redes.tiktok} target="_blank" rel="noopener">TikTok</a> e <a href={site.redes.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
+  </section>
+  <section class="sec">
+    <div class="wrap narrow"><div class="jlv-panel jlv-panel--main box"><LeadForm id="lista-contenidos" interes="general" titulo="Una carta a la semana desde la UCI" texto="El vídeo de la semana y lo que hay detrás, en tu correo." boton="Quiero recibirla" /></div></div>
+  </section>
+</Base>
+<script is:inline>
+(function(){var chips=document.querySelectorAll('.lib .jlv-chip'),cards=document.querySelectorAll('.lib__list > *');
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+var f=c.dataset.f;cards.forEach(function(k){k.hidden=!(f==='todos'||k.dataset.pilar===f)})})})})();
+</script>
+<style>
+  .lib{display:flex;flex-direction:column;gap:var(--space-6)}
+  .lib .jlv-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:var(--space-2);margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .lib .jlv-chip{min-height:44px;white-space:nowrap}
+  @media (min-width:768px){.lib .jlv-chips{flex-wrap:wrap;margin-inline:0;padding-inline:0}}
+  .lib .muted{margin:0}
+  .box{padding:var(--space-6)}@media (min-width:640px){.box{padding:var(--space-12)}}
+</style>

@@ -1,0 +1,1 @@
+{ "name": "@drjlv/design-tokens", "version": "1.0.0", "private": true, "files": ["tokens.css","components.css","tokens.json"] }

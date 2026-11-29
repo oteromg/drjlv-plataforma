@@ -1,0 +1,25 @@
+---
+// Barra fija inferior en móvil: la acción principal siempre a un pulgar.
+interface Props { href: string; label: string; note?: string }
+const { href, label, note } = Astro.props;
+---
+<div class="mcta" id="mcta" aria-label="Acción principal">
+  {note && <span class="mcta__note"><span class="jlv-live" aria-hidden="true"></span>{note}</span>}
+  <a class="jlv-btn jlv-btn--primary" href={href}>{label}</a>
+</div>
+<style>
+  .mcta{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
+    padding:var(--space-3) max(16px,env(safe-area-inset-right,0px)) calc(var(--space-3) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mcta__note{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .mcta .jlv-btn{flex:1;max-width:240px}
+  .mcta{transform:translateY(110%);transition:transform .2s}
+  .mcta.is-on{transform:none}
+  :global(.menu-open) .mcta{display:none}
+  @media (min-width:640px){.mcta{display:none}}
+</style>
+<script is:inline>
+  (function(){var m=document.getElementById('mcta');if(!m)return;var on=false;
+  function u(){var v=window.scrollY>480;if(v!==on){on=v;m.classList.toggle('is-on',v)}}
+  window.addEventListener('scroll',u,{passive:true});u();})();
+</script>

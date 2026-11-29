@@ -1,0 +1,27 @@
+---
+// Logo aprobado (28 nov 2026): La V vital. Componente jlv-logo del sistema de diseño.
+// full: escritorio y pie · sm: cabecera móvil y barras estrechas · mark: solo símbolo.
+interface Props { variant?: 'full' | 'sm' | 'mark' | 'responsive'; href?: string }
+const { variant = 'full', href = '/' } = Astro.props;
+---
+<a class={`jlv-logo logo logo--${variant}${variant === 'sm' ? ' jlv-logo--sm' : ''}`} href={href} aria-label="Dr. Juan Luis Vicente, inicio">
+  <svg class="jlv-logo__mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="jlv-logo__tile" width="64" height="64" rx="15" /><polyline class="jlv-logo__beat" points="8,31 18,31 27,47 37,15 43,31 56,31" /></svg>
+  {variant !== 'mark' && (
+    <span class="jlv-logo__text"><span class="jlv-logo__name">Dr. Juan Luis Vicente</span><span class="jlv-logo__tag">Médico intensivista · UCI</span></span>
+  )}
+</a>
+<style>
+  .logo{min-height:48px}
+  /* Cabecera: compacta en móvil, completa desde tableta. */
+  .logo--responsive{gap:var(--space-3)}
+  .logo--responsive .jlv-logo__mark{width:36px;height:36px}
+  .logo--responsive .jlv-logo__name{font-size:22px}
+  .logo--responsive .jlv-logo__tag{display:none}
+  @media (min-width:768px){
+    .logo--responsive{gap:var(--space-4)}
+    .logo--responsive .jlv-logo__mark{width:44px;height:44px}
+    .logo--responsive .jlv-logo__name{font-size:26px}
+    .logo--responsive .jlv-logo__tag{display:block}
+  }
+  @media (max-width:420px){.logo--full .jlv-logo__name{font-size:28px}}
+</style>

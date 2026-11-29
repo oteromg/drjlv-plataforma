@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+import { site, avisoMedico } from '../config/site';
+const year = 2026;
+---
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <Logo variant="full" />
+      <p>{site.descripcion}</p>
+      <p class="ftr__social">
+        <a href={site.redes.tiktok} rel="noopener" target="_blank">TikTok</a>
+        <a href={site.redes.instagram} rel="noopener" target="_blank">Instagram</a>
+        <a href={site.redes.youtube} rel="noopener" target="_blank">YouTube</a>
+      </p>
+    </div>
+    <nav class="ftr__cols" aria-label="Pie de página">
+      <div>
+        <p class="jlv-eyebrow">Empieza</p>
+        <a href="/test">Test de Reserva</a>
+        <a href="/contenidos">Contenidos gratis</a>
+        <a href="/sobre-mi">Sobre mí</a>
+      </div>
+      <div>
+        <p class="jlv-eyebrow">Programas</p>
+        <a href="/guia-uci">Guía UCI para familias</a>
+        <a href="/programas">Todos los programas</a>
+        <a href="/consultas">Consultas</a>
+      </div>
+      <div>
+        <p class="jlv-eyebrow">Más</p>
+        <a href="/empresas">Empresas y prensa</a>
+        <a href="/aviso-medico">Aviso médico</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+        <a href="/aviso-legal">Aviso legal</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap ftr__legal">
+    <p>{avisoMedico}</p>
+    <p>© {year} {site.nombre}. Test de Reserva y Programa Reserva son productos del Dr. Juan Luis Vicente.</p>
+  </div>
+</footer>
+<style>
+  .ftr{border-top:1px solid var(--line);background:var(--panel);margin-top:var(--space-22)}
+  .ftr__in{display:grid;gap:var(--space-12);padding-block:var(--space-16) var(--space-8)}
+  .ftr__brand{display:flex;flex-direction:column;gap:var(--space-4);max-width:42ch}
+  .ftr__brand p{margin:0;color:var(--muted);font-size:15px}
+  .ftr__social{display:flex;gap:var(--space-4);flex-wrap:wrap}
+  .ftr__social a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--line)}
+  .ftr__social a:hover{border-color:var(--vital)}
+  .ftr__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
+  .ftr__cols div{display:flex;flex-direction:column;gap:2px}
+  .ftr__cols .jlv-eyebrow{margin:0 0 var(--space-2)}
+  .ftr__cols a{color:var(--ink);text-decoration:none;font-size:15px;min-height:40px;display:flex;align-items:center}
+  .ftr__cols a:hover{color:var(--vital)}
+  .ftr__legal{display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-6) calc(var(--space-8) + 72px);border-top:1px solid var(--line)}
+  .ftr__legal p{margin:0;font-size:13px;color:var(--muted)}
+  @media (min-width:640px){.ftr__cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1024px){.ftr__in{grid-template-columns:1fr 1.3fr}.ftr__legal{flex-direction:row;justify-content:space-between;padding-bottom:var(--space-8)}}
+</style>

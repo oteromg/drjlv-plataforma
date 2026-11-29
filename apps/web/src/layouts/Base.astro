@@ -1,0 +1,53 @@
+---
+import '@drjlv/design-tokens/tokens.css';
+import '@drjlv/design-tokens/components.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCTA from '../components/MobileCTA.astro';
+import { site } from '../config/site';
+interface Props { title?: string; description?: string; cta?: { href: string; label: string; note?: string } | false }
+const { title, description = site.descripcion, cta = { href: '/test', label: 'Hacer el test', note: 'Gratis · 2 minutos' } } = Astro.props;
+const fullTitle = title ? `${title} · ${site.nombre}` : `${site.nombre} · Médico intensivista`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+---
+<!doctype html>
+<html lang="es" data-theme="monitor">
+<head>
+<meta charset="utf-8" />
+<title>{fullTitle}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="claude:viewport-fit-sides" content="cover" />
+<meta name="description" content={description} />
+<meta name="theme-color" content="#0A1119" />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content="es_ES" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+<meta property="og:image" content={new URL('/imagen-compartir-1200x630.png', Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Physician', name: site.nombre, description: site.descripcion, medicalSpecialty: 'Medicina intensiva', sameAs: Object.values(site.redes) })} />
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<Header />
+<main id="contenido">
+  <slot />
+</main>
+<Footer />
+{cta && <MobileCTA {...cta} />}
+<script is:inline define:vars={{ pv: site.formularios.analitica }}>
+  // Atribución sin cookies: el ?r= de los enlaces /r/ se guarda en esta pestaña y viaja con los formularios.
+  (function(){try{var u=new URL(location.href),r=u.searchParams.get('r');if(r&&/^[a-z0-9][a-z0-9-]{1,48}$/.test(r)){sessionStorage.setItem('r',r);u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
+  window.__r=function(){try{return sessionStorage.getItem('r')||''}catch(e){return ''}};
+  if(pv&&navigator.sendBeacon){var ref=document.referrer||'';navigator.sendBeacon(pv,new Blob([JSON.stringify({ruta:location.pathname,ref:ref,r:window.__r()})],{type:'application/json'}))}})();
+</script>
+</body>
+</html>

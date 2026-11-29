@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; updated?: string }
+const { title, updated = '28 nov 2026' } = Astro.props;
+---
+<Base title={title} cta={false}>
+  <header class="wrap narrow page-head">
+    <p class="jlv-eyebrow"><b>Legal</b> · actualizado el {updated}</p>
+    <h1 class="h-l">{title}</h1>
+  </header>
+  <article class="wrap narrow prose">
+    <div class="draft"><b>Borrador</b><span>Plantilla. Debe revisarla un abogado antes de publicar. Los datos entre corchetes los aporta el doctor.</span></div>
+    <slot />
+  </article>
+</Base>
+<style>.prose .draft{margin-bottom:var(--space-8)}</style>

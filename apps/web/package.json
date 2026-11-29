@@ -1,0 +1,7 @@
+{
+  "name": "@drjlv/web",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "^7.4.13", "lucide-static": "^1.83.0", "@drjlv/design-tokens": "1.0.0" }
+}

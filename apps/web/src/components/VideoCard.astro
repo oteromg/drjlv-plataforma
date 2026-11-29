@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { titulo: string; pilar: string; vistas: number; href: string }
+const { titulo, pilar, vistas, href } = Astro.props;
+const fmt = new Intl.NumberFormat('es-ES').format(vistas);
+---
+<a class="vc" href={href} target="_blank" rel="noopener" data-pilar={pilar}>
+  <span class="vc__screen" aria-hidden="true"><Icon name="play" size={24} /></span>
+  <span class="vc__meta"><span class="jlv-eyebrow">{pilar}</span><span class="vc__t">{titulo}</span><span class="vc__v mono">{fmt} vistas</span></span>
+</a>
+<style>
+  .vc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-3);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);text-decoration:none;color:var(--ink);transition:background .2s,border-color .2s}
+  .vc:hover{background:var(--panel-2);border-color:var(--vital-line)}
+  .vc__screen{aspect-ratio:9/16;width:88px;max-width:100%;border-radius:var(--radius-sm);display:grid;place-items:center;color:var(--vital);
+    background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 12px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/12px 100%,var(--screen);border:1px solid var(--line)}
+  .vc__meta{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .vc__meta .jlv-eyebrow{font-size:10.5px}
+  .vc__t{font-weight:600;font-size:16px;line-height:1.35}
+  .vc__v{font-size:12px;color:var(--muted)}
+</style>

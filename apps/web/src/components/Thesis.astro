@@ -1,0 +1,6 @@
+---
+interface Props { cite?: string }
+const { cite = 'Dr. Juan Luis Vicente · Médico intensivista' } = Astro.props;
+---
+<blockquote class="jlv-thesis"><p><slot /></p><cite>{cite}</cite></blockquote>
+<style>.jlv-thesis{margin:0}@media (max-width:640px){.jlv-thesis{padding:var(--space-6)}.jlv-thesis p{font-size:25px}}</style>

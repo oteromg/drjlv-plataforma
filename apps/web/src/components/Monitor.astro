@@ -1,0 +1,32 @@
+---
+// Firma visual: el monitor del hero (una vez por página).
+interface Readout { k: string; v: string; s: string; alarm?: boolean }
+interface Props { tag?: string; readouts: Readout[] }
+const { tag = 'Reserva fisiológica', readouts } = Astro.props;
+---
+<div class="jlv-monitor mon">
+  <div class="jlv-screen" role="img" aria-label="Trazo de monitor de UCI">
+    <span class="jlv-screen__tag">{tag}</span>
+    <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+      <polyline class="jlv-screen__trace mon__trace" points="0,130 70,130 88,130 100,112 112,130 150,130 166,130 178,166 196,34 214,150 226,130 290,130 306,118 322,130 380,130 396,130 408,166 426,34 444,150 456,130 520,130 536,118 552,130 600,130" />
+    </svg>
+  </div>
+  <div class="jlv-readouts">
+    {readouts.map((r) => (
+      <div class={`jlv-readout${r.alarm ? ' jlv-readout--alarm' : ''}`}>
+        <span class="jlv-readout__k">{r.k}</span>
+        <span class="jlv-readout__v">{r.v}</span>
+        <span class="jlv-readout__s">{r.s}</span>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .mon{grid-template-columns:minmax(0,1fr)}
+  .mon .jlv-screen{min-height:180px;border-right:0;border-bottom:1px solid var(--line)}
+  .mon__trace{stroke-dasharray:1400;stroke-dashoffset:1400;animation:barrido 4s ease-out forwards}
+  @keyframes barrido{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.mon__trace{stroke-dashoffset:0;animation:none}}
+  @media (min-width:721px){.mon .jlv-screen{min-height:220px}}
+  .mon .jlv-readout__s{color:var(--muted)}
+</style>

@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Callout from '../components/Callout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { preguntas, PUNTUACION_MAX, CONSENTIMIENTOS } from '../data/test';
+---
+<Base title="Test de Reserva" description="Descubre en 2 minutos cuánto margen tiene tu cuerpo hoy. Gratis, desde casa y sin material." cta={false}>
+  <section class="wrap narrow test" id="test" data-max={String(PUNTUACION_MAX)}>
+    <div class="draft"><b>Borrador</b><span>Preguntas y puntos de corte pendientes de validación del doctor antes del lanzamiento del 21 dic.</span></div>
+
+    <div class="step" data-step="intro">
+      <p class="jlv-eyebrow"><b>Test de Reserva</b> · gratis</p>
+      <h1 class="h-xl">¿Cuánta <span class="jlv-em">reserva</span> tiene tu cuerpo hoy?</h1>
+      <p class="lead">Cinco pruebas sencillas que puedes hacer ahora, en casa y sin material. Al final verás tu resultado y qué hacer con él.</p>
+      <ul class="ticks">
+        <li><Icon name="clock" size={20} /><span>2 minutos</span></li>
+        <li><Icon name="activity" size={20} /><span>Necesitas una silla y una pared cerca</span></li>
+        <li><Icon name="lock" size={20} /><span>Tus respuestas no se guardan sin tu permiso</span></li>
+      </ul>
+      <button class="jlv-btn jlv-btn--primary" type="button" data-go="1">Empezar el test <Icon name="arrow-right" size={20} /></button>
+      <Callout>Haz las pruebas solo si te encuentras bien. Si notas dolor en el pecho, mareo o falta de aire, para y consulta con tu médico.</Callout>
+    </div>
+
+    {preguntas.map((q, i) => (
+      <fieldset class="step q" data-step={String(i + 1)} hidden>
+        <div class="jlv-progress">
+          <div class="jlv-progress__meta"><span>Paso {i + 1} de {preguntas.length}</span><span>{q.id === 'fuerza' ? 'Hábitos' : 'Prueba física'}</span></div>
+          <div class="jlv-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax={preguntas.length} aria-valuenow={i + 1} aria-label={`Paso ${i + 1} de ${preguntas.length}`}><div class="jlv-progress__bar" style={`width:${((i + 1) / preguntas.length) * 100}%`}></div></div>
+        </div>
+        <legend class="h-m">{q.t}</legend>
+        <p class="muted q__help">{q.ayuda}</p>
+        <div class="opts">
+          {q.ops.map(([label, pts], j) => (
+            <label class="opt"><input type="radio" name={q.id} value={String(j)} data-pts={String(pts)} id={`${q.id}-${j}`} /><span>{label}</span></label>
+          ))}
+        </div>
+        <div class="q__nav">
+          <button class="jlv-btn jlv-btn--ghost" type="button" data-go={String(i)}>Atrás</button>
+          <button class="jlv-btn jlv-btn--primary" type="button" data-next={String(i + 2)} disabled>{i + 1 === preguntas.length ? 'Ver mi resultado' : 'Siguiente'}</button>
+        </div>
+      </fieldset>
+    ))}
+
+    <div class="step res" data-step={String(preguntas.length + 1)} hidden>
+      <p class="jlv-eyebrow"><b>Tu resultado</b></p>
+      <h1 class="h-l" id="res-title">Tu reserva es <span class="jlv-em" id="res-word">Ajustada</span></h1>
+      <div class="jlv-scale">
+        <div class="jlv-scale__bands"><div class="jlv-scale__band jlv-scale__band--low"></div><div class="jlv-scale__band jlv-scale__band--mid"></div><div class="jlv-scale__band jlv-scale__band--high"></div><span class="jlv-scale__marker" id="res-marker" style="left:50%"></span></div>
+        <div class="jlv-scale__labels"><span>Baja</span><span>Ajustada</span><span>Buena</span></div>
+        <p class="jlv-scale__result" id="res-text"></p>
+      </div>
+      <div class="jlv-readouts">
+        <div class="jlv-readout"><span class="jlv-readout__k">Puntuación</span><span class="jlv-readout__v" id="res-score">0/{PUNTUACION_MAX}</span><span class="jlv-readout__s">cuanto más alta, más margen</span></div>
+        <div class="jlv-readout" id="res-silla-box"><span class="jlv-readout__k">Prueba de la silla</span><span class="jlv-readout__v" id="res-silla">—</span><span class="jlv-readout__s" id="res-silla-s">la que más dice de tu fuerza</span></div>
+      </div>
+      <div class="jlv-panel jlv-panel--main">
+        <form class="lead" id="test-email" novalidate data-endpoint={site.formularios.lista} data-interes="test">
+          <p class="lead__t">Recibe tu informe completo</p>
+          <p class="lead__x">Qué significa cada prueba y tres ejercicios para empezar esta semana, adaptados a tu resultado.</p>
+          <div class="lead__row">
+            <div class="jlv-field"><label for="te-nombre">Nombre</label><input class="jlv-input" id="te-nombre" name="nombre" autocomplete="given-name" placeholder="Carmen" /></div>
+            <div class="jlv-field"><label for="te-email">Email</label><input class="jlv-input" id="te-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" /><span class="jlv-field__hint">Solo para enviarte el informe y, si quieres, mi carta semanal.</span></div>
+          </div>
+          <label class="jlv-check"><input type="checkbox" id="te-salud" name="consentimiento_salud" /><span>{CONSENTIMIENTOS.salud.texto} <a href="/privacidad">Privacidad</a>.</span></label>
+          <label class="jlv-check"><input type="checkbox" id="te-lista" name="consentimiento" /><span>Quiero recibir también la carta semanal del doctor (opcional).</span></label>
+          <div class="hp" aria-hidden="true"><label for="te-web">No rellenar</label><input id="te-web" name="web" tabindex="-1" autocomplete="off" /></div>
+          <button class="jlv-btn jlv-btn--primary" type="submit">Enviarme el informe</button>
+          <p class="lead__ok" role="status" hidden>Hecho. Tu informe llegará en unos minutos. Mira también en promociones o spam.</p>
+        </form>
+      </div>
+      <div class="actions"><a class="jlv-btn jlv-btn--secondary" href="/programas">Ver los programas</a><button class="jlv-btn jlv-btn--ghost" type="button" data-go="0">Repetir el test</button></div>
+      <Callout>Este test es orientativo y no es un diagnóstico. No sustituye una consulta médica. Ante síntomas graves, llama al 112.</Callout>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+(function(){
+  var root=document.getElementById('test');if(!root)return;var steps=root.querySelectorAll('.step'),max=+root.dataset.max;
+  function show(n){steps.forEach(function(s){s.hidden=s.dataset.step!==String(n)});var cur=root.querySelector('[data-step="'+n+'"]');
+    window.scrollTo({top:root.offsetTop-80,behavior:'smooth'});var h=cur&&cur.querySelector('legend,h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+    if(String(n)===String(steps.length-1))result();}
+  root.addEventListener('click',function(e){var b=e.target.closest('[data-go],[data-next]');if(!b)return;
+    if(b.dataset.go==='0'&&b.closest('.res')){root.querySelectorAll('input[type=radio]').forEach(function(i){i.checked=false});root.querySelectorAll('[data-next]').forEach(function(x){x.disabled=true})}
+    show(b.dataset.go!==undefined?b.dataset.go:b.dataset.next)});
+  root.addEventListener('change',function(e){if(e.target.type!=='radio')return;var fs=e.target.closest('fieldset');fs.querySelector('[data-next]').disabled=false});
+  function result(){var t=0;root.querySelectorAll('input[type=radio]:checked').forEach(function(i){t+=+i.dataset.pts});
+    var w,txt;if(t<=4){w='Baja';txt='<b>Hay mucho margen para ganar fuerza.</b> Empezar con poco, dos días a la semana, ya marca la diferencia.'}
+    else if(t<=8){w='Ajustada';txt='<b>Tienes una base, pero con poco margen.</b> Con un plan de fuerza sencillo puedes ganar reserva en semanas.'}
+    else{w='Buena';txt='<b>Tu cuerpo tiene margen.</b> Mantenlo: la fuerza se pierde rápido si se deja de entrenar.'}
+    document.getElementById('res-word').textContent=w;document.getElementById('res-text').innerHTML=txt;
+    document.getElementById('res-score').textContent=t+'/'+max;
+    document.getElementById('res-marker').style.left=Math.max(3,Math.min(97,t/max*100))+'%';
+    var s=root.querySelector('input[name=silla]:checked'),labels={0:'< 10 s',1:'10–12 s',2:'12–15 s',3:'> 15 s'};
+    document.getElementById('res-silla').textContent=s?labels[s.value]:'—';
+    document.getElementById('res-silla-box').classList.toggle('jlv-readout--alarm',s&&+s.dataset.pts===0);
+    document.getElementById('res-silla-s').textContent=s&&+s.dataset.pts===0?'por debajo de lo esperable: coméntalo con tu médico':'la que más dice de tu fuerza';}
+  var f=document.getElementById('test-email');f.addEventListener('submit',function(e){e.preventDefault();
+    var em=f.querySelector('#te-email'),fld=em.closest('.jlv-field'),hint=fld.querySelector('.jlv-field__hint'),ok=f.querySelector('#te-salud');
+    var valid=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());fld.classList.toggle('jlv-field--error',!valid);
+    hint.textContent=valid?'Solo para enviarte el informe y, si quieres, mi carta semanal.':'Error: escribe un email con @ y dominio, por ejemplo carmen@correo.es.';
+    if(!valid){em.focus();return}if(!ok.checked){ok.focus();ok.closest('.jlv-check').style.color='var(--critical)';return}
+    var btn=f.querySelector('button'),label=btn.textContent;btn.disabled=true;btn.textContent='Enviando…';
+    var done=function(){btn.hidden=true;f.querySelector('.lead__ok').hidden=false};
+    if(!f.dataset.endpoint){setTimeout(done,500);return}
+    var resp={};root.querySelectorAll('input[type=radio]:checked').forEach(function(i){resp[i.name]=+i.value});
+    fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:f.querySelector('#te-nombre').value,email:em.value.trim(),interes:'test',consentimiento_salud:true,consentimiento:f.querySelector('#te-lista').checked,respuestas:resp,ruta:location.pathname,r:window.__r?window.__r():'',web:f.querySelector('#te-web').value})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');done()})})
+      .catch(function(e){btn.disabled=false;btn.textContent=label;hint.textContent='Error: '+(e&&e.message?e.message:'no se ha podido enviar. Prueba de nuevo en un momento.');fld.classList.add('jlv-field--error')});
+  });
+})();
+</script>
+<style>
+  .test{padding-block:var(--space-8) var(--space-16);display:flex;flex-direction:column;gap:var(--space-8)}
+  .step{display:flex;flex-direction:column;gap:var(--space-6);border:0;margin:0;padding:0;min-width:0}
+  .step .jlv-eyebrow{margin:0}
+  .step[hidden]{display:none}
+  .q legend{padding:0;margin-bottom:0}
+  .q__help{margin:0}
+  .opts{display:grid;gap:var(--space-3)}
+  .opt{display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font-size:17px;transition:border-color .2s,background .2s}
+  .opt:hover{background:var(--panel-2)}
+  .opt input{width:22px;height:22px;accent-color:var(--vital);flex:none;margin:0}
+  .opt:has(input:checked){border-color:var(--vital-line);background:var(--vital-soft)}
+  .q__nav{display:flex;justify-content:space-between;gap:var(--space-3);position:sticky;bottom:0;padding-block:var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom,0px));background:var(--bg)}
+  .q__nav .jlv-btn--primary{flex:1;max-width:260px}
+  .res .jlv-panel--main{padding:var(--space-6)}
+  .lead{display:flex;flex-direction:column;gap:var(--space-4)}
+  .lead__t{margin:0;font-family:var(--font-display);font-size:28px;line-height:1.1}
+  .lead__x{margin:0;color:var(--muted)}
+  .lead__row{display:grid;gap:var(--space-4)}
+  @media (min-width:640px){.lead__row{grid-template-columns:1fr 1fr}.lead .jlv-btn{align-self:flex-start}}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .lead__ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm)}
+  :focus:not(:focus-visible){outline:none}
+</style>

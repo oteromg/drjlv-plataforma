@@ -1,0 +1,28 @@
+---
+import type { Producto } from '../data/productos';
+import { estadoTexto } from '../data/productos';
+// El precio solo se muestra donde se decide la compra (página del producto); en catálogos, el formato.
+interface Props { p: Producto; main?: boolean; showPrice?: boolean }
+const { p, main = p.destacado, showPrice = false } = Astro.props;
+---
+<article class={`jlv-product pc${main ? ' jlv-product--main' : ''}`} id={p.id}>
+  <div class="pc__top">
+    <span class={`jlv-badge${main ? ' jlv-badge--vital' : ''}`}>{p.audiencia}</span>
+    <span class="pc__state">{estadoTexto[p.estado]}{p.estado !== 'abierto' && p.fecha ? ` · ${p.fecha}` : ''}</span>
+  </div>
+  <h3 class="jlv-endorse pc__name"><span class="jlv-endorse__product">{p.nombre}</span><span class="jlv-endorse__by">del Dr. Juan Luis Vicente</span></h3>
+  <p class="jlv-product__for">{p.para}</p>
+  {showPrice ? <div class="jlv-product__price">{p.precio} <small>{p.nota}</small></div> : <p class="pc__fmt">{p.formato}</p>}
+  <ul>{p.puntos.map((x) => <li>{x}</li>)}</ul>
+  <a class={`jlv-btn ${main ? 'jlv-btn--primary' : 'jlv-btn--secondary'} pc__btn`} href={p.href}>{p.cta}</a>
+</article>
+<style>
+  .pc{height:100%}
+  .pc__name{margin:0;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+  .pc__name .jlv-endorse__product{font-size:28px;line-height:1.1}
+  .pc__top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+  .pc__state{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .pc ul{flex:1;align-content:start}
+  .pc__fmt{margin:0;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--vital)}
+  .pc__btn{margin-top:var(--space-2)}
+</style>
