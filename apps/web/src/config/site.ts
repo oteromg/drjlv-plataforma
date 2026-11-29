@@ -1,10 +1,10 @@
 // Datos de la marca y enlaces externos. Lo marcado PENDIENTE se rellena cuando el doctor lo entregue.
 export const site = {
   nombre: 'Dr. Juan Luis Vicente',
-  rol: 'Médico intensivista · UCI',
-  firma: 'Dr. Juan Luis Vicente · Médico intensivista',
+  rol: 'Médico UCI · PhD',
+  firma: 'Dr. Juan Luis Vicente · Médico UCI · PhD',
   descripcion:
-    'Médico intensivista. Te explico la UCI, los primeros auxilios y cómo llegar fuerte a los momentos difíciles.',
+    'Médico UCI y doctor en Biomedicina. Te explico la UCI, los primeros auxilios y cómo llegar fuerte a los momentos difíciles.',
   handle: '@dr.juanluisvicente',
   redes: {
     tiktok: 'https://www.tiktok.com/@dr.juanluisvicente',
