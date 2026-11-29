@@ -2,7 +2,8 @@
 -- Todo se escribe desde el servidor (Cloudflare Pages Functions con la clave de servicio).
 -- RLS activado en todas las tablas y sin políticas para anon/authenticated: nadie lee ni escribe desde el navegador.
 
-create extension if not exists citext;
+create schema if not exists extensions;
+create extension if not exists citext with schema extensions;
 
 -- Iniciativas: cada pieza que trae tráfico (vídeo, post, email, bio, campaña).
 create table public.initiatives (
@@ -39,7 +40,7 @@ create index clicks_link_fecha on public.clicks (link_slug, created_at desc);
 -- Contactos (lista de correo). Un contacto por email.
 create table public.contacts (
   id            uuid primary key default gen_random_uuid(),
-  email         citext not null unique,
+  email         extensions.citext not null unique,
   nombre        text,
   estado        text not null default 'pendiente' check (estado in ('pendiente','confirmado','baja')),
   origen_link   text references public.links(slug) on delete set null,
@@ -74,7 +75,7 @@ create index consents_contact on public.consents (contact_id, finalidad, created
 create table public.contact_requests (
   id           bigint generated always as identity primary key,
   nombre       text not null,
-  email        citext not null,
+  email        extensions.citext not null,
   organizacion text,
   motivo       text not null,
   mensaje      text,
@@ -120,7 +121,7 @@ create or replace function public.registrar_contacto(
   p_email text, p_nombre text, p_interes text, p_ruta text, p_link_slug text,
   p_texto_marketing text, p_texto_salud text default null,
   p_test jsonb default null
-) returns uuid language plpgsql security definer set search_path = public, salud as $$
+) returns uuid language plpgsql security definer set search_path = public, salud, extensions as $$
 declare
   v_id uuid;
   v_link text := (select slug from public.links where slug = nullif(p_link_slug, '') and activo);
@@ -161,7 +162,7 @@ end $$;
 
 -- Derecho de supresión: borra el contacto y, en cascada, sus respuestas del test.
 create or replace function public.borrar_contacto(p_email text) returns boolean
-language sql security definer set search_path = public as $$
+language sql security definer set search_path = public, extensions as $$
   with d as (delete from public.contacts where email = lower(trim(p_email)) returning 1)
   select exists(select 1 from d);
 $$;
