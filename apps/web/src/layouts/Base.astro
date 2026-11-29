@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/figtree';
 import '@drjlv/design-tokens/tokens.css';
 import '@drjlv/design-tokens/components.css';
 import '../styles/site.css';
@@ -12,14 +13,14 @@ const fullTitle = title ? `${title} · ${site.nombre}` : `${site.nombre} · Méd
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 ---
 <!doctype html>
-<html lang="es" data-theme="monitor">
+<html lang="es" data-theme="clara">
 <head>
 <meta charset="utf-8" />
 <title>{fullTitle}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="claude:viewport-fit-sides" content="cover" />
 <meta name="description" content={description} />
-<meta name="theme-color" content="#0A1119" />
+<meta name="theme-color" content="#FAFAF7" />
 <link rel="canonical" href={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:title" content={fullTitle} />
@@ -30,9 +31,6 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/i
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
 <meta property="og:image" content={new URL('/imagen-compartir-1200x630.png', Astro.site)} />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" />
 <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Physician', name: site.nombre, description: site.descripcion, medicalSpecialty: 'Medicina intensiva', sameAs: Object.values(site.redes) })} />
 </head>
 <body>

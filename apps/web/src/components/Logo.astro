@@ -14,14 +14,14 @@ const { variant = 'full', href = '/' } = Astro.props;
   .logo{min-height:48px}
   /* Cabecera: compacta en móvil, completa desde tableta. */
   .logo--responsive{gap:var(--space-3)}
-  .logo--responsive .jlv-logo__mark{width:36px;height:36px}
-  .logo--responsive .jlv-logo__name{font-size:22px}
+  .logo--responsive .jlv-logo__mark{width:38px;height:38px}
+  .logo--responsive .jlv-logo__name{font-size:19px}
   .logo--responsive .jlv-logo__tag{display:none}
   @media (min-width:768px){
     .logo--responsive{gap:var(--space-4)}
     .logo--responsive .jlv-logo__mark{width:44px;height:44px}
-    .logo--responsive .jlv-logo__name{font-size:26px}
+    .logo--responsive .jlv-logo__name{font-size:21px}
     .logo--responsive .jlv-logo__tag{display:block}
   }
-  @media (max-width:420px){.logo--full .jlv-logo__name{font-size:28px}}
+  @media (max-width:420px){.logo--full .jlv-logo__name{font-size:21px}}
 </style>

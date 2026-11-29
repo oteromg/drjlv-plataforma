@@ -10,8 +10,8 @@ const { href, label, note } = Astro.props;
 <style>
   .mcta{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);
     padding:var(--space-3) max(16px,env(safe-area-inset-right,0px)) calc(var(--space-3) + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
-    background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-  .mcta__note{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+    background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line)}
+  .mcta__note{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14px;font-weight:600;color:var(--muted)}
   .mcta .jlv-btn{flex:1;max-width:240px}
   .mcta{transform:translateY(110%);transition:transform .2s}
   .mcta.is-on{transform:none}

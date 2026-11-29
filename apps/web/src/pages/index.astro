@@ -2,149 +2,159 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import SectionHead from '../components/SectionHead.astro';
-import ProductCard from '../components/ProductCard.astro';
 import Thesis from '../components/Thesis.astro';
 import LeadForm from '../components/LeadForm.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
-import { productos } from '../data/productos';
 import videos from '../data/videos.json';
 import { site } from '../config/site';
-const destacados = productos.filter((p) => ['test', 'guia-uci', 'programa'].includes(p.id));
-const top = [...videos].filter((v) => v.pilar !== 'Actualidad').sort((a, b) => b.vistas - a.vistas).slice(0, 4);
+const top = [...videos].filter((v) => v.pilar !== 'Actualidad').sort((a, b) => b.vistas - a.vistas).slice(0, 3);
+// Tres puertas según lo que trae a cada persona. Sin precios: el precio solo aparece donde se decide.
+const caminos = [
+  { icon: 'activity', t: 'Quiero saber cómo estoy', d: 'Test de Reserva: 5 pruebas en casa, resultado al momento.', href: '/test', cta: 'Hacer el test', main: true },
+  { icon: 'hospital', t: 'Tengo a alguien en la UCI', d: 'Guía para entender qué pasa y qué preguntar.', href: '/guia-uci', cta: 'Ver la guía' },
+  { icon: 'dumbbell', t: 'Quiero ganar fuerza', d: 'Programas para llegar con margen a lo que venga.', href: '/programas', cta: 'Ver programas' },
+];
 const temas = [
-  { icon: 'activity', t: 'Reserva y músculo', d: 'Por qué el músculo decide quién aguanta una UCI, y cómo ganarlo a cualquier edad.' },
-  { icon: 'heart-pulse', t: 'RCP y primeros auxilios', d: 'Qué hacer en los primeros minutos: RCP, desfibrilador, hemorragias, atragantamiento.' },
-  { icon: 'building-2', t: 'La UCI por dentro', d: 'Qué hace cada máquina, qué significan los números y cómo se decide en una guardia.' },
-  { icon: 'users', t: 'Familias y final de vida', d: 'Cómo acompañar, qué preguntar y qué esperar cuando alguien querido está grave.' },
+  { icon: 'activity', t: 'Músculo y reserva' },
+  { icon: 'heart-pulse', t: 'RCP y primeros auxilios' },
+  { icon: 'building-2', t: 'La UCI por dentro' },
+  { icon: 'users', t: 'Familias' },
 ];
 ---
 <Base>
   <section class="hero">
-    <div class="hero__media">
-      <Photo eager class="hero__photo" sizes="(min-width: 1024px) 560px, 100vw" />
-      <svg class="hero__trace" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 150,40 170,40 182,28 194,40 236,40 250,40 262,56 280,6 298,50 310,40 600,40" /></svg>
-      <div class="jlv-lower hero__lower">
-        <span class="jlv-lower__name"><span class="jlv-live" aria-hidden="true"></span>Dr. Juan Luis Vicente</span>
-        <span class="jlv-lower__role">Médico intensivista · UCI</span>
-      </div>
-    </div>
     <div class="wrap hero__in">
+      <div class="hero__media">
+        <Photo eager class="hero__photo" sizes="(min-width: 1024px) 520px, 100vw" />
+        <div class="jlv-lower hero__lower">
+          <span class="jlv-lower__name"><span class="jlv-live" aria-hidden="true"></span>Dr. Juan Luis Vicente</span>
+          <span class="jlv-lower__role">Médico intensivista</span>
+        </div>
+      </div>
       <div class="hero__copy">
         <h1 class="h-xl">He visto quién aguanta en la UCI. Te enseño a llegar con <span class="jlv-em">reserva</span>.</h1>
-        <p class="lead">Te explico la UCI, los primeros auxilios y cómo ganar el margen físico que marca la diferencia cuando llega un momento difícil.</p>
+        <p class="lead">La UCI, los primeros auxilios y la fuerza que marca la diferencia, explicados por un intensivista.</p>
         <div class="actions actions--stack">
           <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test gratis <Icon name="arrow-right" size={20} /></a>
           <a class="jlv-btn jlv-btn--secondary" href="/guia-uci">Tengo a alguien en la UCI</a>
         </div>
-        <dl class="hero__facts">
-          <div><dt>Comunidad</dt><dd class="mono">79.600</dd></div>
-          <div><dt>Vistas</dt><dd class="mono">10,7 M</dd></div>
-          <div><dt>Especialidad</dt><dd class="mono">UCI</dd></div>
+        <dl class="facts">
+          <div><dt>personas le siguen</dt><dd>79.600</dd></div>
+          <div><dt>vistas en sus vídeos</dt><dd>10,7 M</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec--sand">
     <div class="wrap">
-      <SectionHead kicker="Por dónde empezar"><Fragment slot="title">Tres caminos según lo que te <span class="jlv-em">trae</span> aquí</Fragment>Elige el tuyo. Todo empieza gratis.</SectionHead>
+      <SectionHead kicker="Por dónde empezar"><Fragment slot="title">¿Qué te trae por aquí?</Fragment></SectionHead>
       <div class="sec__body grid grid--3">
-        {destacados.map((p) => <ProductCard p={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <SectionHead kicker="De qué hablo"><Fragment slot="title">Lo que aprendo en la UCI, contado para tu <span class="jlv-em">casa</span></Fragment>Cuatro temas que vuelven una y otra vez en mis guardias y en tus comentarios.</SectionHead>
-      <div class="sec__body grid grid--4">
-        {temas.map((t) => (
-          <div class="jlv-panel tema"><Icon name={t.icon} size={24} /><h3>{t.t}</h3><p>{t.d}</p></div>
+        {caminos.map((c) => (
+          <a class={`way${c.main ? ' way--main' : ''}`} href={c.href}>
+            <span class={`bubble${c.main ? ' bubble--solid' : ''}`}><Icon name={c.icon} size={26} /></span>
+            <span class="way__t">{c.t}</span>
+            <span class="way__d">{c.d}</span>
+            <span class="way__cta">{c.cta} <Icon name="arrow-right" size={18} /></span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="wrap thesis-row">
-      <Thesis>No sobrevive el más joven. Sobrevive el que llega con más reserva.</Thesis>
+    <div class="wrap">
+      <SectionHead kicker="De qué hablo"><Fragment slot="title">Lo que aprendo en la UCI, contado para tu <span class="jlv-em">casa</span></Fragment></SectionHead>
+      <ul class="sec__body temas">
+        {temas.map((t) => <li><span class="bubble"><Icon name={t.icon} size={24} /></span>{t.t}</li>)}
+      </ul>
     </div>
+  </section>
+
+  <section class="wrap">
+    <Thesis>No sobrevive el más joven. Sobrevive el que llega con más reserva.</Thesis>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead kicker="Lo más visto"><Fragment slot="title">Empieza por los vídeos que más <span class="jlv-em">ayudaron</span></Fragment>Más de diez millones de reproducciones. Estos son los que más se compartieron.</SectionHead>
+      <SectionHead kicker="Lo más visto"><Fragment slot="title">Empieza por los vídeos que más ayudaron</Fragment></SectionHead>
       <div class="sec__body">
-        <div class="grid grid--2">
+        <div class="grid grid--3 videos">
           {top.map((v) => <VideoCard titulo={v.titulo} pilar={v.pilar} vistas={v.vistas} href={site.redes.tiktok} />)}
         </div>
-        <a class="jlv-btn jlv-btn--ghost" href="/contenidos">Ver todos los contenidos <Icon name="arrow-right" size={20} /></a>
+        <a class="jlv-btn jlv-btn--ghost more" href="/contenidos">Ver todos los vídeos <Icon name="arrow-right" size={20} /></a>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec--sand">
     <div class="wrap about">
+      <div class="about__photo"><Photo kind="retrato" sizes="(min-width: 900px) 400px, 100vw" /></div>
       <div class="about__copy">
-        <p class="jlv-eyebrow"><b>Sobre mí</b></p>
+        <p class="jlv-eyebrow">Sobre mí</p>
         <h2 class="h-l">Intensivista, doctor en Biomedicina y divulgador</h2>
-        <p class="lead">Trabajo en la UCI. Allí veo cada semana cómo el músculo, la preparación y una familia bien informada cambian la evolución de un paciente. Por eso lo cuento fuera.</p>
+        <ul class="ticks">
+          <li><Icon name="stethoscope" size={22} /><span>Especialista en Medicina Intensiva</span></li>
+          <li><Icon name="graduation-cap" size={22} /><span>PhD en Biomedicina</span></li>
+          <li><Icon name="newspaper" size={22} /><span>Entrevistado por Infobae, 2026</span></li>
+        </ul>
         <a class="jlv-btn jlv-btn--secondary" href="/sobre-mi">Conocer mi historia</a>
       </div>
-      <ul class="ticks about__creds">
-        <li><Icon name="stethoscope" size={20} /><span>Médico especialista en Medicina Intensiva</span></li>
-        <li><Icon name="graduation-cap" size={20} /><span>PhD en Biomedicina</span></li>
-        <li><Icon name="file-text" size={20} /><span>Entrevistado por Infobae en septiembre de 2026</span></li>
-        <li><Icon name="users" size={20} /><span>79.600 personas le siguen en TikTok e Instagram</span></li>
-      </ul>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap narrow">
       <div class="jlv-panel jlv-panel--main news">
-        <LeadForm id="lista-home" interes="general" titulo="Una carta a la semana desde la UCI" texto="Lo que he aprendido en la guardia, explicado en cinco minutos. Gratis y sin spam." boton="Quiero recibirla" />
+        <LeadForm id="lista-home" interes="general" titulo="Una carta a la semana desde la UCI" texto="Cinco minutos de lectura. Gratis y sin spam." boton="Quiero recibirla" />
       </div>
       <div class="note"><Callout>Contenido informativo. No sustituye una consulta médica. Ante síntomas graves, llama al 112.</Callout></div>
     </div>
   </section>
 </Base>
 <style>
-  .hero{position:relative;padding-bottom:var(--space-16)}
-  .hero__media{position:relative;max-width:100%;aspect-ratio:1/1;max-height:min(68vh,560px);overflow:hidden;margin-inline:auto}
-  .hero__photo,.hero__photo :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-  .hero__media::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,var(--bg),transparent);pointer-events:none}
-  .hero__trace{position:absolute;left:0;right:0;bottom:14%;width:100%;height:44px;z-index:1;opacity:.85}
-  .hero__trace polyline{fill:none;stroke:var(--vital);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:900;stroke-dashoffset:900;animation:barrido 4s ease-out .3s forwards}
-  @keyframes barrido{to{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.hero__trace polyline{stroke-dashoffset:0;animation:none}}
-  .hero__lower{position:absolute;z-index:2;left:max(16px,env(safe-area-inset-left,0px));bottom:var(--space-4)}
-  .hero__in{position:relative;z-index:2;margin-top:calc(-1 * var(--space-4))}
+  .hero{padding-block:var(--space-4) var(--space-16)}
+  .hero__in{display:grid;gap:var(--space-8);align-items:center}
+  .hero__media{position:relative;border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:1/1;max-height:min(62vh,540px);box-shadow:var(--shadow-photo)}
+  .hero__media :global(picture),.hero__media :global(img){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .hero__lower{position:absolute;left:var(--space-4);bottom:var(--space-4)}
   .hero__copy{display:flex;flex-direction:column;gap:var(--space-6)}
-  .hero__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);overflow:hidden}
-  .hero__facts div{padding:var(--space-3) var(--space-4);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
-  .hero__facts div:last-child{border-right:0}
-  .hero__facts dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .hero__facts dd{margin:0;font-size:22px;font-weight:500;color:var(--vital);line-height:1.1}
+  .facts{display:flex;gap:var(--space-8);margin:var(--space-2) 0 0;padding-top:var(--space-6);border-top:1px solid var(--line)}
+  .facts div{display:flex;flex-direction:column-reverse;gap:2px}
+  .facts dd{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .facts dt{font-size:15px;color:var(--muted)}
   @media (min-width:1024px){
-    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1180px;margin-inline:auto;align-items:center;gap:var(--space-12);
-      padding:var(--space-12) max(24px,env(safe-area-inset-right,0px)) var(--space-22) max(24px,env(safe-area-inset-left,0px))}
-    .hero__media{order:2;width:100%;max-height:none;border-radius:var(--radius-xl);border:1px solid var(--line);box-shadow:var(--shadow-monitor)}
-    .hero__media::after{height:35%}
-    .hero__lower{left:var(--space-6);bottom:var(--space-6)}
-    .hero__in{order:1;margin-top:0;padding:0}
+    .hero{padding-block:var(--space-12) var(--space-22)}
+    .hero__in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--space-16)}
+    .hero__media{order:2;max-height:none;aspect-ratio:4/5}
+    .hero__copy{order:1}
   }
 
-  .tema{display:flex;flex-direction:column;gap:var(--space-3)}
-  .tema .ic{color:var(--vital)}
-  .tema h3{margin:0}
+  .way{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+  .way:hover{transform:translateY(-2px);border-color:var(--vital-line)}
+  .way--main{background:var(--brand-soft);border-color:var(--vital-line);box-shadow:none}
+  .way__t{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-top:var(--space-2)}
+  .way__d{color:var(--muted);flex:1}
+  .way__cta{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--vital)}
+
+  .temas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .temas li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6) var(--space-4);border-radius:var(--radius-lg);background:var(--panel-2);font-weight:700;font-size:18px;line-height:1.3}
+  .temas .bubble{background:var(--panel)}
+  @media (min-width:1024px){.temas{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}.temas li{padding:var(--space-8) var(--space-6);font-size:20px}}
+
+  @media (max-width:639px){.videos{grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px;scrollbar-width:none}.videos > :global(*){scroll-snap-align:start}}
+  @media (min-width:640px) and (max-width:1023px){.videos > :global(:nth-child(3)){display:none}}
+  .more{align-self:flex-start}
+
   .about{display:grid;gap:var(--space-8);align-items:center}
-  @media (min-width:900px){.about{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--space-16)}}
-  .about__creds{padding:var(--space-6);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel)}
+  .about__photo{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-photo);max-width:420px}
+  .about__photo :global(img){width:100%;height:auto;display:block}
   .about__copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
-  .about__copy .jlv-eyebrow{margin:0}
+  .about__copy .jlv-eyebrow{margin:0 0 calc(-1 * var(--space-3))}
+  @media (min-width:900px){.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--space-16)}}
+
   .news{padding:var(--space-6)}
   @media (min-width:640px){.news{padding:var(--space-12)}}
   .note{margin-top:var(--space-6)}

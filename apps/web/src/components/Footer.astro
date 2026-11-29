@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import { site, avisoMedico } from '../config/site';
 const year = 2026;
 ---
-<footer class="ftr">
+<footer class="ftr" data-theme="noche">
   <div class="wrap ftr__in">
     <div class="ftr__brand">
       <Logo variant="full" />
@@ -43,20 +43,20 @@ const year = 2026;
   </div>
 </footer>
 <style>
-  .ftr{border-top:1px solid var(--line);background:var(--panel);margin-top:var(--space-22)}
+  .ftr{background:var(--bg);color:var(--ink)}
   .ftr__in{display:grid;gap:var(--space-12);padding-block:var(--space-16) var(--space-8)}
   .ftr__brand{display:flex;flex-direction:column;gap:var(--space-4);max-width:42ch}
-  .ftr__brand p{margin:0;color:var(--muted);font-size:15px}
+  .ftr__brand p{margin:0;color:var(--muted);font-size:16px}
   .ftr__social{display:flex;gap:var(--space-4);flex-wrap:wrap}
   .ftr__social a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid var(--line)}
-  .ftr__social a:hover{border-color:var(--vital)}
+  .ftr__social a:hover{border-color:var(--brand)}
   .ftr__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
   .ftr__cols div{display:flex;flex-direction:column;gap:2px}
   .ftr__cols .jlv-eyebrow{margin:0 0 var(--space-2)}
-  .ftr__cols a{color:var(--ink);text-decoration:none;font-size:15px;min-height:40px;display:flex;align-items:center}
+  .ftr__cols a{color:var(--ink);text-decoration:none;font-size:16px;min-height:40px;display:flex;align-items:center}
   .ftr__cols a:hover{color:var(--vital)}
   .ftr__legal{display:flex;flex-direction:column;gap:var(--space-2);padding-block:var(--space-6) calc(var(--space-8) + 72px);border-top:1px solid var(--line)}
-  .ftr__legal p{margin:0;font-size:13px;color:var(--muted)}
+  .ftr__legal p{margin:0;font-size:14px;color:var(--muted)}
   @media (min-width:640px){.ftr__cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (min-width:1024px){.ftr__in{grid-template-columns:1fr 1.3fr}.ftr__legal{flex-direction:row;justify-content:space-between;padding-bottom:var(--space-8)}}
 </style>

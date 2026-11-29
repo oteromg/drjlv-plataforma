@@ -35,39 +35,38 @@ const faq = [
           <a class="jlv-btn jlv-btn--primary" href="#comprar">{abierto ? 'Ver qué incluye' : 'Apuntarme a la lista'}</a>
           <a class="jlv-btn jlv-btn--secondary" href="/consultas#familiar">Prefiero hablar con el doctor</a>
         </div>
-        <p class="hero__meta mono">6 vídeos · guía PDF · 7 días de garantía</p>
-      </div>
-      <div class="jlv-readouts">
-        <div class="jlv-readout"><span class="jlv-readout__k">Vídeos</span><span class="jlv-readout__v">6</span><span class="jlv-readout__s">menos de 10 min cada uno</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Guía</span><span class="jlv-readout__v">PDF</span><span class="jlv-readout__s">para leer en el móvil</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Capítulos</span><span class="jlv-readout__v">6</span><span class="jlv-readout__s">en el orden en que lo vives</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Garantía</span><span class="jlv-readout__v">7 días</span><span class="jlv-readout__s">devolución completa</span></div>
-      </div>
+              </div>
+      <ul class="incl">
+        <li><span class="bubble"><Icon name="video" size={24} /></span><span><b>6 vídeos</b> de menos de 10 minutos</span></li>
+        <li><span class="bubble"><Icon name="smartphone" size={24} /></span><span><b>Guía en PDF</b> para leer en el móvil</span></li>
+        <li><span class="bubble"><Icon name="book-open" size={24} /></span><span><b>En orden</b>, tal y como lo vives</span></li>
+        <li><span class="bubble"><Icon name="shield-check" size={24} /></span><span><b>7 días</b> de garantía</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec sec--sand">
     <div class="wrap">
-      <SectionHead kicker="Para quién"><Fragment slot="title">Para la familia que está en la sala de <span class="jlv-em">espera</span></Fragment>Si te reconoces en alguna de estas frases, la guía es para ti.</SectionHead>
+      <SectionHead kicker="Para quién"><Fragment slot="title">Para la familia que está en la sala de <span class="jlv-em">espera</span></Fragment></SectionHead>
       <div class="sec__body grid grid--3">
-        <div class="jlv-panel"><h3>"No entiendo lo que me dicen en el parte"</h3><p>Te explico las palabras que vas a oír y qué preguntar para entenderlas.</p></div>
-        <div class="jlv-panel"><h3>"Me asustan las alarmas"</h3><p>Sabrás qué pita, por qué y cuándo no es grave.</p></div>
-        <div class="jlv-panel"><h3>"No sé qué hacer en la visita"</h3><p>Ideas concretas para acompañar, también cuando está dormido.</p></div>
+        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>No entiendo lo que me dicen en el parte</h3><p>Te explico las palabras que vas a oír.</p></div>
+        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>Me asustan las alarmas</h3><p>Sabrás qué pita y cuándo no es grave.</p></div>
+        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>No sé qué hacer en la visita</h3><p>Ideas para acompañar, también si está dormido.</p></div>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead kicker="Qué incluye"><Fragment slot="title">Seis capítulos, en el orden en que lo <span class="jlv-em">vives</span></Fragment>Cada capítulo es un vídeo corto y unas páginas de la guía.</SectionHead>
+      <SectionHead kicker="Qué incluye"><Fragment slot="title">Seis capítulos, en el orden en que lo <span class="jlv-em">vives</span></Fragment></SectionHead>
       <ol class="steps sec__body">
         {modulos.map((m) => <li><div><h3>{m.t}</h3><p>{m.d}</p></div></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap"><Thesis>La familia que entiende lo que pasa pregunta mejor, descansa mejor y acompaña mejor.</Thesis></div>
+  <section class="wrap">
+    <div><Thesis>La familia que entiende lo que pasa pregunta mejor, descansa mejor y acompaña mejor.</Thesis></div>
   </section>
 
   <section class="sec" id="comprar">
@@ -97,11 +96,15 @@ const faq = [
   </section>
 </Base>
 <style>
-  .hero{padding-block:var(--space-12) var(--space-16);background:radial-gradient(120% 80% at 85% 0%,var(--vital-soft),transparent 60%)}
+  .hero{padding-block:var(--space-12) var(--space-16)}
   .hero__in{display:grid;gap:var(--space-12);align-items:center}
   .hero__copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
   .hero__copy .actions{width:100%}
-  .hero__meta{margin:0;font-size:13px;color:var(--muted)}
+  .incl{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+  .incl li{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+  .incl b{font-weight:700}
+  .voz .ic{color:var(--vital);margin-bottom:var(--space-2)}
+  .voz h3{font-size:20px}
   @media (min-width:1024px){.hero__in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
   .buy .jlv-product{gap:var(--space-6)}
   @media (min-width:640px){.buy .jlv-product{padding:var(--space-12)}}
