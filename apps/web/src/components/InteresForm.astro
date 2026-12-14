@@ -1,0 +1,55 @@
+---
+// "Me interesa" de un producto en valoración (o lista de espera). Guarda perfil y si encaja el precio previsto.
+// Se usa suelto (Guía UCI) o dentro de InteresDialog, que rellena producto, nombre y precio al abrirse.
+import { site } from '../config/site';
+import { perfiles } from '../data/productos';
+interface Props { id: string; producto?: string; precio?: string; boton?: string; ok?: string }
+const { id, producto = '', precio = '', boton = 'Me interesa', ok = 'Apuntado. Gracias: tu interés me ayuda a decidir qué preparar primero. Te escribiré cuando esté listo.' } = Astro.props;
+---
+<form class="jlv-interes ifm" id={id} data-endpoint={site.formularios.interes} data-tipo="producto" novalidate>
+  <input type="hidden" name="producto" value={producto} />
+  <div class="ifm__row">
+    <div class="jlv-field">
+      <label for={`${id}-email`}>Email</label>
+      <input class="jlv-input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" required />
+      <span class="jlv-field__hint">Solo para escribirte sobre esto. Baja con un clic.</span>
+    </div>
+    <div class="jlv-field">
+      <label for={`${id}-perfil`}>¿Cuál es tu perfil?</label>
+      <select class="jlv-input" id={`${id}-perfil`} name="perfil">
+        <option value="">Prefiero no decirlo</option>
+        {perfiles.map((p) => <option value={p.id}>{p.label}</option>)}
+      </select>
+    </div>
+  </div>
+  <fieldset class="ifm__precio" hidden={!precio}>
+    <legend>Precio previsto: <b data-precio>{precio}</b>. ¿Lo pagarías?</legend>
+    <div class="jlv-chips">
+      <label class="ifm__opt"><input type="radio" name="precio" value="si" /><span>Sí</span></label>
+      <label class="ifm__opt"><input type="radio" name="precio" value="quiza" /><span>Quizá</span></label>
+      <label class="ifm__opt"><input type="radio" name="precio" value="no" /><span>No</span></label>
+    </div>
+  </fieldset>
+  <label class="jlv-check"><input type="checkbox" name="consentimiento" required /><span>Acepto recibir emails del Dr. Juan Luis Vicente y la <a href="/privacidad">política de privacidad</a>.</span></label>
+  <div class="hp" aria-hidden="true"><label for={`${id}-web`}>No rellenar</label><input id={`${id}-web`} name="web" tabindex="-1" autocomplete="off" /></div>
+  <button class="jlv-btn jlv-btn--primary" type="submit">{boton}</button>
+  <p class="ifm__note">Sin compromiso de compra.</p>
+  <p class="ifm__ok" role="status" hidden>{ok}</p>
+</form>
+<style>
+  .ifm{display:flex;flex-direction:column;gap:var(--space-4)}
+  .ifm__row{display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}
+  @media (min-width:640px){.ifm__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ifm__precio{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
+  .ifm__precio legend{padding:0;margin-bottom:var(--space-2);font-weight:600}
+  .ifm__opt{position:relative}
+  .ifm__opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .ifm__opt span{font:600 15px/1 var(--font-body);display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--radius-pill);border:1.5px solid var(--line);background:var(--panel);color:var(--muted)}
+  .ifm__opt input:checked + span{color:var(--on-brand);border-color:var(--brand);background:var(--brand)}
+  .ifm__opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
+  .ifm .jlv-btn{align-self:flex-start}
+  .ifm__note{margin:calc(-1 * var(--space-2)) 0 0;font-size:14px;color:var(--muted)}
+  .ifm__ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm);color:var(--ink)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<script>import '../scripts/interes.js';</script>

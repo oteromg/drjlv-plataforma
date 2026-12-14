@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Hoja de preguntas para el parte médico</title>
+<style>
+/* Colores del sistema Clara (tokens.css): ink #13201D, muted #4B5A55, vital #0A6E65, brand #4FD1C5, line #C9D3CF, brand-soft #E8F7F4 */
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+@font-face{font-family:Figtree;src:url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0100-024F}
+@page{size:A4;margin:14mm 15mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,sans-serif;color:#13201D;font-size:10.5pt;line-height:1.4}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:2.5px solid #4FD1C5}
+header img{height:11mm}
+header span{font-size:9pt;color:#4B5A55;font-weight:600}
+h1{margin:5mm 0 1mm;font-size:21pt;line-height:1.1;letter-spacing:-.02em}
+.sub{margin:0 0 4mm;color:#4B5A55}
+.meta{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:4mm;margin-bottom:4mm}
+.meta div{border-bottom:1px solid #C9D3CF;padding:5mm 0 1mm;font-size:9pt;color:#4B5A55;font-weight:600}
+ol{list-style:none;margin:0;padding:0;counter-reset:q}
+li{counter-increment:q;margin-bottom:3.2mm;break-inside:avoid}
+li p{margin:0 0 1.2mm;font-weight:700;display:flex;gap:2.5mm;align-items:baseline}
+li p::before{content:counter(q);flex:none;width:6mm;height:6mm;border-radius:50%;background:#E8F7F4;color:#0A6E65;font-size:9pt;display:inline-grid;place-items:center;position:relative;top:-.3mm}
+.l{border-bottom:1px solid #C9D3CF;height:7mm;margin-left:8.5mm}
+.otras{margin-top:1mm;padding:3mm 4mm;border:1.5px dashed #9FDDD5;border-radius:3mm}
+.otras b{display:block;margin-bottom:1mm}
+.otras .l{margin-left:0}
+footer{margin-top:4mm;padding:3mm 4mm;background:#E8F7F4;border-radius:3mm;font-size:9pt;color:#13201D}
+footer p{margin:0}
+footer p+p{margin-top:1mm;color:#4B5A55}
+</style></head>
+<body>
+<header><img src="logo.svg" alt="Dr. Juan Luis Vicente · Médico UCI · PhD"><span>Guía UCI para familias · Recurso gratuito</span></header>
+<h1>Hoja de preguntas para el parte médico</h1>
+<p class="sub">Llévala al parte, pregunta sin miedo y apunta las respuestas. Es normal no acordarse de todo después.</p>
+<div class="meta"><div>Fecha</div><div>Hora</div><div>Quién nos informa</div></div>
+<ol>
+  <li><p>¿Cómo ha pasado las últimas horas? ¿Qué ha cambiado desde el último parte?</p><div class="l"></div><div class="l"></div></li>
+  <li><p>¿Qué significa que esté «estable»? ¿Está mejor, igual o peor?</p><div class="l"></div><div class="l"></div></li>
+  <li><p>¿Qué máquinas y tratamientos lleva ahora y para qué sirve cada uno?</p><div class="l"></div><div class="l"></div></li>
+  <li><p>¿Cuál es el plan para hoy y para los próximos días?</p><div class="l"></div><div class="l"></div></li>
+  <li><p>¿Puede oírnos aunque esté sedado? ¿Qué podemos hacer nosotros en la visita?</p><div class="l"></div><div class="l"></div></li>
+  <li><p>¿Cuándo y cómo nos volveréis a informar? ¿A quién podemos preguntar si surge algo?</p><div class="l"></div><div class="l"></div></li>
+</ol>
+<div class="otras"><b>Mis otras preguntas</b><div class="l"></div><div class="l"></div><div class="l"></div></div>
+<footer>
+  <p><b>Un consejo:</b> si podéis, que vaya siempre la misma persona al parte y lo cuente después al resto de la familia.</p>
+  <p>Contenido informativo. Las decisiones sobre tu familiar las toma su equipo médico. En caso de emergencia, llama al 112.</p>
+</footer>
+</body></html>

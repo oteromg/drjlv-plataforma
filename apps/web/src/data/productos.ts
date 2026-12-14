@@ -1,106 +1,139 @@
-// Escalera de oferta (plan de construcción, 28 nov 2026). Estado: 'abierto' | 'lista' (lista de espera) | 'pronto'.
-export type Producto = {
-  id: string;
-  nombre: string;
-  para: string;
-  audiencia: string;
-  precio: string;
-  nota: string;
-  formato: string;
-  puntos: string[];
-  estado: 'abierto' | 'lista' | 'pronto';
-  fecha?: string;
-  href: string;
-  cta: string;
-  destacado?: boolean;
+// Catálogo de Cursos y guías (doctor, 14 dic 2026).
+// Cada producto tiene uno de cuatro estados y el botón sale del estado:
+//   valoracion  → "Me interesa"                     (investigar demanda; se muestra el precio previsto)
+//   preparacion → "Avisarme del lanzamiento"        (lista de espera)
+//   disponible  → "Comprar" / "Inscribirme"         (venta: enlace de pago en `compra`)
+//   cerrado     → "Avisarme de la próxima edición"  (demanda futura)
+// Las personas interesadas se guardan en Supabase (tabla interest_signals) con su perfil y si les encaja el precio.
+
+export type Estado = 'valoracion' | 'preparacion' | 'disponible' | 'cerrado';
+
+export const estados: Record<Estado, { texto: string; boton: string }> = {
+  valoracion: { texto: 'En valoración', boton: 'Me interesa' },
+  preparacion: { texto: 'En preparación', boton: 'Avisarme del lanzamiento' },
+  disponible: { texto: 'Disponible', boton: 'Comprar' },
+  cerrado: { texto: 'Inscripciones cerradas', boton: 'Avisarme de la próxima edición' },
 };
 
-export const productos: Producto[] = [
+export type Perfil = 'general' | 'familiar' | 'enfermeria' | 'medicina' | 'tcae' | 'fisioterapia' | 'otro-sanitario';
+export const perfiles: { id: Perfil; label: string; sanitario: boolean }[] = [
+  { id: 'general', label: 'Público general', sanitario: false },
+  { id: 'familiar', label: 'Familiar de paciente', sanitario: false },
+  { id: 'enfermeria', label: 'Enfermería', sanitario: true },
+  { id: 'medicina', label: 'Medicina', sanitario: true },
+  { id: 'tcae', label: 'TCAE', sanitario: true },
+  { id: 'fisioterapia', label: 'Fisioterapia', sanitario: true },
+  { id: 'otro-sanitario', label: 'Otra profesión sanitaria', sanitario: true },
+];
+
+type Base = {
+  id: string;
+  titulo: string;
+  estado: Estado;
+  /** Precio previsto (en valoración) o precio real (disponible). Vacío = sin precio todavía. */
+  precio?: string;
+  /** Enlace de pago cuando está disponible. */
+  compra?: string;
+  icono: string;
+};
+
+// A. Guía UCI para familias (tiene página propia: /guia-uci).
+export const guiaUci: Base & { formato: string } = {
+  id: 'guia-uci',
+  titulo: 'Guía UCI para familias',
+  formato: 'Vídeos y material descargable',
+  estado: 'valoracion',
+  precio: '29 €',
+  icono: 'hospital',
+};
+
+// B. Guías prácticas de salud: catálogo visual. Admite guías sueltas, paquetes y, más adelante, cursos en vídeo.
+export type Guia = Base & { tipo: 'guia' | 'paquete' | 'curso-video'; formato: string; tema: 'primeros-auxilios' | 'dia-a-dia' };
+export const temasGuias = [
+  { id: 'primeros-auxilios', label: 'Primeros auxilios' },
+  { id: 'dia-a-dia', label: 'Salud en el día a día' },
+] as const;
+// PENDIENTE (doctor): confirmar el precio previsto de cada guía. 9 € es el escalón de guías del plan.
+export const guias: Guia[] = [
+  { id: 'guia-atragantamiento', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante un atragantamiento', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'hand-helping' },
+  { id: 'guia-rcp', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Aprende a realizar una RCP', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'heart-pulse' },
+  { id: 'guia-ictus', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Cómo reconocer un ictus', formato: 'PDF ilustrado y vídeo', estado: 'valoracion', precio: '9 €', icono: 'brain' },
+  { id: 'guia-primeros-auxilios-casa', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Primeros auxilios en casa', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'house-plus' },
+  { id: 'guia-convulsion', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante una convulsión', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'zap' },
+  { id: 'guia-analitica', tipo: 'guia', tema: 'dia-a-dia', titulo: 'Cómo interpretar tu analítica', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'test-tube' },
+  { id: 'guia-tension', tipo: 'guia', tema: 'dia-a-dia', titulo: 'Cómo medir correctamente tu tensión arterial', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'gauge' },
+];
+
+// C. Formación sanitaria: un único catálogo con filtros combinables.
+// Un curso puede ser para varias profesiones y estar acreditado solo para algunas.
+export const areas = [
+  { id: 'cardiologia-ecg', label: 'Cardiología y ECG' },
+  { id: 'urgencias', label: 'Urgencias y emergencias' },
+  { id: 'cuidados-intensivos', label: 'Cuidados intensivos' },
+  { id: 'ventilacion', label: 'Ventilación mecánica' },
+  { id: 'farmacologia', label: 'Farmacología' },
+  { id: 'pruebas', label: 'Interpretación de pruebas diagnósticas' },
+  { id: 'cuidados', label: 'Cuidados y procedimientos' },
+] as const;
+export type Curso = Base & {
+  destinatarios: Perfil[];
+  /** Profesiones para las que está (o se pide) la acreditación. Vacío = no acreditado. */
+  acreditadoPara: Perfil[];
+  acreditacion: string;
+  modalidad: 'Online' | 'Presencial' | 'Mixta';
+  duracion: string;
+  area: (typeof areas)[number]['id'];
+};
+// PENDIENTE (doctor): lista de propuestas de cursos. El del ECG es el ejemplo de su documento.
+export const cursos: Curso[] = [
   {
-    id: 'test',
-    formato: '5 pruebas · 2 minutos',
-    nombre: 'Test de Reserva',
-    para: 'Para saber cuánto margen tiene tu cuerpo hoy.',
-    audiencia: 'Gratis',
-    precio: '0 €',
-    nota: '2 minutos',
-    puntos: ['Pruebas que haces en casa, sin material', 'Resultado al momento', 'Informe completo por email'],
-    estado: 'abierto',
-    fecha: '21 dic 2026',
-    href: '/test',
-    cta: 'Hacer el test',
-    destacado: true,
-  },
-  {
-    id: 'guia-uci',
-    formato: '6 vídeos y una guía en PDF',
-    nombre: 'Guía UCI para familias',
-    para: 'Para quien tiene a alguien querido ingresado en la UCI.',
-    audiencia: 'Familias',
-    precio: '29 €',
-    nota: 'pago único',
-    puntos: ['Qué hace cada máquina y cada cable', 'Cómo hablar con el equipo médico', 'Seis vídeos cortos y una guía en PDF'],
-    estado: 'lista',
-    fecha: '1 feb 2027',
-    href: '/guia-uci',
-    cta: 'Ver la guía',
-  },
-  {
-    id: 'guias',
-    formato: 'Guías en PDF de un solo tema',
-    nombre: 'Guías prácticas',
-    para: 'Un tema, resuelto en una tarde.',
-    audiencia: 'Para todos',
-    precio: '9 €',
-    nota: 'cada guía',
-    puntos: ['RCP en casa paso a paso', 'Ejercicios contra la pérdida de músculo', 'La maleta para un ingreso'],
-    estado: 'pronto',
-    fecha: 'feb 2027',
-    href: '/programas#guias',
-    cta: 'Avisarme',
-  },
-  {
-    id: 'rcp',
-    formato: '8 lecciones en vídeo',
-    nombre: 'Curso de RCP para familias',
-    para: 'Para saber qué hacer en los primeros minutos.',
-    audiencia: 'Familias',
-    precio: '39 €',
-    nota: 'pago único',
-    puntos: ['RCP en adultos y niños, y uso del DEA', 'Atragantamiento, hemorragias y torniquete', 'Ocho lecciones en vídeo'],
-    estado: 'pronto',
-    fecha: 'jun 2027',
-    href: '/programas#rcp',
-    cta: 'Avisarme',
-  },
-  {
-    id: 'programa',
-    formato: '6 semanas · 18 lecciones',
-    nombre: 'Programa Reserva',
-    para: 'Seis semanas para ganar fuerza según tu test.',
-    audiencia: '40–70 años',
-    precio: '129 €',
-    nota: 'pago único',
-    puntos: ['Tres días de fuerza a la semana', 'Plan ajustado a tu resultado del test', '18 lecciones cortas'],
-    estado: 'pronto',
-    fecha: 'abr 2027',
-    href: '/programas#programa',
-    cta: 'Avisarme',
-  },
-  {
-    id: 'prehab',
-    formato: 'Valoración, plan y 2 revisiones',
-    nombre: 'Prehabilitación antes de operarte',
-    para: 'Para llegar a la cirugía con más margen.',
-    audiencia: 'Si te vas a operar',
-    precio: '390 €',
-    nota: 'con el doctor',
-    puntos: ['Valoración individual', 'Plan de seis semanas', 'Dos revisiones'],
-    estado: 'pronto',
-    fecha: 'mar 2027',
-    href: '/consultas#prehab',
-    cta: 'Avisarme',
+    id: 'curso-ecg',
+    titulo: 'Interpretación del ECG y reconocimiento de arritmias',
+    destinatarios: ['enfermeria'],
+    acreditadoPara: ['enfermeria'],
+    acreditacion: 'Según resolución obtenida para esa actividad y profesión',
+    modalidad: 'Online',
+    duracion: '40 horas',
+    area: 'cardiologia-ecg',
+    estado: 'valoracion',
+    precio: '69 €',
+    icono: 'activity',
   },
 ];
 
-export const estadoTexto = { abierto: 'Disponible', lista: 'Lista de espera', pronto: 'Próximamente' } as const;
+// Las tres categorías de la portada de Cursos y guías.
+export const categorias = [
+  {
+    id: 'guia-uci',
+    icono: 'hospital',
+    titulo: 'Guía UCI para familias',
+    para: 'Para quienes tienen a un ser querido en cuidados intensivos.',
+    texto: 'Entiende qué está ocurriendo, familiarízate con los tratamientos y aprende qué preguntas puedes hacer al equipo médico.',
+    formato: 'Vídeos y material descargable.',
+    href: '/guia-uci',
+    cta: 'Descubrir la guía',
+  },
+  {
+    id: 'guias',
+    icono: 'file-text',
+    titulo: 'Guías prácticas de salud',
+    para: 'Para aprender a cuidar de ti y de los tuyos.',
+    texto: 'Guías breves, visuales y fáciles de consultar sobre primeros auxilios, prevención y situaciones de la vida cotidiana.',
+    formato: 'PDF descargables.',
+    href: '/guias',
+    cta: 'Explorar las guías',
+  },
+  {
+    id: 'formacion',
+    icono: 'graduation-cap',
+    titulo: 'Formación sanitaria',
+    para: 'Para profesionales que quieren seguir aprendiendo.',
+    texto: 'Cursos online y recursos formativos para ampliar tus conocimientos y aplicarlos en la práctica clínica.',
+    formato: 'Enfermería · Medicina · TCAE · Otras profesiones sanitarias.',
+    href: '/formacion',
+    cta: 'Explorar los cursos',
+  },
+];
+
+/** Ids válidos para el formulario de interés (los comprueba la función /api/interes). */
+export const productoIds = [guiaUci.id, ...guias.map((g) => g.id), ...cursos.map((c) => c.id), 'club'];

@@ -1,0 +1,25 @@
+---
+// Franja del Test de Reserva gratis, al final de las páginas de catálogo.
+import Icon from './Icon.astro';
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="ts">
+      <span class="bubble bubble--solid"><Icon name="activity" size={26} /></span>
+      <div class="ts__copy">
+        <p class="jlv-eyebrow">Gratis</p>
+        <h2 class="h-m">¿Cómo está tu reserva física?</h2>
+        <p>Descúbrelo con el Test de Reserva: cinco preguntas sencillas y el resultado al momento.</p>
+      </div>
+      <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test gratis <Icon name="arrow-right" size={20} /></a>
+    </div>
+  </div>
+</section>
+<style>
+  .ts{display:grid;gap:var(--space-4);align-items:center;padding:var(--space-6);background:var(--brand-soft);border:1px solid var(--vital-line);border-radius:var(--radius-xl)}
+  .ts__copy{display:flex;flex-direction:column;gap:var(--space-2)}
+  .ts__copy p{margin:0}
+  .ts__copy p:last-child{color:var(--muted)}
+  .ts .jlv-btn{justify-self:start}
+  @media (min-width:900px){.ts{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-8);padding:var(--space-8) var(--space-12)}}
+</style>

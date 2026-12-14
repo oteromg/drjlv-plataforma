@@ -1,0 +1,58 @@
+---
+// Ventana del botón "Me interesa" de los catálogos. Cualquier botón con data-interes="<id>" la abre
+// (data-nombre, data-precio y data-boton completan el texto).
+import InteresForm from './InteresForm.astro';
+import Icon from './Icon.astro';
+---
+<dialog class="idlg" id="dlg-interes" aria-labelledby="dlg-interes-t">
+  <div class="idlg__in">
+    <button class="idlg__x" type="button" data-cerrar aria-label="Cerrar"><Icon name="x" size={22} /></button>
+    <p class="jlv-eyebrow" data-estado>En valoración</p>
+    <h2 class="h-m" id="dlg-interes-t" data-nombre>Me interesa</h2>
+    <p class="muted idlg__x2">Déjame tu correo y te escribo cuando esté listo. Tu interés me ayuda a decidir qué preparar primero.</p>
+    <InteresForm id="dlg-form" />
+  </div>
+</dialog>
+<style>
+  .idlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--radius-xl);background:var(--panel);color:var(--ink);box-shadow:var(--shadow-photo)}
+  .idlg::backdrop{background:color-mix(in srgb,var(--vital-deep) 55%,transparent)}
+  .idlg__in{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-8) var(--space-6) var(--space-6)}
+  .idlg__in .jlv-eyebrow{margin:0}
+  .idlg__x2{margin:0 0 var(--space-2)}
+  .idlg__x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--radius-pill);background:var(--panel-2);color:var(--ink);cursor:pointer}
+  .idlg :global(.ifm__row){grid-template-columns:minmax(0,1fr)}
+  @media (min-width:640px){.idlg__in{padding:var(--space-12) var(--space-8) var(--space-8)}}
+</style>
+<script>
+  const d = document.getElementById('dlg-interes') as HTMLDialogElement | null;
+  if (d) {
+    const f = d.querySelector('form') as HTMLFormElement;
+    const reset = () => {
+      f.reset();
+      const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.hidden = false; btn.disabled = false;
+      (f.querySelector('[role=status]') as HTMLElement).hidden = true;
+      const note = f.querySelector('.ifm__note') as HTMLElement | null; if (note) note.hidden = false;
+      f.querySelectorAll('.jlv-field--error').forEach((x) => x.classList.remove('jlv-field--error'));
+      return btn;
+    };
+    document.querySelectorAll<HTMLElement>('[data-interes]').forEach((b) =>
+      b.addEventListener('click', (e) => {
+        e.preventDefault();
+        const btn = reset();
+        (f.querySelector('input[name=producto]') as HTMLInputElement).value = b.dataset.interes || '';
+        (d.querySelector('[data-nombre]') as HTMLElement).textContent = b.dataset.nombre || 'Me interesa';
+        (d.querySelector('[data-estado]') as HTMLElement).textContent = b.dataset.estado || '';
+        const precio = b.dataset.precio || '';
+        const fs = f.querySelector('.ifm__precio') as HTMLElement;
+        fs.hidden = !precio;
+        (fs.querySelector('[data-precio]') as HTMLElement).textContent = precio;
+        btn.textContent = b.dataset.boton || 'Me interesa';
+        d.showModal();
+        (f.querySelector('input[type=email]') as HTMLInputElement).focus();
+      }),
+    );
+    d.querySelector('[data-cerrar]')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  }
+</script>

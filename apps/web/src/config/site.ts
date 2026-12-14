@@ -3,8 +3,8 @@ export const site = {
   nombre: 'Dr. Juan Luis Vicente',
   rol: 'Médico UCI · PhD',
   firma: 'Dr. Juan Luis Vicente · Médico UCI · PhD',
-  descripcion:
-    'Médico UCI y doctor en Biomedicina. Te explico la UCI, los primeros auxilios y cómo llegar fuerte a los momentos difíciles.',
+  // Texto del doctor (14 dic 2026): pie y descripción por defecto.
+  descripcion: 'Divulgación médica, formación sanitaria y recursos para pacientes, familias y profesionales de la salud.',
   handle: '@dr.juanluisvicente',
   redes: {
     tiktok: 'https://www.tiktok.com/@dr.juanluisvicente',
@@ -20,16 +20,18 @@ export const site = {
   },
   // Formularios: funciones de Cloudflare Pages (functions/api). Con PUBLIC_FORMS=off (vista previa) no se envía nada.
   formularios: import.meta.env.PUBLIC_FORMS === 'off'
-    ? { lista: '', contacto: '', analitica: '' }
-    : { lista: '/api/lead', contacto: '/api/contacto', analitica: '/api/pv' },
+    ? { lista: '', contacto: '', analitica: '', interes: '' }
+    : { lista: '/api/lead', contacto: '/api/contacto', analitica: '/api/pv', interes: '/api/interes' },
 };
 
-export const nav = [
+// Menú (doctor, 14 dic 2026): fuera Contenidos (las redes ya están en el inicio) y Consultas (oculto hasta decidir las asesorías).
+export const nav: { href: string; label: string; pronto?: boolean }[] = [
   { href: '/test', label: 'Test de Reserva' },
-  { href: '/programas', label: 'Programas' },
-  { href: '/consultas', label: 'Consultas' },
-  { href: '/contenidos', label: 'Contenidos' },
+  { href: '/cursos-y-guias', label: 'Cursos y guías' },
+  { href: '/guia-uci', label: 'Guía UCI' },
+  { href: '/club', label: 'Club', pronto: true },
   { href: '/sobre-mi', label: 'Sobre mí' },
 ];
 
-export const avisoMedico = 'Contenido informativo. No sustituye una consulta médica. Ante síntomas graves, llama al 112.';
+export const avisoMedico =
+  'La información de esta web tiene fines educativos y no sustituye la valoración de un profesional sanitario. En caso de emergencia, llama al 112.';

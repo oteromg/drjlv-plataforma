@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import CursoCard from '../components/CursoCard.astro';
+import InteresDialog from '../components/InteresDialog.astro';
+import AprenderForm from '../components/AprenderForm.astro';
+import Icon from '../components/Icon.astro';
+import { cursos, perfiles, areas } from '../data/productos';
+// C. Formación sanitaria: un único catálogo con filtros combinables (profesión y tipo de formación).
+// El filtro por área se activa solo cuando haya cursos de más de 3 áreas, como pidió el doctor.
+const profesiones = perfiles.filter((p) => p.sanitario);
+const areasConCursos = areas.filter((a) => cursos.some((c) => c.area === a.id));
+const conArea = areasConCursos.length > 3;
+---
+<Base title="Formación sanitaria" description="Cursos online y recursos formativos para enfermería, medicina, TCAE y otras profesiones sanitarias." cta={{ href: '#catalogo', label: 'Ver los cursos', note: 'En valoración' }}>
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow"><a href="/cursos-y-guias">Cursos y guías</a> · Formación sanitaria</p>
+    <h1 class="h-xl">Formación para profesionales que quieren seguir <span class="jlv-em">aprendiendo</span></h1>
+    <p class="lead">Cursos online y recursos formativos para ampliar tus conocimientos y aplicarlos en la práctica clínica.</p>
+    <p class="note">Estos cursos están en valoración. Pulsa «Me interesa» en los que te gustaría hacer: me ayuda a decidir cuáles preparo primero.</p>
+  </header>
+
+  <section class="wrap" id="catalogo">
+    <div class="filtros" aria-label="Filtrar cursos">
+      <fieldset>
+        <legend>¿Cuál es tu categoría profesional?</legend>
+        <div class="jlv-chips" data-filtro="prof">
+          <button class="jlv-chip" type="button" aria-pressed="true" data-v="">Todos</button>
+          {profesiones.map((p) => <button class="jlv-chip" type="button" aria-pressed="false" data-v={p.id}>{p.label}</button>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Tipo de formación</legend>
+        <div class="jlv-chips" data-filtro="acred">
+          <button class="jlv-chip" type="button" aria-pressed="true" data-v="">Todos los cursos</button>
+          <button class="jlv-chip" type="button" aria-pressed="false" data-v="si">Cursos acreditados</button>
+          <button class="jlv-chip" type="button" aria-pressed="false" data-v="no">Cursos no acreditados</button>
+        </div>
+      </fieldset>
+      {conArea && (
+        <fieldset>
+          <legend>Área de conocimiento</legend>
+          <div class="jlv-chips" data-filtro="area">
+            <button class="jlv-chip" type="button" aria-pressed="true" data-v="">Todas</button>
+            {areasConCursos.map((a) => <button class="jlv-chip" type="button" aria-pressed="false" data-v={a.id}>{a.label}</button>)}
+          </div>
+        </fieldset>
+      )}
+    </div>
+    <div class="grid grid--3 lista">{cursos.map((c) => <CursoCard c={c} />)}</div>
+    <p class="vacio" hidden><Icon name="search-x" size={22} /> Todavía no hay cursos con esos filtros. Cuéntame abajo qué te gustaría aprender.</p>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow"><div class="jlv-panel box"><AprenderForm /></div></div>
+  </section>
+  <InteresDialog />
+</Base>
+<style>
+  .page-head .jlv-eyebrow a{color:inherit;text-decoration:none}
+  .note{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--brand-soft);color:var(--ink);max-width:60ch}
+  .filtros{display:flex;flex-direction:column;gap:var(--space-6);margin-bottom:var(--space-8)}
+  .filtros fieldset{border:0;margin:0;padding:0}
+  .filtros legend{padding:0;margin-bottom:var(--space-3);font-weight:600}
+  .vacio{display:flex;gap:var(--space-3);align-items:center;margin:var(--space-6) 0 0;color:var(--muted)}
+  .box{padding:var(--space-6)}@media (min-width:640px){.box{padding:var(--space-12)}}
+</style>
+<script>
+  const sel: Record<string, string> = { prof: '', acred: '', area: '' };
+  const cards = document.querySelectorAll<HTMLElement>('.lista > .cc');
+  const vacio = document.querySelector<HTMLElement>('.vacio');
+  const aplicar = () => {
+    let n = 0;
+    cards.forEach((c) => {
+      const ok = (!sel.prof || (c.dataset.prof || '').split(' ').includes(sel.prof)) && (!sel.acred || c.dataset.acred === sel.acred) && (!sel.area || c.dataset.area === sel.area);
+      c.hidden = !ok; if (ok) n++;
+    });
+    if (vacio) vacio.hidden = n > 0;
+  };
+  document.querySelectorAll<HTMLElement>('[data-filtro]').forEach((g) =>
+    g.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        sel[g.dataset.filtro!] = b.dataset.v || '';
+        aplicar();
+      }),
+    ),
+  );
+</script>

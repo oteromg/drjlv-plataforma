@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import GuiaCard from '../components/GuiaCard.astro';
+import CursoCard from '../components/CursoCard.astro';
+import InteresDialog from '../components/InteresDialog.astro';
+import AprenderForm from '../components/AprenderForm.astro';
+import TestStrip from '../components/TestStrip.astro';
+import Icon from '../components/Icon.astro';
+import { categorias, guias, cursos, guiaUci, type Guia } from '../data/productos';
+// Cursos y guías (doctor, 14 dic 2026): 01 título · 02 tres categorías · 03 destacados o en valoración ·
+// 04 ¿Qué te gustaría aprender? · 05 Test de Reserva gratis · 06 pie.
+// Fuera hasta validar demanda: Curso de RCP (pasa a guías), Programa Reserva y Prehabilitación; sin fechas de 2027
+// ni promesas generales de pago único, acceso para siempre o garantía.
+// Los dos primeros productos que el doctor quiere sondear (audio del 14 dic): Guía UCI y primeros auxilios.
+const destacados: Guia[] = [
+  { ...guiaUci, tipo: 'curso-video', tema: 'dia-a-dia' },
+  guias.find((g) => g.id === 'guia-rcp')!,
+];
+---
+<Base title="Cursos y guías" description="Guías prácticas y formación sanitaria del Dr. Juan Luis Vicente para quienes cuidan de los suyos y para profesionales de la salud.">
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow">Cursos y guías</p>
+    <h1 class="h-xl">Aprender para cuidar <span class="jlv-em">mejor</span>.</h1>
+    <p class="lead">Guías prácticas y formación sanitaria para quienes quieren cuidar de los suyos y para quienes han hecho del cuidado su profesión.</p>
+  </header>
+
+  <section class="wrap">
+    <div class="grid grid--3">
+      {categorias.map((c, i) => (
+        <article class={`jlv-product cat${i === 0 ? ' jlv-product--main' : ''}`}>
+          <span class={`bubble${i === 0 ? ' bubble--solid' : ''}`}><Icon name={c.icono} size={26} /></span>
+          <h2 class="cat__t">{c.titulo}</h2>
+          <p class="cat__para">{c.para}</p>
+          <p class="cat__x">{c.texto}</p>
+          <p class="cat__fmt">{c.formato}</p>
+          <a class={`jlv-btn ${i === 0 ? 'jlv-btn--primary' : 'jlv-btn--secondary'}`} href={c.href}>{c.cta} <Icon name="arrow-right" size={20} /></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <SectionHead kicker="En valoración"><Fragment slot="title">Ayúdame a decidir qué preparo <span class="jlv-em">primero</span></Fragment>Si alguno te interesa, pulsa «Me interesa». Sin compromiso de compra.</SectionHead>
+      <div class="sec__body grid grid--3">
+        {destacados.map((g) => <GuiaCard g={g} />)}
+        {cursos.map((c) => <CursoCard c={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sand">
+    <div class="wrap narrow">
+      <div class="jlv-panel box"><AprenderForm /></div>
+    </div>
+  </section>
+
+  <TestStrip />
+  <InteresDialog />
+</Base>
+<style>
+  .cat{height:100%;gap:var(--space-3)}
+  .cat__t{margin:var(--space-2) 0 0;font-size:24px;line-height:1.2;letter-spacing:-.015em}
+  .cat__para{margin:0;font-weight:600}
+  .cat__x{margin:0;color:var(--muted);flex:1}
+  .cat__fmt{margin:0 0 var(--space-3);font-size:var(--text-small);font-weight:600;color:var(--vital)}
+  .cat .jlv-btn{align-self:flex-start}
+  .box{padding:var(--space-6)}@media (min-width:640px){.box{padding:var(--space-12)}}
+</style>

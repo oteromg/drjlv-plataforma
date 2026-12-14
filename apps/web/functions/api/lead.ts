@@ -2,7 +2,7 @@
 import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
 import { puntuar, TEST_VERSION, CONSENTIMIENTOS } from '../../src/data/test';
 
-const INTERESES = new Set(['general', 'test', 'guia-uci', 'prehab', 'lanzamientos']);
+const INTERESES = new Set(['general', 'cartas', 'test', 'guia-uci', 'club', 'prehab', 'lanzamientos']);
 
 export const onRequestPost = async ({ request, env, waitUntil }: { request: Request; env: Env; waitUntil: (p: Promise<unknown>) => void }) => {
   if (!sameOrigin(request)) return json({ error: 'origen no permitido' }, 403);
