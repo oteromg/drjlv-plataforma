@@ -1,6 +1,6 @@
 // POST /api/lead · alta en la lista (y, si viene del test, guarda las respuestas con consentimiento de salud).
 import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
-import { puntuar, TEST_VERSION, CONSENTIMIENTOS } from '../../src/data/test';
+import { evaluar, TEST_VERSION, CONSENTIMIENTOS } from '../../src/data/test';
 
 const INTERESES = new Set(['general', 'cartas', 'test', 'guia-uci', 'club', 'prehab', 'lanzamientos']);
 
@@ -23,9 +23,10 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
   if (interes === 'test') {
     if (body.consentimiento_salud !== true) return json({ error: 'Para guardar tus respuestas necesito tu consentimiento explícito.' }, 422);
     const respuestas = (body.respuestas && typeof body.respuestas === 'object' ? body.respuestas : {}) as Record<string, unknown>;
-    const p = puntuar(respuestas);
-    if (!p) return json({ error: 'Faltan respuestas del test.' }, 422);
-    test = { version: TEST_VERSION, respuestas, ...p };
+    const ev = evaluar(respuestas);
+    if (!ev) return json({ error: 'Faltan respuestas del test.' }, 422);
+    // puntuacion = escala FRAIL (0–5); resultado = su clasificación; el perfil por dimensiones va con las respuestas.
+    test = { version: TEST_VERSION, respuestas: { ...respuestas, evaluacion: ev }, puntuacion: ev.frail, resultado: ev.clasificacion };
   }
 
   try {
@@ -50,7 +51,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         sender: { name: 'Dr. Juan Luis Vicente', email: env.SENDER_EMAIL },
         to: [{ email, name: nombre || undefined }],
         templateId: Number(env.BREVO_INFORME_TEMPLATE_ID),
-        params: { NOMBRE: nombre, RESULTADO: test.resultado, PUNTOS: test.puntuacion, RESPUESTAS: test.respuestas },
+        params: { NOMBRE: nombre, RESULTADO: test.resultado, PUNTOS: test.puntuacion, PERFIL: (test.respuestas as { evaluacion: { perfil: unknown } }).evaluacion.perfil, RESPUESTAS: test.respuestas },
       }).catch((e) => console.error(e)),
     );
   }
