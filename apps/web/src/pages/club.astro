@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+// Club (doctor, 14 dic 2026): sustituye a la pestaña Contenidos. Formato y nombre por definir; de momento, "próximamente" y lista de interés.
+---
+<Base title="Club" description="Un club para seguir aprendiendo medicina con el Dr. Juan Luis Vicente. Próximamente." cta={{ href: '#club', label: 'Avisarme', note: 'Próximamente' }}>
+  <header class="wrap page-head">
+    <p class="jlv-eyebrow">Próximamente</p>
+    <h1 class="h-xl">El club para seguir aprendiendo <span class="jlv-em">juntos</span></h1>
+    <p class="lead">Estoy preparando un espacio nuevo para la comunidad. Si te interesa, déjame tu correo y te aviso el primero.</p>
+  </header>
+  <section class="sec sec--tight" id="club">
+    <div class="wrap narrow">
+      <div class="jlv-panel jlv-panel--main box">
+        <span class="bubble bubble--solid"><Icon name="users-round" size={26} /></span>
+        <LeadForm id="lista-club" interes="club" titulo="Avísame cuando abra el club" texto="Te escribo cuando esté listo. Nada más." boton="Avisarme" />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .box{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-6)}
+  @media (min-width:640px){.box{padding:var(--space-12)}}
+</style>

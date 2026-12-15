@@ -4,10 +4,29 @@ import SectionHead from '../components/SectionHead.astro';
 import Faq from '../components/Faq.astro';
 import Callout from '../components/Callout.astro';
 import Thesis from '../components/Thesis.astro';
-import LeadForm from '../components/LeadForm.astro';
+import InteresForm from '../components/InteresForm.astro';
 import Icon from '../components/Icon.astro';
-// Plantilla de página de venta. Hasta el lanzamiento (1 feb 2027) el botón lleva a la lista de espera; después, a Stripe.
+// Guía UCI para familias (doctor, 14 dic 2026). En validación: el botón lleva al formulario de interés.
+// Cuando abra: abierto = true y compra = enlace de Stripe → "Acceder a la guía · 29 €".
 const abierto = false;
+const compra = '#pendiente-stripe-guia-uci';
+// PENDIENTE (doctor): enlace al capítulo gratuito. Mientras esté vacío, se muestra como «Próximamente».
+const capituloGratis = '';
+const hoja = '/descargas/hoja-preguntas-parte-medico.pdf';
+const incluye = [
+  { i: 'video', t: 'Vídeos breves', d: 'explicados por un médico intensivista' },
+  { i: 'file-down', t: 'Guía descargable', d: 'para consultar en cualquier momento' },
+  { i: 'book-a', t: 'Diccionario', d: 'de términos médicos en lenguaje sencillo' },
+  { i: 'clipboard-list', t: 'Plantilla de preguntas', d: 'para el parte médico' },
+];
+const preguntas = [
+  '¿Qué significa que esté estable?',
+  '¿Puede escucharme aunque esté sedado?',
+  '¿Por qué necesita tantas máquinas?',
+  '¿Qué significan todas esas alarmas?',
+  '¿Qué debería preguntar al médico?',
+  '¿Qué pasará cuando salga de la UCI?',
+];
 const modulos = [
   { t: 'Qué es la UCI y quién es quién', d: 'Médicos, enfermeras, TCAE: a quién preguntar cada cosa.' },
   { t: 'Las máquinas y los cables', d: 'Respirador, monitor, bombas, vías: qué hace cada uno y qué significan las alarmas.' },
@@ -19,39 +38,36 @@ const modulos = [
 const faq = [
   { q: '¿Esto no está ya gratis en tus vídeos?', a: 'Los vídeos responden dudas sueltas. La guía lo ordena todo en el orden en que lo vas a vivir, con lo que preguntar en cada momento y una hoja para apuntar los partes.' },
   { q: '¿Sustituye lo que me diga el equipo médico?', a: 'No. Te ayuda a entenderles y a preguntar mejor. Las decisiones sobre tu familiar son siempre de su equipo.' },
-  { q: 'No tengo tiempo, estoy en el hospital todo el día', a: 'Son seis vídeos de menos de diez minutos y una guía en PDF que puedes leer en el móvil en la sala de espera.' },
-  { q: '¿Cómo accedo después de pagar?', a: 'Recibes un email con tu acceso al momento. Entras con ese email desde cualquier móvil u ordenador.' },
-  { q: '¿Y si no me sirve?', a: 'Tienes 7 días de garantía. Escríbeme y te devuelvo el dinero.' },
+  { q: 'No tengo tiempo, estoy en el hospital todo el día', a: 'Son vídeos breves y una guía que puedes leer en el móvil en la sala de espera.' },
 ];
 ---
-<Base title="Guía UCI para familias" description="Entiende la UCI cuando alguien a quien quieres está ingresado: las máquinas, el equipo y qué preguntar." cta={{ href: '#comprar', label: abierto ? 'Comprar la guía' : 'Apuntarme', note: '6 vídeos · guía PDF' }}>
+<Base title="Guía UCI para familias" description="Una guía creada desde dentro de la UCI para ayudarte a comprender lo que está ocurriendo y afrontar la incertidumbre del ingreso." cta={{ href: abierto ? compra : '#interes', label: abierto ? 'Acceder a la guía' : 'Me interesa la guía', note: 'Para familias' }}>
   <section class="hero">
     <div class="wrap hero__in">
       <div class="hero__copy">
         <div class="jlv-endorse"><span class="jlv-endorse__product">Guía UCI para familias</span><span class="jlv-endorse__by">del Dr. Juan Luis Vicente</span></div>
-        <h1 class="h-xl">Es normal no entender la UCI. Te explico qué está <span class="jlv-em">pasando</span>.</h1>
-        <p class="lead">Si alguien a quien quieres está ingresado, esta guía te ayuda a entender las máquinas, hablar con el equipo y cuidarte tú también.</p>
+        <h1 class="h-xl">Lo que me gustaría poder explicar a cada <span class="jlv-em">familia</span>.</h1>
+        <p class="lead">Una guía creada desde dentro de la UCI para ayudarte a comprender lo que está ocurriendo y afrontar la incertidumbre del ingreso.</p>
         <div class="actions actions--stack">
-          <a class="jlv-btn jlv-btn--primary" href="#comprar">{abierto ? 'Ver qué incluye' : 'Apuntarme a la lista'}</a>
-          <a class="jlv-btn jlv-btn--secondary" href="/consultas#familiar">Prefiero hablar con el doctor</a>
+          {abierto
+            ? <a class="jlv-btn jlv-btn--primary" href={compra}>Acceder a la guía · 29 € <Icon name="arrow-right" size={20} /></a>
+            : <a class="jlv-btn jlv-btn--primary" href="#interes">Quiero conocer la guía <Icon name="arrow-right" size={20} /></a>}
+          {capituloGratis
+            ? <a class="jlv-btn jlv-btn--secondary" href={capituloGratis}>Ver un capítulo gratuito <Icon name="arrow-right" size={20} /></a>
+            : <span class="jlv-btn jlv-btn--secondary cap-pronto" aria-disabled="true">Capítulo gratuito <span class="jlv-badge jlv-badge--soft">Próximamente</span></span>}
         </div>
-              </div>
+      </div>
       <ul class="incl">
-        <li><span class="bubble"><Icon name="video" size={24} /></span><span><b>6 vídeos</b> de menos de 10 minutos</span></li>
-        <li><span class="bubble"><Icon name="smartphone" size={24} /></span><span><b>Guía en PDF</b> para leer en el móvil</span></li>
-        <li><span class="bubble"><Icon name="book-open" size={24} /></span><span><b>En orden</b>, tal y como lo vives</span></li>
-        <li><span class="bubble"><Icon name="shield-check" size={24} /></span><span><b>7 días</b> de garantía</span></li>
+        {incluye.map((x) => <li><span class="bubble"><Icon name={x.i} size={24} /></span><span><b>{x.t}</b> {x.d}</span></li>)}
       </ul>
     </div>
   </section>
 
   <section class="sec sec--sand">
     <div class="wrap">
-      <SectionHead kicker="Para quién"><Fragment slot="title">Para la familia que está en la sala de <span class="jlv-em">espera</span></Fragment></SectionHead>
+      <SectionHead kicker="¿Te resulta familiar?"><Fragment slot="title">Las preguntas que surgen cuando alguien ingresa en la <span class="jlv-em">UCI</span></Fragment></SectionHead>
       <div class="sec__body grid grid--3">
-        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>No entiendo lo que me dicen en el parte</h3><p>Te explico las palabras que vas a oír.</p></div>
-        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>Me asustan las alarmas</h3><p>Sabrás qué pita y cuándo no es grave.</p></div>
-        <div class="jlv-panel voz"><Icon name="quote" size={26} /><h3>No sé qué hacer en la visita</h3><p>Ideas para acompañar, también si está dormido.</p></div>
+        {preguntas.map((q) => <div class="jlv-panel voz"><Icon name="message-circle-question" size={26} /><h3>{q}</h3></div>)}
       </div>
     </div>
   </section>
@@ -65,37 +81,46 @@ const faq = [
     </div>
   </section>
 
-  <section class="wrap">
-    <div><Thesis>La familia que entiende lo que pasa pregunta mejor, descansa mejor y acompaña mejor.</Thesis></div>
-  </section>
-
-  <section class="sec" id="comprar">
-    <div class="wrap narrow buy">
-      <div class="jlv-product jlv-product--main">
-        <div class="jlv-endorse"><span class="jlv-endorse__product">Guía UCI para familias</span><span class="jlv-endorse__by">del Dr. Juan Luis Vicente</span></div>
-        <div class="jlv-product__price">29 € <small>pago único · IVA incluido</small></div>
-        <ul class="ticks">
-          <li><Icon name="video" size={20} /><span>6 vídeos de menos de 10 minutos</span></li>
-          <li><Icon name="file-text" size={20} /><span>Guía en PDF con hoja para apuntar los partes</span></li>
-          <li><Icon name="book-open" size={20} /><span>Acceso para siempre, con actualizaciones</span></li>
-          <li><Icon name="shield-check" size={20} /><span>7 días de garantía de devolución</span></li>
-        </ul>
-        {abierto
-          ? <a class="jlv-btn jlv-btn--primary" href="#pendiente-stripe-guia-uci">Comprar la guía</a>
-          : <LeadForm id="lista-guia" interes="guia-uci" titulo="Abre el 1 de febrero" texto="Apúntate y te aviso el primer día." boton="Apuntarme" compact />}
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="gratis">
+        <span class="bubble bubble--solid"><Icon name="clipboard-list" size={26} /></span>
+        <div class="gratis__copy">
+          <p class="jlv-eyebrow">Recurso gratuito</p>
+          <h2 class="h-m">¿Tienes que hablar hoy con el médico?</h2>
+          <p>He preparado una hoja con las preguntas que puedes hacer durante el parte médico y un espacio para anotar las respuestas.</p>
+        </div>
+        <a class="jlv-btn jlv-btn--primary" href={hoja} download>Descargar la hoja de preguntas <Icon name="arrow-right" size={20} /></a>
       </div>
     </div>
   </section>
 
+  <section class="wrap">
+    <div><Thesis>No siempre podemos dar a una familia las respuestas que espera, pero siempre debemos intentar que entienda lo que está ocurriendo.</Thesis></div>
+  </section>
+
   <section class="sec">
     <div class="wrap narrow">
-      <SectionHead kicker="Dudas"><Fragment slot="title">Preguntas <span class="jlv-em">frecuentes</span></Fragment>Si tienes otra, escríbeme.</SectionHead>
+      <SectionHead kicker="Dudas"><Fragment slot="title">Preguntas <span class="jlv-em">frecuentes</span></Fragment></SectionHead>
       <div class="sec__body"><Faq items={faq} /></div>
+    </div>
+  </section>
+
+  <section class="sec sec--sand" id="interes">
+    <div class="wrap narrow">
+      <div class="jlv-panel jlv-panel--main box">
+        <h2 class="h-m">Estoy preparando esta guía.</h2>
+        <p class="box__x">Si te gustaría tener acceso a ella cuando esté disponible, déjame tu correo electrónico. Tu interés me ayudará a decidir su desarrollo.</p>
+        {abierto
+          ? <a class="jlv-btn jlv-btn--primary" href={compra}>Acceder a la guía · 29 €</a>
+          : <InteresForm id="interes-guia" producto="guia-uci" precio="29 €" boton="Me interesa la guía" />}
+      </div>
       <div class="sec__body"><Callout>Contenido informativo. No sustituye la información del equipo médico de tu familiar.</Callout></div>
     </div>
   </section>
 </Base>
 <style>
+  .cap-pronto{cursor:default;opacity:.85;gap:var(--space-2)}
   .hero{padding-block:var(--space-12) var(--space-16)}
   .hero__in{display:grid;gap:var(--space-12);align-items:center}
   .hero__copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
@@ -104,8 +129,16 @@ const faq = [
   .incl li{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
   .incl b{font-weight:700}
   .voz .ic{color:var(--vital);margin-bottom:var(--space-2)}
-  .voz h3{font-size:20px}
+  .voz h3{font-size:20px;line-height:1.3}
+  .gratis{display:grid;gap:var(--space-4);align-items:center;padding:var(--space-6);background:var(--panel);border:1.5px dashed var(--vital-line);border-radius:var(--radius-xl)}
+  .gratis__copy{display:flex;flex-direction:column;gap:var(--space-2)}
+  .gratis__copy p{margin:0}
+  .gratis__copy p:last-child{color:var(--muted)}
+  .gratis .jlv-btn{justify-self:start}
+  @media (min-width:900px){.gratis{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-8);padding:var(--space-8) var(--space-12)}}
+  .box{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6)}
+  .box h2,.box__x{margin:0}
+  .box__x{color:var(--muted)}
+  @media (min-width:640px){.box{padding:var(--space-12)}}
   @media (min-width:1024px){.hero__in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
-  .buy .jlv-product{gap:var(--space-6)}
-  @media (min-width:640px){.buy .jlv-product{padding:var(--space-12)}}
 </style>

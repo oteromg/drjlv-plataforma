@@ -3,44 +3,68 @@ import Base from '../layouts/Base.astro';
 import Thesis from '../components/Thesis.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import { site } from '../config/site';
+import SectionHead from '../components/SectionHead.astro';
+// Texto del doctor (14 dic 2026).
+const facetas = [
+  { i: 'stethoscope', t: 'Medicina Intensiva', d: 'Médico especialista en el paciente crítico.' },
+  { i: 'microscope', t: 'Investigación', d: 'Tesis doctoral en Biomedicina.' },
+  { i: 'graduation-cap', t: 'Docencia universitaria', d: 'Profesor colaborador universitario.' },
+  { i: 'megaphone', t: 'Divulgación médica', d: 'Creo contenido educativo para acercar la medicina y la evidencia científica a la población general.' },
+];
 ---
-<Base title="Sobre mí" description="Juan Luis Vicente, médico UCI y doctor en Biomedicina (PhD). Por qué divulgo sobre la UCI y la reserva física.">
+<Base title="Sobre mí" description="Juan Luis Vicente, médico especialista en Medicina Intensiva, doctor en Biomedicina y docente universitario.">
   <header class="wrap page-head about">
     <div class="about__copy">
       <p class="jlv-eyebrow">Sobre mí</p>
-      <h1 class="h-xl">Trabajo donde se ve quién tiene <span class="jlv-em">reserva</span></h1>
-      <p class="lead">Soy Juan Luis Vicente, médico UCI y doctor en Biomedicina. En la UCI he aprendido que la edad no lo decide todo: decide el margen con el que llegas.</p>
+      <h1 class="h-xl">Soy Juan Luis <span class="jlv-em">Vicente</span>.</h1>
+      <p class="lead about__rol">Médico especialista en Medicina Intensiva, doctor en Biomedicina y docente universitario.</p>
+      <p class="lead">Compagino la práctica clínica, la investigación y la docencia con una de mis grandes pasiones: explicar la medicina de forma sencilla sin renunciar al rigor científico.</p>
     </div>
-    <div class="about__photo"><Photo kind="retrato" eager sizes="(min-width: 900px) 420px, 100vw" /></div>
+    <div class="about__photo"><Photo kind="consulta" eager sizes="(min-width: 900px) 420px, 100vw" alt="El Dr. Juan Luis Vicente con el pijama verde de la UCI, en su consulta" /></div>
   </header>
-  <section class="wrap prose">
-    <div class="draft"><b>Borrador</b><span>Texto para que el doctor lo revise y lo cuente con sus palabras.</span></div>
-    <h2>Por qué cuento lo que pasa en la UCI</h2>
-    <p>Cada semana veo a pacientes de la misma edad evolucionar de forma muy distinta. Muchas veces la diferencia está en algo que se puede trabajar antes: la fuerza, el músculo, la preparación.</p>
-    <p>También veo a familias que esperan horas sin entender qué pasa. Por eso empecé a explicarlo en vídeo, en abril de 2026. Hoy más de 79.000 personas siguen esos vídeos.</p>
-    <h2>Qué encontrarás aquí</h2>
-    <ul>
-      <li>El Test de Reserva, para saber cuánto margen tienes hoy.</li>
-      <li>Guías y cursos para familias: la UCI por dentro y primeros auxilios.</li>
-      <li>Programas para ganar fuerza y llegar mejor a una cirugía.</li>
-    </ul>
-  </section>
+
   <section class="sec">
+    <div class="wrap prose">
+      <h2>De la UCI a la divulgación</h2>
+      <p>Una de las partes más importantes de mi trabajo como intensivista es sentarme delante de una familia y explicar en pocos minutos conceptos médicos que a nosotros nos ha llevado años aprender.</p>
+      <ul class="dudas">
+        <li>¿Qué significa que esté estable?</li>
+        <li>¿Por qué necesita un respirador?</li>
+        <li>¿Puede escucharme aunque esté sedado?</li>
+        <li>¿Se va a recuperar?</li>
+      </ul>
+      <p>Son preguntas que forman parte de mi día a día.</p>
+      <p>Cuando empecé a divulgar medicina en redes sociales, descubrí que muchas de esas dudas también existían fuera del hospital. Y que uno de los comentarios que más se repetía en mis vídeos era precisamente lo fácil que resultaba entender algo que hasta entonces parecía complicado.</p>
+      <p>Eso es lo que quiero seguir haciendo aquí. Compartir lo que sé, lo que investigo y lo que sigo aprendiendo cada día, tanto con quienes quieren comprender mejor su salud como con quienes han elegido dedicarse profesionalmente al cuidado de los demás.</p>
+    </div>
+  </section>
+
+  <section class="sec sec--sand">
     <div class="wrap">
-      <div class="jlv-readouts creds">
-        <div class="jlv-readout"><span class="jlv-readout__k">Especialidad</span><span class="jlv-readout__v">UCI</span><span class="jlv-readout__s">Medicina Intensiva</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Doctorado</span><span class="jlv-readout__v">PhD</span><span class="jlv-readout__s">en Biomedicina</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Comunidad</span><span class="jlv-readout__v">79.600</span><span class="jlv-readout__s">en TikTok e Instagram</span></div>
-        <div class="jlv-readout"><span class="jlv-readout__k">Prensa</span><span class="jlv-readout__v">Infobae</span><span class="jlv-readout__s">entrevistas, sep 2026</span></div>
+      <SectionHead kicker="Quién soy"><Fragment slot="title">Cuatro facetas de una misma <span class="jlv-em">vocación</span></Fragment></SectionHead>
+      <div class="sec__body grid grid--4">
+        {facetas.map((f) => <div class="jlv-panel faceta"><span class="bubble"><Icon name={f.i} size={24} /></span><h3>{f.t}</h3><p>{f.d}</p></div>)}
       </div>
     </div>
   </section>
+
+  <section class="sec">
+    <div class="wrap prose">
+      <h2>Lo que la UCI me ha enseñado</h2>
+      <p>Trabajar con pacientes críticos ha cambiado mi manera de entender la salud.</p>
+      <p>He visto cómo personas de la misma edad y con enfermedades similares pueden evolucionar de formas completamente diferentes. Y eso me ha llevado a interesarme especialmente por todo lo que ocurre antes de enfermar.</p>
+      <p>La prevención, el envejecimiento, la fuerza muscular y la capacidad que tiene nuestro organismo para afrontar una enfermedad son algunos de los temas que más me apasionan.</p>
+      <p>También creo que todos deberíamos tener unos conocimientos básicos de primeros auxilios, entender mejor las enfermedades que nos afectan y disponer de herramientas para tomar decisiones informadas sobre nuestra salud.</p>
+      <p><b>Ese es el conocimiento que quiero compartir contigo.</b></p>
+    </div>
+  </section>
+
   <section class="wrap"><Thesis>Prefiero que me conozcas por un vídeo en tu casa que por primera vez en una UCI.</Thesis></section>
+
   <section class="sec">
     <div class="wrap actions actions--stack">
-      <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test <Icon name="arrow-right" size={20} /></a>
-      <a class="jlv-btn jlv-btn--secondary" href={site.redes.youtube} target="_blank" rel="noopener">Ver mi canal de YouTube</a>
+      <a class="jlv-btn jlv-btn--primary" href="/cursos-y-guias">Explorar cursos y guías <Icon name="arrow-right" size={20} /></a>
+      <a class="jlv-btn jlv-btn--secondary" href="/test">Hacer el test de reserva <Icon name="arrow-right" size={20} /></a>
     </div>
   </section>
 </Base>
@@ -48,10 +72,16 @@ import { site } from '../config/site';
   .about{display:grid;gap:var(--space-8);align-items:end}
   .about__copy{display:flex;flex-direction:column;gap:var(--space-4)}
   .about__copy .jlv-eyebrow{margin:0}
+  .about__rol{color:var(--ink);font-weight:600}
   @media (min-width:900px){.about{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}}
   @media (max-width:899px){.about__photo{order:-1}}
   .about__photo{display:block;max-width:100%;border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-photo)}
   .about__photo :global(img){width:100%;height:auto;display:block}
-  @media (min-width:1024px){.creds{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .prose .draft{margin-bottom:var(--space-6)}
+  @media (max-width:899px){.about__photo{aspect-ratio:1/1}.about__photo :global(picture),.about__photo :global(img){height:100%;object-fit:cover;object-position:50% 20%}}
+  .prose h2:first-child{margin-top:0}
+  .dudas{list-style:none;padding:0;display:grid;gap:var(--space-2)}
+  .dudas li{margin:0;padding:var(--space-3) var(--space-4);border-left:3px solid var(--brand);background:var(--panel-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-weight:600}
+  .faceta{display:flex;flex-direction:column;gap:var(--space-3);height:100%}
+  .faceta h3{margin:var(--space-2) 0 0;font-size:20px}
+  .faceta p{margin:0;color:var(--muted)}
 </style>

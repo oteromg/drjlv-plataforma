@@ -4,45 +4,51 @@ import Photo from '../components/Photo.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Thesis from '../components/Thesis.astro';
 import LeadForm from '../components/LeadForm.astro';
-import VideoCard from '../components/VideoCard.astro';
-import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
-import videos from '../data/videos.json';
+import BrandIcon from '../components/BrandIcon.astro';
 import { site } from '../config/site';
-const top = [...videos].filter((v) => v.pilar !== 'Actualidad').sort((a, b) => b.vistas - a.vistas).slice(0, 3);
-// Tres puertas según lo que trae a cada persona. Sin precios: el precio solo aparece donde se decide.
+// Portada (doctor, 14 dic 2026): 01 hero · 02 segmentación · 03 de qué hablo · 04 frase · 05 comunidad · 06 sobre mí · 07 cartas · 08 pie.
+// Sin precios: el precio solo aparece donde se decide.
 const caminos = [
-  { icon: 'activity', t: 'Quiero saber cómo estoy', d: 'Test de Reserva: 5 pruebas en casa, resultado al momento.', href: '/test', cta: 'Hacer el test', main: true },
-  { icon: 'hospital', t: 'Tengo a alguien en la UCI', d: 'Guía para entender qué pasa y qué preguntar.', href: '/guia-uci', cta: 'Ver la guía' },
-  { icon: 'dumbbell', t: 'Quiero ganar fuerza', d: 'Programas para llegar con margen a lo que venga.', href: '/programas', cta: 'Ver programas' },
+  { icon: 'activity', t: 'Quiero conocer mi reserva', d: 'Descubre cómo está tu reserva física con unas preguntas sencillas.', href: '/test', cta: 'Hacer el test gratis', main: true },
+  { icon: 'heart-handshake', t: 'Quiero aprender a cuidar', d: 'Aprende primeros auxilios, prevención y cómo actuar ante una emergencia.', href: '/guias', cta: 'Explorar formación' },
+  { icon: 'hospital', t: 'Tengo un familiar en la UCI', d: 'Comprende qué está pasando y qué puedes preguntar al equipo médico.', href: '/guia-uci', cta: 'Acceder a la guía' },
+  { icon: 'stethoscope', t: 'Soy profesional sanitario', d: 'Amplía tus conocimientos con formación, recursos clínicos y actualidad científica.', href: '/formacion', cta: 'Explorar recursos' },
 ];
 const temas = [
-  { icon: 'activity', t: 'Músculo y reserva' },
-  { icon: 'heart-pulse', t: 'RCP y primeros auxilios' },
+  { icon: 'shield-plus', t: 'Salud y prevención' },
+  { icon: 'dumbbell', t: 'Músculo y longevidad' },
+  { icon: 'heart-pulse', t: 'Primeros auxilios' },
+  { icon: 'pill', t: 'Enfermedades y tratamientos' },
   { icon: 'building-2', t: 'La UCI por dentro' },
-  { icon: 'users', t: 'Familias' },
+  { icon: 'microscope', t: 'Ciencia y actualidad médica' },
 ];
+const redes = [
+  { k: 'youtube', t: 'YouTube', cta: 'Ver canal', href: site.redes.youtube },
+  { k: 'instagram', t: 'Instagram', cta: 'Ver perfil', href: site.redes.instagram },
+  { k: 'tiktok', t: 'TikTok', cta: 'Ver perfil', href: site.redes.tiktok },
+] as const;
 ---
 <Base>
   <section class="hero">
     <div class="wrap hero__in">
       <div class="hero__media">
-        <Photo eager class="hero__photo" sizes="(min-width: 1024px) 520px, 100vw" />
+        <Photo kind="consulta" eager class="hero__photo" sizes="(min-width: 1024px) 520px, 100vw" alt="El Dr. Juan Luis Vicente con el pijama verde de la UCI, en su consulta" />
         <div class="jlv-lower hero__lower">
           <span class="jlv-lower__name"><span class="jlv-live" aria-hidden="true"></span>Dr. Juan Luis Vicente</span>
-          <span class="jlv-lower__role">Médico UCI · PhD</span>
+          <span class="jlv-lower__role">{site.rol}</span>
         </div>
       </div>
       <div class="hero__copy">
-        <h1 class="h-xl">He visto quién aguanta en la UCI. Te enseño a llegar con <span class="jlv-em">reserva</span>.</h1>
-        <p class="lead">La UCI, los primeros auxilios y la fuerza que marca la diferencia, explicados por un médico de UCI.</p>
+        <h1 class="h-xl">La medicina es compleja. <span class="jlv-em">Entenderla</span> no debería serlo.</h1>
+        <p class="lead">Un punto de encuentro para pacientes, familias y profesionales sanitarios que quieren aprender, resolver dudas y estar al día en medicina.</p>
         <div class="actions actions--stack">
           <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test gratis <Icon name="arrow-right" size={20} /></a>
-          <a class="jlv-btn jlv-btn--secondary" href="/guia-uci">Tengo a alguien en la UCI</a>
+          <a class="jlv-btn jlv-btn--secondary" href="/guia-uci">Tengo a alguien en la UCI <Icon name="arrow-right" size={20} /></a>
         </div>
         <dl class="facts">
-          <div><dt>personas le siguen</dt><dd>79.600</dd></div>
-          <div><dt>vistas en sus vídeos</dt><dd>10,7 M</dd></div>
+          <div><dt>seguidores</dt><dd>+100.000</dd></div>
+          <div><dt>visualizaciones</dt><dd>+23 M</dd></div>
         </dl>
       </div>
     </div>
@@ -51,7 +57,7 @@ const temas = [
   <section class="sec sec--sand">
     <div class="wrap">
       <SectionHead kicker="Por dónde empezar"><Fragment slot="title">¿Qué te trae por aquí?</Fragment></SectionHead>
-      <div class="sec__body grid grid--3">
+      <div class="sec__body grid grid--4 ways">
         {caminos.map((c) => (
           <a class={`way${c.main ? ' way--main' : ''}`} href={c.href}>
             <span class={`bubble${c.main ? ' bubble--solid' : ''}`}><Icon name={c.icon} size={26} /></span>
@@ -66,7 +72,7 @@ const temas = [
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead kicker="De qué hablo"><Fragment slot="title">Lo que aprendo en la UCI, contado para tu <span class="jlv-em">casa</span></Fragment></SectionHead>
+      <SectionHead kicker="De qué hablo"><Fragment slot="title">Del interior de una UCI a tu <span class="jlv-em">día a día</span></Fragment></SectionHead>
       <ul class="sec__body temas">
         {temas.map((t) => <li><span class="bubble"><Icon name={t.icon} size={24} /></span>{t.t}</li>)}
       </ul>
@@ -74,18 +80,23 @@ const temas = [
   </section>
 
   <section class="wrap">
-    <Thesis>No sobrevive el más joven. Sobrevive el que llega con más reserva.</Thesis>
+    <Thesis>Prefiero que me conozcas por un vídeo en tu casa que por primera vez en una UCI.</Thesis>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="comunidad">
     <div class="wrap">
-      <SectionHead kicker="Lo más visto"><Fragment slot="title">Empieza por los vídeos que más ayudaron</Fragment></SectionHead>
-      <div class="sec__body">
-        <div class="grid grid--3 videos">
-          {top.map((v) => <VideoCard titulo={v.titulo} pilar={v.pilar} vistas={v.vistas} href={site.redes.tiktok} />)}
-        </div>
-        <a class="jlv-btn jlv-btn--ghost more" href="/contenidos">Ver todos los vídeos <Icon name="arrow-right" size={20} /></a>
-      </div>
+      <SectionHead kicker="Mi comunidad" center><Fragment slot="title">Sigamos aprendiendo <span class="jlv-em">juntos</span></Fragment></SectionHead>
+      <ul class="sec__body redes">
+        {redes.map((r) => (
+          <li>
+            <a class={`red red--${r.k}`} href={r.href} target="_blank" rel="noopener">
+              <span class="red__logo"><BrandIcon name={r.k} size={44} /></span>
+              <span class="red__t">{r.t}</span>
+              <span class="red__cta">{r.cta} <Icon name="arrow-up-right" size={18} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -94,23 +105,20 @@ const temas = [
       <div class="about__photo"><Photo kind="retrato" sizes="(min-width: 900px) 400px, 100vw" /></div>
       <div class="about__copy">
         <p class="jlv-eyebrow">Sobre mí</p>
-        <h2 class="h-l">Médico UCI, doctor en Biomedicina y divulgador</h2>
-        <ul class="ticks">
-          <li><Icon name="stethoscope" size={22} /><span>Especialista en Medicina Intensiva</span></li>
-          <li><Icon name="graduation-cap" size={22} /><span>PhD en Biomedicina</span></li>
-          <li><Icon name="newspaper" size={22} /><span>Entrevistado por Infobae, 2026</span></li>
-        </ul>
-        <a class="jlv-btn jlv-btn--secondary" href="/sobre-mi">Conocer mi historia</a>
+        <h2 class="h-l">Detrás del pijama de la UCI</h2>
+        <p class="about__lead">Soy Juan Luis Vicente, médico especialista en Medicina Intensiva, doctor en Biomedicina y docente universitario.</p>
+        <p>Una parte fundamental de mi trabajo consiste en explicar situaciones médicas complejas a familias que atraviesan algunos de los momentos más difíciles de su vida.</p>
+        <p>De ahí nace mi pasión por la divulgación y por hacer que la medicina sea comprensible para todos.</p>
+        <a class="jlv-btn jlv-btn--secondary" href="/sobre-mi">Conocer mi historia <Icon name="arrow-right" size={20} /></a>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="cartas">
     <div class="wrap narrow">
       <div class="jlv-panel jlv-panel--main news">
-        <LeadForm id="lista-home" interes="general" titulo="Una carta a la semana desde la UCI" texto="Cinco minutos de lectura. Gratis y sin spam." boton="Quiero recibirla" />
+        <LeadForm id="lista-home" interes="cartas" titulo="Cartas desde la UCI" texto="Historias, avances científicos y reflexiones sobre medicina y salud. También serás de los primeros en conocer mis nuevos cursos, guías y proyectos." boton="Quiero recibirlas" />
       </div>
-      <div class="note"><Callout>Contenido informativo. No sustituye una consulta médica. Ante síntomas graves, llama al 112.</Callout></div>
     </div>
   </section>
 </Base>
@@ -132,6 +140,7 @@ const temas = [
     .hero__copy{order:1}
   }
 
+  .ways .way{height:100%}
   .way{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
   .way:hover{transform:translateY(-2px);border-color:var(--vital-line)}
   .way--main{background:var(--brand-soft);border-color:var(--vital-line);box-shadow:none}
@@ -140,22 +149,33 @@ const temas = [
   .way__cta{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--vital)}
 
   .temas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  @media (min-width:768px){.temas{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .temas li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6) var(--space-4);border-radius:var(--radius-lg);background:var(--panel-2);font-weight:700;font-size:18px;line-height:1.3}
   .temas .bubble{background:var(--panel)}
-  @media (min-width:1024px){.temas{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}.temas li{padding:var(--space-8) var(--space-6);font-size:20px}}
+  @media (min-width:1024px){.temas{gap:var(--space-6)}.temas li{flex-direction:row;align-items:center;gap:var(--space-4);padding:var(--space-6);font-size:20px}}
 
-  @media (max-width:639px){.videos{grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 12px;scrollbar-width:none}.videos > :global(*){scroll-snap-align:start}}
-  @media (min-width:640px) and (max-width:1023px){.videos > :global(:nth-child(3)){display:none}}
-  .more{align-self:flex-start}
+  .redes{list-style:none;padding:0;display:grid;gap:var(--space-4);grid-template-columns:minmax(0,1fr)}
+  @media (min-width:640px){.redes{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6)}}
+  .red{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);padding:var(--space-8) var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);text-decoration:none;color:var(--ink);text-align:center;transition:transform .2s,border-color .2s}
+  .red:hover{transform:translateY(-2px);border-color:var(--vital-line)}
+  .red__logo{width:88px;height:88px;border-radius:var(--radius-pill);display:grid;place-items:center;color:var(--white)}
+  .red--youtube .red__logo{background:var(--net-youtube)}
+  .red--instagram .red__logo{background:var(--net-instagram)}
+  .red--tiktok .red__logo{background:var(--vital-deep)}
+  .red__t{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .red__cta{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--vital)}
+  @media (max-width:639px){.red{flex-direction:row;text-align:left;padding:var(--space-4) var(--space-6)}.red__logo{width:64px;height:64px}.red__logo :global(svg){width:32px;height:32px}.red__t{flex:1}}
+
 
   .about{display:grid;gap:var(--space-8);align-items:center}
   .about__photo{border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-photo);max-width:420px}
   .about__photo :global(img){width:100%;height:auto;display:block}
   .about__copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
   .about__copy .jlv-eyebrow{margin:0 0 calc(-1 * var(--space-3))}
+  .about__copy p{margin:0}
+  .about__lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;font-weight:600}
   @media (min-width:900px){.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--space-16)}}
 
   .news{padding:var(--space-6)}
   @media (min-width:640px){.news{padding:var(--space-12)}}
-  .note{margin-top:var(--space-6)}
 </style>

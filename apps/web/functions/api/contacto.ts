@@ -1,5 +1,5 @@
 // POST /api/contacto · formulario de empresas y prensa. Guarda el mensaje y avisa por email.
-import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
+import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
 
 const MOTIVOS = new Set(['Taller de RCP', 'Colaboración con marca', 'Prensa', 'Otro']);
 
@@ -18,7 +18,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
     organizacion: clean(b.organizacion, 160) || null,
     motivo: MOTIVOS.has(clean(b.motivo)) ? clean(b.motivo) : 'Otro',
     mensaje: clean(b.mensaje, 4000) || null,
-    link_slug: slugOk(b.r) || null,
+    link_slug: await linkActivo(env, b.r),
   };
   try {
     await supabase(env, 'contact_requests', { method: 'POST', body: JSON.stringify(row), headers: { prefer: 'return=minimal' } });

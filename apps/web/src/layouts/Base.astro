@@ -8,8 +8,8 @@ import Footer from '../components/Footer.astro';
 import MobileCTA from '../components/MobileCTA.astro';
 import { site } from '../config/site';
 interface Props { title?: string; description?: string; cta?: { href: string; label: string; note?: string } | false }
-const { title, description = site.descripcion, cta = { href: '/test', label: 'Hacer el test', note: 'Gratis · 2 minutos' } } = Astro.props;
-const fullTitle = title ? `${title} · ${site.nombre}` : `${site.nombre} · Médico UCI · PhD`;
+const { title, description = site.descripcion, cta = { href: '/test', label: 'Hacer el test', note: 'Gratis · 5–8 minutos' } } = Astro.props;
+const fullTitle = title ? `${title} · ${site.nombre}` : `${site.nombre} · Médico UCI · Ph.D`;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 ---
 <!doctype html>

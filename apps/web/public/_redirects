@@ -1,0 +1,7 @@
+# Cambios del 14 dic 2026: Programas pasa a Cursos y guías; Contenidos se quita (las redes están en el inicio).
+/programas      /cursos-y-guias   301
+/programas.html /cursos-y-guias   301
+/contenidos      /#comunidad      301
+/contenidos.html /#comunidad      301
+/consultas      /cursos-y-guias   302
+/consultas.html /cursos-y-guias   302

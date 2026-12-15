@@ -1,0 +1,37 @@
+---
+// Ficha de un curso de formación sanitaria (campos del documento del doctor, 14 dic 2026).
+import Icon from './Icon.astro';
+import { estados, perfiles, areas, type Curso } from '../data/productos';
+interface Props { c: Curso }
+const { c } = Astro.props;
+const e = estados[c.estado];
+const nombre = (id: string) => perfiles.find((p) => p.id === id)?.label ?? id;
+---
+<article class="cc" id={c.id} data-prof={c.destinatarios.join(' ')} data-acred={c.acreditadoPara.length ? 'si' : 'no'} data-area={c.area}>
+  <div class="cc__top">
+    <span class="bubble"><Icon name={c.icono} size={24} /></span>
+    <span class={`jlv-badge${c.estado === 'disponible' ? ' jlv-badge--vital' : ' jlv-badge--soft'}`}>{e.texto}</span>
+  </div>
+  <h3>{c.titulo}</h3>
+  <dl class="cc__dl">
+    <div><dt>Para</dt><dd>{c.destinatarios.map(nombre).join(' · ')}</dd></div>
+    <div><dt>Modalidad</dt><dd>{c.modalidad ?? 'Por definir'}</dd></div>
+    <div><dt>Duración</dt><dd>{c.duracion ?? 'Por definir'}</dd></div>
+    <div><dt>Área</dt><dd>{areas.find((a) => a.id === c.area)?.label}</dd></div>
+    <div><dt>Acreditación</dt><dd>{c.acreditacion ?? 'Por definir'}</dd></div>
+    {c.precio && <div><dt>{c.estado === 'disponible' ? 'Precio' : 'Precio previsto'}</dt><dd><b>{c.precio}</b></dd></div>}
+  </dl>
+  {c.estado === 'disponible' && c.compra
+    ? <a class="jlv-btn jlv-btn--primary" href={c.compra}>Inscribirme</a>
+    : <button class="jlv-btn jlv-btn--secondary" type="button" data-interes={c.id} data-nombre={c.titulo} data-precio={c.estado === 'valoracion' ? c.precio : ''} data-estado={e.texto} data-boton={c.estado === 'valoracion' ? 'Me interesa este curso' : e.boton}>{c.estado === 'valoracion' ? 'Me interesa este curso' : e.boton}</button>}
+</article>
+<style>
+  .cc{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4);padding:var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);height:100%}
+  .cc[hidden]{display:none}
+  .cc__top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2)}
+  .cc h3{margin:0;font-size:21px;line-height:1.25}
+  .cc__dl{margin:0;display:grid;gap:var(--space-2);width:100%;flex:1;align-content:start}
+  .cc__dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:var(--space-3);padding-bottom:var(--space-2);border-bottom:1px solid var(--line);font-size:var(--text-small)}
+  .cc__dl dt{color:var(--muted)}
+  .cc__dl dd{margin:0}
+</style>

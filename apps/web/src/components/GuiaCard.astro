@@ -1,0 +1,36 @@
+---
+// Tarjeta de catálogo de una guía: portada con la misma identidad para todas (baldosa verde, icono y título).
+import Icon from './Icon.astro';
+import { estados, type Guia } from '../data/productos';
+interface Props { g: Guia }
+const { g } = Astro.props;
+const e = estados[g.estado];
+---
+<article class="gc" id={g.id}>
+  <div class="gc__cover" aria-hidden="true">
+    <span class="gc__brand">Dr. Juan Luis Vicente</span>
+    <Icon name={g.icono} size={40} />
+    <span class="gc__ct">{g.titulo}</span>
+  </div>
+  <div class="gc__body">
+    <span class={`jlv-badge${g.estado === 'disponible' ? ' jlv-badge--vital' : ' jlv-badge--soft'}`}>{e.texto}</span>
+    <h3>{g.titulo}</h3>
+    <p class="gc__fmt">{g.formato}</p>
+    {g.precio && <p class="gc__price">{g.estado === 'disponible' ? g.precio : <>Precio previsto: <b>{g.precio}</b></>}</p>}
+    {g.estado === 'disponible' && g.compra
+      ? <a class="jlv-btn jlv-btn--primary" href={g.compra}>{e.boton}</a>
+      : <button class="jlv-btn jlv-btn--secondary" type="button" data-interes={g.id} data-nombre={g.titulo} data-precio={g.estado === 'valoracion' ? g.precio : ''} data-estado={e.texto} data-boton={e.boton}>{e.boton}</button>}
+  </div>
+</article>
+<style>
+  .gc{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-card);height:100%}
+  .gc__cover{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-3);padding:var(--space-4) var(--space-6) var(--space-6);background:var(--vital-deep);color:var(--brand)}
+  .gc__cover::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--brand)}
+  .gc__brand{position:absolute;top:var(--space-4);left:var(--space-6);font-size:13px;font-weight:600;color:var(--vital-line)}
+  .gc__ct{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--white);max-width:20ch}
+  .gc__body{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-6)}
+  .gc__body h3{margin:var(--space-2) 0 0;font-size:20px;line-height:1.25}
+  .gc__fmt{margin:0;color:var(--muted);font-size:var(--text-small)}
+  .gc__price{margin:0 0 var(--space-3);font-size:var(--text-small);flex:1}
+  .gc__price b{font-weight:700}
+</style>

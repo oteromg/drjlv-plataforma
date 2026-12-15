@@ -1,0 +1,49 @@
+---
+// "¿Qué te gustaría aprender?" (doctor, 14 dic 2026): investigar necesidades en lugar del aviso genérico.
+import { site } from '../config/site';
+import { perfiles } from '../data/productos';
+interface Props { id?: string }
+const { id = 'aprender' } = Astro.props;
+---
+<form class="jlv-interes apr" id={id} data-endpoint={site.formularios.interes} data-tipo="propuesta" novalidate>
+  <div class="apr__head">
+    <h2 class="h-l">¿Qué te gustaría <span class="jlv-em">aprender</span>?</h2>
+    <p class="lead">Estoy preparando nuevos cursos y guías. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollar primero.</p>
+  </div>
+  <fieldset class="apr__perfil">
+    <legend>¿Cuál es tu perfil?</legend>
+    <div class="jlv-chips">
+      {perfiles.filter((p) => p.id !== 'fisioterapia').map((p, i) => <label class="ifm__opt"><input type="radio" name="perfil" value={p.id} checked={i === 0} /><span>{p.label}</span></label>)}
+    </div>
+  </fieldset>
+  <div class="jlv-field">
+    <label for={`${id}-tema`}>¿Sobre qué te gustaría aprender?</label>
+    <textarea class="jlv-input" id={`${id}-tema`} name="tema" rows="4" maxlength="2000" placeholder="Por ejemplo: cómo actuar si mi padre se atraganta, o ventilación mecánica para enfermería" required></textarea>
+  </div>
+  <div class="jlv-field">
+    <label for={`${id}-email`}>Correo electrónico</label>
+    <input class="jlv-input" id={`${id}-email`} name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" required />
+    <span class="jlv-field__hint">Solo para responderte sobre tu propuesta.</span>
+  </div>
+  <label class="jlv-check"><input type="checkbox" name="novedades" /><span>Quiero recibir novedades sobre los temas que he propuesto.</span></label>
+  <label class="jlv-check"><input type="checkbox" name="consentimiento" required /><span>He leído la <a href="/privacidad">política de privacidad</a>.</span></label>
+  <div class="hp" aria-hidden="true"><label for={`${id}-web`}>No rellenar</label><input id={`${id}-web`} name="web" tabindex="-1" autocomplete="off" /></div>
+  <button class="jlv-btn jlv-btn--primary" type="submit">Enviar mi propuesta</button>
+  <p class="apr__ok" role="status" hidden>Recibido. Gracias por ayudarme a decidir qué preparar.</p>
+</form>
+<style>
+  .apr{display:flex;flex-direction:column;gap:var(--space-6)}
+  .apr__head{display:flex;flex-direction:column;gap:var(--space-3)}
+  .apr__perfil{border:0;margin:0;padding:0}
+  .apr__perfil legend{padding:0;margin-bottom:var(--space-3);font-weight:600}
+  .ifm__opt{position:relative}
+  .ifm__opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .ifm__opt span{font:600 15px/1 var(--font-body);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1.5px solid var(--line);background:var(--panel);color:var(--muted)}
+  .ifm__opt input:checked + span{color:var(--on-brand);border-color:var(--brand);background:var(--brand)}
+  .ifm__opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
+  textarea.jlv-input{min-height:120px;padding-block:12px;resize:vertical}
+  .apr .jlv-btn{align-self:flex-start}
+  .apr__ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<script>import '../scripts/interes.js';</script>
