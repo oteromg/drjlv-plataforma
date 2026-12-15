@@ -1,7 +1,7 @@
 // POST /api/interes · validación de demanda.
 //   tipo 'producto'  → "Me interesa" en un producto (perfil y si le encaja el precio previsto). Implica aceptar emails sobre él.
 //   tipo 'propuesta' → "¿Qué te gustaría aprender?" (perfil y tema libre). Las novedades por email son opcionales.
-import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
+import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
 import { CONSENTIMIENTOS } from '../../src/data/test';
 import { productoIds, perfiles } from '../../src/data/productos';
 
@@ -29,14 +29,14 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
   // "Me interesa" = quiere que le escriba sobre ese producto. En propuestas, solo si marca "recibir novedades".
   const marketing = tipo === 'producto' || b.novedades === true;
   const ruta = clean(b.ruta, 200) || '/';
-  const r = slugOk(b.r);
+  const r = await linkActivo(env, b.r);
   const nombre = clean(b.nombre, 80);
 
   try {
     const contactId = await supabase(env, 'rpc/registrar_contacto', {
       method: 'POST',
       body: JSON.stringify({
-        p_email: email, p_nombre: nombre, p_interes: tipo === 'producto' ? producto : 'propuesta', p_ruta: ruta, p_link_slug: r,
+        p_email: email, p_nombre: nombre, p_interes: tipo === 'producto' ? producto : 'propuesta', p_ruta: ruta, p_link_slug: r ?? '',
         p_texto_marketing: marketing ? CONSENTIMIENTOS.marketing.version : null,
       }),
     });
@@ -45,7 +45,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
       headers: { prefer: 'return=minimal' },
       body: JSON.stringify({
         contact_id: contactId, tipo, producto: producto || null, perfil, precio, tema: tema || null,
-        novedades: marketing, ruta, link_slug: r || null,
+        novedades: marketing, ruta, link_slug: r,
       }),
     });
   } catch (e) {

@@ -18,6 +18,19 @@ export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export const clean = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 export const slugOk = (v: unknown) => (typeof v === 'string' && /^[a-z0-9][a-z0-9-]{1,48}$/.test(v) ? v : '');
 
+/** Devuelve el slug solo si es un enlace corto activo de la tabla links (las columnas link_slug llevan clave ajena).
+ *  Una etiqueta ?r= escrita a mano que no esté dada de alta no debe romper el formulario: se guarda sin origen. */
+export async function linkActivo(env: Env, v: unknown): Promise<string | null> {
+  const s = slugOk(v);
+  if (!s) return null;
+  try {
+    const rows = (await supabase(env, `links?slug=eq.${s}&activo=eq.true&select=slug`)) as { slug: string }[];
+    return rows.length ? s : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Solo aceptamos envíos desde nuestra propia web. */
 export function sameOrigin(req: Request): boolean {
   const origin = req.headers.get('origin');
