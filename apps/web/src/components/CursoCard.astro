@@ -15,10 +15,10 @@ const nombre = (id: string) => perfiles.find((p) => p.id === id)?.label ?? id;
   <h3>{c.titulo}</h3>
   <dl class="cc__dl">
     <div><dt>Para</dt><dd>{c.destinatarios.map(nombre).join(' · ')}</dd></div>
-    <div><dt>Modalidad</dt><dd>{c.modalidad}</dd></div>
-    <div><dt>Duración</dt><dd>{c.duracion}</dd></div>
+    <div><dt>Modalidad</dt><dd>{c.modalidad ?? 'Por definir'}</dd></div>
+    <div><dt>Duración</dt><dd>{c.duracion ?? 'Por definir'}</dd></div>
     <div><dt>Área</dt><dd>{areas.find((a) => a.id === c.area)?.label}</dd></div>
-    <div><dt>Acreditación</dt><dd>{c.acreditacion}</dd></div>
+    <div><dt>Acreditación</dt><dd>{c.acreditacion ?? 'Por definir'}</dd></div>
     {c.precio && <div><dt>{c.estado === 'disponible' ? 'Precio' : 'Precio previsto'}</dt><dd><b>{c.precio}</b></dd></div>}
   </dl>
   {c.estado === 'disponible' && c.compra

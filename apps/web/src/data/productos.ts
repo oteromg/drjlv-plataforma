@@ -57,7 +57,7 @@ export const temasGuias = [
 export const guias: Guia[] = [
   { id: 'guia-atragantamiento', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante un atragantamiento', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'hand-helping' },
   { id: 'guia-rcp', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Aprende a realizar una RCP', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'heart-pulse' },
-  { id: 'guia-ictus', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Cómo reconocer un ictus', formato: 'PDF ilustrado y vídeo', estado: 'valoracion', precio: '9 €', icono: 'brain' },
+  { id: 'guia-ictus', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Cómo reconocer un ictus', formato: 'PDF ilustrado y vídeo', estado: 'valoracion', precio: '19 €', icono: 'brain' },
   { id: 'guia-primeros-auxilios-casa', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Primeros auxilios en casa', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'house-plus' },
   { id: 'guia-convulsion', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante una convulsión', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'zap' },
   { id: 'guia-analitica', tipo: 'guia', tema: 'dia-a-dia', titulo: 'Cómo interpretar tu analítica', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'test-tube' },
@@ -79,25 +79,22 @@ export type Curso = Base & {
   destinatarios: Perfil[];
   /** Profesiones para las que está (o se pide) la acreditación. Vacío = no acreditado. */
   acreditadoPara: Perfil[];
-  acreditacion: string;
-  modalidad: 'Online' | 'Presencial' | 'Mixta';
-  duracion: string;
+  acreditacion?: string;
+  modalidad?: 'Online' | 'Presencial' | 'Mixta';
+  duracion?: string;
   area: (typeof areas)[number]['id'];
 };
-// PENDIENTE (doctor): lista de propuestas de cursos. El del ECG es el ejemplo de su documento.
+// Curso confirmado por el doctor (15 dic 2026). El resto se añadirá según se creen y según la demanda.
+// Los datos que aún no están decididos (duración, modalidad, acreditación, precio) se muestran como «Por definir».
 export const cursos: Curso[] = [
   {
-    id: 'curso-ecg',
-    titulo: 'Interpretación del ECG y reconocimiento de arritmias',
-    destinatarios: ['enfermeria'],
-    acreditadoPara: ['enfermeria'],
-    acreditacion: 'Según resolución obtenida para esa actividad y profesión',
-    modalidad: 'Online',
-    duracion: '40 horas',
-    area: 'cardiologia-ecg',
-    estado: 'valoracion',
-    precio: '69 €',
-    icono: 'activity',
+    id: 'curso-familias-uci',
+    titulo: 'Acompañamiento de familias en la UCI',
+    destinatarios: ['enfermeria', 'medicina', 'tcae', 'otro-sanitario'],
+    acreditadoPara: [],
+    area: 'cuidados-intensivos',
+    estado: 'preparacion',
+    icono: 'heart-handshake',
   },
 ];
 

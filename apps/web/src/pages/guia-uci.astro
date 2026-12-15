@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 // Cuando abra: abierto = true y compra = enlace de Stripe → "Acceder a la guía · 29 €".
 const abierto = false;
 const compra = '#pendiente-stripe-guia-uci';
-// PENDIENTE (doctor): enlace al capítulo gratuito. Mientras esté vacío, el botón no se muestra.
+// PENDIENTE (doctor): enlace al capítulo gratuito. Mientras esté vacío, se muestra como «Próximamente».
 const capituloGratis = '';
 const hoja = '/descargas/hoja-preguntas-parte-medico.pdf';
 const incluye = [
@@ -52,7 +52,9 @@ const faq = [
           {abierto
             ? <a class="jlv-btn jlv-btn--primary" href={compra}>Acceder a la guía · 29 € <Icon name="arrow-right" size={20} /></a>
             : <a class="jlv-btn jlv-btn--primary" href="#interes">Quiero conocer la guía <Icon name="arrow-right" size={20} /></a>}
-          {capituloGratis && <a class="jlv-btn jlv-btn--secondary" href={capituloGratis}>Ver un capítulo gratuito <Icon name="arrow-right" size={20} /></a>}
+          {capituloGratis
+            ? <a class="jlv-btn jlv-btn--secondary" href={capituloGratis}>Ver un capítulo gratuito <Icon name="arrow-right" size={20} /></a>
+            : <span class="jlv-btn jlv-btn--secondary cap-pronto" aria-disabled="true">Capítulo gratuito <span class="jlv-badge jlv-badge--soft">Próximamente</span></span>}
         </div>
       </div>
       <ul class="incl">
@@ -118,6 +120,7 @@ const faq = [
   </section>
 </Base>
 <style>
+  .cap-pronto{cursor:default;opacity:.85;gap:var(--space-2)}
   .hero{padding-block:var(--space-12) var(--space-16)}
   .hero__in{display:grid;gap:var(--space-12);align-items:center}
   .hero__copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}

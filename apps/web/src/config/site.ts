@@ -1,8 +1,8 @@
 // Datos de la marca y enlaces externos. Lo marcado PENDIENTE se rellena cuando el doctor lo entregue.
 export const site = {
   nombre: 'Dr. Juan Luis Vicente',
-  rol: 'Médico UCI · PhD',
-  firma: 'Dr. Juan Luis Vicente · Médico UCI · PhD',
+  rol: 'Médico UCI · Ph.D',
+  firma: 'Dr. Juan Luis Vicente · Médico UCI · Ph.D',
   // Texto del doctor (14 dic 2026): pie y descripción por defecto.
   descripcion: 'Divulgación médica, formación sanitaria y recursos para pacientes, familias y profesionales de la salud.',
   handle: '@dr.juanluisvicente',
