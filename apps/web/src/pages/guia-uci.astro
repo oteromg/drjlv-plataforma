@@ -37,7 +37,7 @@ const modulos = [
 ];
 const faq = [
   { q: '¿Esto no está ya gratis en tus vídeos?', a: 'Los vídeos responden dudas sueltas. La guía lo ordena todo en el orden en que lo vas a vivir, con lo que preguntar en cada momento y una hoja para apuntar los partes.' },
-  { q: '¿Sustituye lo que me diga el equipo médico?', a: 'No. Te ayuda a entenderles y a preguntar mejor. Las decisiones sobre tu familiar son siempre de su equipo.' },
+  { q: '¿Sustituye lo que me diga el equipo médico?', a: 'No. Te ayuda a entenderles y a preguntar mejor.' },
   { q: 'No tengo tiempo, estoy en el hospital todo el día', a: 'Son vídeos breves y una guía que puedes leer en el móvil en la sala de espera.' },
 ];
 ---
@@ -110,7 +110,7 @@ const faq = [
     <div class="wrap narrow">
       <div class="jlv-panel jlv-panel--main box">
         <h2 class="h-m">Estoy preparando esta guía.</h2>
-        <p class="box__x">Si te gustaría tener acceso a ella cuando esté disponible, déjame tu correo electrónico. Tu interés me ayudará a decidir su desarrollo.</p>
+        <p class="box__x">Si te gustaría tener acceso a ella cuando esté disponible, déjame tu correo electrónico.</p>
         {abierto
           ? <a class="jlv-btn jlv-btn--primary" href={compra}>Acceder a la guía · 29 €</a>
           : <InteresForm id="interes-guia" producto="guia-uci" precio="29 €" boton="Me interesa la guía" />}

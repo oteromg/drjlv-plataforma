@@ -42,26 +42,33 @@ export const guiaUci: Base & { formato: string } = {
   id: 'guia-uci',
   titulo: 'Guía UCI para familias',
   formato: 'Vídeos y material descargable',
-  estado: 'valoracion',
+  // Decidido: se hace (17 dic 2026). Se sigue preguntando si encaja el precio previsto en su página.
+  estado: 'preparacion',
   precio: '29 €',
   icono: 'hospital',
 };
 
-// B. Guías prácticas de salud: catálogo visual. Admite guías sueltas, paquetes y, más adelante, cursos en vídeo.
-export type Guia = Base & { tipo: 'guia' | 'paquete' | 'curso-video'; formato: string; tema: 'primeros-auxilios' | 'dia-a-dia' };
+// B. Guías prácticas de salud (estructura del doctor, 17 dic 2026). Tres líneas a futuro; en la web solo se anuncia
+// lo que es un compromiso real. El resto se sondea con «¿Qué te gustaría aprender?» y se añade según la demanda.
+export type Guia = Base & { tipo: 'guia' | 'paquete' | 'curso-video'; formato: string; tema: 'primeros-auxilios' | 'entiende-tu-salud' | 'reserva' };
 export const temasGuias = [
-  { id: 'primeros-auxilios', label: 'Primeros auxilios' },
-  { id: 'dia-a-dia', label: 'Salud en el día a día' },
+  { id: 'primeros-auxilios', label: 'Primeros auxilios y emergencias' },
+  { id: 'entiende-tu-salud', label: 'Entiende tu salud' },
+  { id: 'reserva', label: 'Reserva física y envejecimiento' },
 ] as const;
-// PENDIENTE (doctor): confirmar el precio previsto de cada guía. 9 € es el escalón de guías del plan.
+// Guías con vídeo: 19 € (doctor, 15 dic). Sin vídeo: 9 €.
 export const guias: Guia[] = [
-  { id: 'guia-atragantamiento', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante un atragantamiento', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'hand-helping' },
-  { id: 'guia-rcp', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Aprende a realizar una RCP', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'heart-pulse' },
-  { id: 'guia-ictus', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Cómo reconocer un ictus', formato: 'PDF ilustrado y vídeo', estado: 'valoracion', precio: '19 €', icono: 'brain' },
-  { id: 'guia-primeros-auxilios-casa', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Primeros auxilios en casa', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'house-plus' },
-  { id: 'guia-convulsion', tipo: 'guia', tema: 'primeros-auxilios', titulo: 'Qué hacer ante una convulsión', formato: 'PDF ilustrado', estado: 'valoracion', precio: '9 €', icono: 'zap' },
-  { id: 'guia-analitica', tipo: 'guia', tema: 'dia-a-dia', titulo: 'Cómo interpretar tu analítica', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'test-tube' },
-  { id: 'guia-tension', tipo: 'guia', tema: 'dia-a-dia', titulo: 'Cómo medir correctamente tu tensión arterial', formato: 'PDF descargable', estado: 'valoracion', precio: '9 €', icono: 'gauge' },
+  { id: 'guia-primeros-auxilios', tipo: 'paquete', tema: 'primeros-auxilios', titulo: 'Primeros auxilios para todos', formato: 'Vídeos y guía descargable', estado: 'preparacion', precio: '19 €', icono: 'heart-pulse' },
+  { id: 'guia-emergencias', tipo: 'paquete', tema: 'primeros-auxilios', titulo: 'Emergencias médicas. Cómo reconocerlas y actuar', formato: 'Vídeos y guía descargable', estado: 'preparacion', precio: '19 €', icono: 'siren' },
+];
+
+/** Temas para sondear en «¿Qué te gustaría aprender?» (posibles guías futuras). */
+export const temasPropuestos = [
+  'Interpretación de análisis de sangre',
+  'Hipertensión arterial',
+  'Primeros auxilios infantiles',
+  'Fuerza muscular y envejecimiento',
+  'Prevención de enfermedades cardiovasculares',
 ];
 
 // C. Formación sanitaria: un único catálogo con filtros combinables.
@@ -84,19 +91,9 @@ export type Curso = Base & {
   duracion?: string;
   area: (typeof areas)[number]['id'];
 };
-// Curso confirmado por el doctor (15 dic 2026). El resto se añadirá según se creen y según la demanda.
-// Los datos que aún no están decididos (duración, modalidad, acreditación, precio) se muestran como «Por definir».
-export const cursos: Curso[] = [
-  {
-    id: 'curso-familias-uci',
-    titulo: 'Acompañamiento de familias en la UCI',
-    destinatarios: ['enfermeria', 'medicina', 'tcae', 'otro-sanitario'],
-    acreditadoPara: [],
-    area: 'cuidados-intensivos',
-    estado: 'preparacion',
-    icono: 'heart-handshake',
-  },
-];
+// Sin cursos anunciados todavía (17 dic 2026): el «acompañamiento de familias en UCI» es la Guía UCI para familias.
+// Se añadirán según se creen y según la demanda. Los datos sin decidir se muestran como «Por definir».
+export const cursos: Curso[] = [];
 
 // Las tres categorías de la portada de Cursos y guías.
 export const categorias = [
@@ -115,8 +112,8 @@ export const categorias = [
     icono: 'file-text',
     titulo: 'Guías prácticas de salud',
     para: 'Para aprender a cuidar de ti y de los tuyos.',
-    texto: 'Guías breves, visuales y fáciles de consultar sobre primeros auxilios, prevención y situaciones de la vida cotidiana.',
-    formato: 'PDF descargables.',
+    texto: 'Recursos visuales y fáciles de consultar para aprender a actuar ante una emergencia y entender mejor tu salud.',
+    formato: 'Vídeos y guías descargables.',
     href: '/guias',
     cta: 'Explorar las guías',
   },
