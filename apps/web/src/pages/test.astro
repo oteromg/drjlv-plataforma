@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
-import { preguntas, dimensiones, CONSENTIMIENTOS } from '../data/test';
+import { preguntas, dimensiones, CONSENTIMIENTOS, textosResultado } from '../data/test';
 // Test de Reserva v2: parte 1 (preguntas rápidas, escala FRAIL) y parte 2 (tres pruebas físicas opcionales).
 const p1 = preguntas.filter((q) => q.parte === 1);
 const p2 = preguntas.filter((q) => q.parte === 2);
@@ -22,7 +22,7 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
       <p class="lead">Descubre qué aspectos de tu salud están bien y cuáles conviene trabajar o consultar. Al final recibirás un perfil personalizado.</p>
       <ol class="partes">
         <li><span class="bubble bubble--solid">1</span><div><b>{p1.length} preguntas rápidas</b><span>Unos 2 minutos. Se responden sin hacer nada.</span></div></li>
-        <li><span class="bubble">2</span><div><b>3 pruebas físicas opcionales</b><span>Unos 5 minutos. Necesitas una silla, una pared y el reloj del móvil.</span></div></li>
+        <li><span class="bubble">2</span><div><b>3 pruebas físicas opcionales</b><span>Unos 5 minutos. Necesitas una silla, una pared, el reloj del móvil y a alguien que te acompañe.</span></div></li>
       </ol>
       <ul class="ticks">
         <li><Icon name="lock" size={20} /><span>Tus respuestas no se guardan sin tu permiso</span></li>
@@ -65,7 +65,7 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
       <p class="jlv-eyebrow">Parte 2 · opcional</p>
       <h2 class="h-l">Tres pruebas físicas para completar tu perfil</h2>
       <p class="lead">Silla, equilibrio y marcha. Te llevarán unos cinco minutos y harán tu resultado mucho más completo.</p>
-      <Callout>Haz las pruebas solo si te encuentras bien y puedes hacerlas con seguridad, con alguien cerca. Si notas dolor en el pecho, mareo o falta de aire, para y consulta con tu médico.</Callout>
+      <div class="jlv-callout jlv-callout--alarm aviso" role="note"><span class="jlv-callout__mark">Antes de empezar</span><div class="aviso__txt"><p>Puedes saltarte las pruebas y consultar tu resultado. Hazlas solo si te encuentras bien y hay alguien a tu lado que pueda ayudarte. Si has sufrido caídas recientes, te cuesta mantener el equilibrio o tienes restricciones médicas para hacer ejercicio, sáltalas.</p><p>Para si notas dolor, mareo, falta de aire o sensación de desmayo. Ante dolor en el pecho, pérdida de conocimiento o dificultad intensa para respirar, llama al 112.</p></div></div>
       <div class="actions actions--stack">
         <button class="jlv-btn jlv-btn--primary" type="button" data-go={String(PAUSA + 1)}>Hacer las pruebas <Icon name="arrow-right" size={20} /></button>
         <button class="jlv-btn jlv-btn--secondary" type="button" data-go={String(RES)} data-saltar>Saltar y ver mi resultado</button>
@@ -76,6 +76,7 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
     <div class="step res" data-step={String(RES)} hidden>
       <p class="jlv-eyebrow">Tu resultado</p>
       <h2 class="h-l">Tu perfil de <span class="jlv-em">reserva</span></h2>
+      <p class="muted leyenda">{textosResultado.leyenda}</p>
       <ul class="perfil" id="res-perfil">
         {Object.entries(dimensiones).map(([k, label]) => (
           <li data-dim={k}><span class="perfil__k">{label}</span><span class="nivel" data-nivel="sindato">Sin dato</span></li>
@@ -83,7 +84,7 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
       </ul>
       <div class="frail">
         <span class="frail__n" id="res-frail">0/5</span>
-        <div><b id="res-frail-t">Sin fragilidad según la escala FRAIL</b><span>La escala FRAIL resume cansancio, escaleras, marcha, enfermedades y pérdida de peso. No es lo mismo que la reserva, pero ayuda a entenderla.</span></div>
+        <div><b id="res-frail-t">Sin fragilidad según la escala FRAIL</b><span>{textosResultado.frail}</span></div>
       </div>
       <div class="prior">
         <h3 class="h-s">¿Qué deberías priorizar?</h3>
@@ -93,26 +94,26 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
 
       <div class="jlv-panel jlv-panel--main">
         <form class="lead" id="test-email" novalidate data-endpoint={site.formularios.lista} data-interes="test">
-          <p class="lead__t">Recibe tu informe completo</p>
-          <p class="lead__x">Qué significa cada resultado y por dónde empezar esta semana, según tus respuestas.</p>
+          <p class="lead__t">Recibe tu perfil de reserva por correo</p>
+          <p class="lead__x">Te enviaré tus resultados, el significado de cada color y los aspectos que puedes revisar.</p>
           <div class="lead__row">
             <div class="jlv-field"><label for="te-nombre">Nombre</label><input class="jlv-input" id="te-nombre" name="nombre" autocomplete="given-name" placeholder="Carmen" /></div>
             <div class="jlv-field"><label for="te-email">Email</label><input class="jlv-input" id="te-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" /><span class="jlv-field__hint">Solo para enviarte el informe y, si quieres, mis Cartas desde la UCI.</span></div>
           </div>
           <label class="jlv-check"><input type="checkbox" id="te-salud" name="consentimiento_salud" /><span>{CONSENTIMIENTOS.salud.texto} <a href="/privacidad">Privacidad</a>.</span></label>
-          <label class="jlv-check"><input type="checkbox" id="te-lista" name="consentimiento" /><span>Quiero recibir también las Cartas desde la UCI (opcional).</span></label>
+          <label class="jlv-check"><input type="checkbox" id="te-lista" name="consentimiento" /><span>{CONSENTIMIENTOS.marketingTest.texto}</span></label>
           <div class="hp" aria-hidden="true"><label for="te-web">No rellenar</label><input id="te-web" name="web" tabindex="-1" autocomplete="off" /></div>
-          <button class="jlv-btn jlv-btn--primary" type="submit">Enviarme el informe</button>
+          <button class="jlv-btn jlv-btn--primary" type="submit">Recibir mi informe</button>
           <p class="lead__ok" role="status" hidden>Hecho. Tu informe llegará en unos minutos. Mira también en promociones o spam.</p>
         </form>
       </div>
       <div class="actions"><a class="jlv-btn jlv-btn--secondary" href="/cursos-y-guias">Ver cursos y guías</a><button class="jlv-btn jlv-btn--ghost" type="button" data-go="0" data-reset>Repetir el test</button></div>
-      <Callout>Este test es una herramienta divulgativa: no es una escala clínica validada ni un diagnóstico, y la reserva fisiológica no puede medirse solo con unas pruebas. No sustituye una consulta médica. Ante síntomas graves, llama al 112.</Callout>
+      <Callout>{textosResultado.aviso}</Callout>
     </div>
   </section>
 </Base>
 <script>
-  import { evaluar, niveles, consejos, frailTexto, dimensiones, type Dimension } from '../data/test';
+  import { evaluar, niveles, frailTexto, prioridades, type Dimension } from '../data/test';
   const root = document.getElementById('test')!;
   const RES = root.dataset.res!;
   const steps = root.querySelectorAll<HTMLElement>('.step');
@@ -154,35 +155,16 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
     document.getElementById('res-frail-t')!.textContent = frailTexto[ev.clasificacion];
     const ul = document.getElementById('res-consejos')!;
     ul.innerHTML = '';
-    const orden: Dimension[] = (Object.keys(ev.perfil) as Dimension[]).sort((a, b) => (ev.perfil[a] === 'atencion' ? -1 : 0) - (ev.perfil[b] === 'atencion' ? -1 : 0));
-    let n = 0;
-    orden.forEach((d) => {
-      const nv = ev.perfil[d];
-      if (nv !== 'mejorable' && nv !== 'atencion') return;
+    const pr = prioridades(ev);
+    pr.items.forEach((it) => {
       const li = document.createElement('li');
-      li.innerHTML = `<b>${dimensiones[d]}.</b> `;
-      li.append(consejos[d][nv]);
-      ul.append(li); n++;
+      if (it.titulo) { const b = document.createElement('b'); b.textContent = `${it.titulo}. `; li.append(b); }
+      li.append(it.texto);
+      ul.append(li);
     });
-    if (!n) {
-      const li = document.createElement('li');
-      const incompleto = Object.values(ev.perfil).includes('sindato');
-      const base = incompleto ? 'Lo que has respondido es favorable, aunque tu perfil está incompleto.' : 'Tu perfil es favorable.';
-      li.textContent = ev.ejercicio === '2'
-        ? `${base} Ya entrenas la fuerza: mantenlo, es la mejor forma de llegar con margen a lo que venga.`
-        : `${base} Para conservarlo, añade dos días a la semana de ejercicios de fuerza: la fuerza se pierde rápido si no se entrena.`;
-      ul.append(li);
-    } else if (ev.ejercicio !== '2') {
-      const li = document.createElement('li');
-      li.innerHTML = '<b>Ejercicio de fuerza.</b> ';
-      li.append('Hoy no llegas a dos días por semana. Es el hábito que más reserva construye a cualquier edad.');
-      ul.append(li);
-    }
     const nd = document.getElementById('res-nd')!;
-    nd.hidden = ev.pruebasHechas === 3;
-    nd.textContent = ev.pruebasHechas === 0
-      ? 'No has hecho las pruebas físicas, así que tu perfil está incompleto: la fuerza y parte de la movilidad aparecen «Sin dato». Hazlas cuando puedas con seguridad.'
-      : 'Alguna prueba física no está hecha: esa parte de tu perfil aparece «Sin dato», no como normal.';
+    nd.hidden = !pr.nota;
+    nd.textContent = pr.nota || '';
   };
 
   const actualizar = (fs: HTMLElement) => {
@@ -260,6 +242,10 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
   .q__nav{display:flex;justify-content:space-between;gap:var(--space-3);position:sticky;bottom:0;padding-block:var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom,0px));background:var(--bg)}
   .q__nav .jlv-btn--primary{flex:1;max-width:260px}
   .pausa .back{align-self:flex-start}
+  .aviso{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .aviso__txt{display:flex;flex-direction:column;gap:var(--space-3)}
+  .aviso__txt p{margin:0}
+  .leyenda{margin:0}
   .perfil{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
   .perfil li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-4) var(--space-4) var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
   .perfil__k{font-weight:700;font-size:18px}
