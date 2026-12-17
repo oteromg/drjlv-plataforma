@@ -1,0 +1,110 @@
+---
+// Vídeo de presentación del doctor en la portada (17 dic 2026).
+// Carga rápida: la imagen fija es lo único que entra en la carga inicial (es el LCP, ~30–80 KB).
+// · Bucle mudo de 7 s (~470 KB): solo cuando la página ya ha cargado, si la portada está a la vista y si el
+//   visitante no pide ahorro de datos ni menos movimiento.
+// · Vídeo completo con sonido (720p, ~18 MB, subtítulos): solo al pulsar «Ver mi presentación», y se descarga
+//   por partes mientras se reproduce.
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+const v = '/video/';
+const duracion = '1:44';
+const sizes = '(min-width: 1024px) 520px, 100vw';
+const srcset = (ext: string) => [480, 800, 1080].map((w) => `/img/dr-jlv-video-${w}.${ext} ${w}w`).join(', ');
+---
+<div class="hv" data-hv>
+  <picture class="hv__poster">
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img src="/img/dr-jlv-video-800.jpg" srcset={srcset('jpg')} sizes={sizes} width="1080" height="1350" alt="El Dr. Juan Luis Vicente, con el pijama verde de la UCI, presentándose en vídeo" loading="eager" fetchpriority="high" decoding="async" />
+  </picture>
+  <video class="hv__loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={`${v}presentacion-bucle-640.mp4`}></video>
+  <button class="hv__play" type="button" aria-haspopup="dialog" aria-controls="dlg-video" data-hv-open>
+    <span class="hv__icon"><Icon name="play" size={22} /></span>
+    <span class="hv__txt"><span class="hv__lbl">Ver mi presentación</span> <span class="hv__dur">{duracion}</span></span>
+  </button>
+  <div class="jlv-lower hv__lower">
+    <span class="jlv-lower__name"><span class="jlv-live" aria-hidden="true"></span>Dr. Juan Luis Vicente</span>
+    <span class="jlv-lower__role">{site.rol}</span>
+  </div>
+</div>
+
+<dialog class="vdlg" id="dlg-video" aria-label="Presentación del Dr. Juan Luis Vicente">
+  <button class="vdlg__x" type="button" data-vdlg-cerrar aria-label="Cerrar el vídeo"><Icon name="x" size={22} /></button>
+  <div class="vdlg__frame">
+    <video controls playsinline preload="none" data-poster={`${v}presentacion-poster.jpg`} data-vdlg-video>
+      <source src={`${v}presentacion-720.mp4`} type="video/mp4" />
+      <track kind="captions" srclang="es" label="Español" src={`${v}presentacion.es.vtt`} />
+    </video>
+  </div>
+</dialog>
+
+<style>
+  .hv{position:relative;width:100%;height:100%;isolation:isolate;cursor:pointer}
+  .hv__poster,.hv__poster img,.hv__loop{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .hv__loop{opacity:0;transition:opacity .6s ease}
+  .hv__loop.is-on{opacity:1}
+  .hv__play{position:absolute;right:var(--space-4);bottom:var(--space-4);z-index:2;display:inline-flex;align-items:center;gap:var(--space-3);min-height:52px;padding:6px 18px 6px 6px;border:0;border-radius:var(--radius-pill);background:var(--panel);color:var(--ink);font:inherit;font-weight:600;font-size:16px;box-shadow:var(--shadow-card);cursor:pointer;transition:transform .15s ease}
+  .hv__play:hover{transform:translateY(-1px)}
+  .hv__play:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .hv__icon{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--brand);color:var(--on-brand)}
+  .hv__icon :global(svg){margin-left:2px;fill:currentColor}
+  .hv__dur{font-weight:500;color:var(--muted);margin-left:4px}
+  .hv__lower{position:absolute;left:var(--space-4);bottom:var(--space-4);z-index:2}
+  /* Móvil: botón compacto abajo a la derecha, junto al rótulo, sin tapar la cara. */
+  .hv__lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hv__play{padding-right:14px}
+  .hv__dur{margin-left:0;color:var(--ink)}
+  @media (min-width:480px){
+    .hv__lbl{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+    .hv__play{top:var(--space-4);bottom:auto;padding-right:18px}
+    .hv__dur{margin-left:4px;color:var(--muted)}
+  }
+
+  .vdlg{width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--radius-xl);background:var(--vital-deep);color:var(--white);overflow:visible;box-shadow:var(--shadow-photo)}
+  .vdlg::backdrop{background:color-mix(in srgb,var(--vital-deep) 85%,transparent)}
+  .vdlg__frame{border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:16/9;max-height:calc(100dvh - 24px);margin-inline:auto}
+  .vdlg__frame video{display:block;width:100%;height:100%;background:var(--vital-deep)}
+  .vdlg__x{position:absolute;top:-56px;right:0;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--radius-pill);background:var(--panel);color:var(--ink);cursor:pointer}
+  @media (max-width:639px){.vdlg__x{top:-52px}}
+</style>
+
+<script>
+  const hv = document.querySelector<HTMLElement>('[data-hv]');
+  const dlg = document.getElementById('dlg-video') as HTMLDialogElement | null;
+  const full = dlg?.querySelector<HTMLVideoElement>('[data-vdlg-video]');
+  const loop = hv?.querySelector<HTMLVideoElement>('.hv__loop');
+
+  // Bucle mudo: después de la carga, sin ahorro de datos ni preferencia de menos movimiento.
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType || '');
+  if (hv && loop && !quiet) {
+    const start = () => {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) {
+          if (e.isIntersecting) {
+            if (!loop.src) { loop.src = loop.dataset.src || ''; loop.addEventListener('playing', () => loop.classList.add('is-on'), { once: true }); }
+            loop.play().catch(() => {});
+          } else if (loop.src) loop.pause();
+        }
+      }, { threshold: 0.25 });
+      io.observe(hv);
+    };
+    const later = () => ('requestIdleCallback' in window ? (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  }
+
+  if (hv && dlg && full) {
+    const abrir = () => {
+      loop?.pause();
+      // La imagen del reproductor se pide al abrir: un <video poster> la descargaría con la página.
+      if (!full.poster) full.poster = full.dataset.poster || '';
+      dlg.showModal();
+      full.play().catch(() => {});
+    };
+    // Toda la imagen abre el vídeo; el botón es la vía de teclado y lector de pantalla (su clic sube hasta aquí).
+    hv.addEventListener('click', abrir);
+    dlg.querySelector('[data-vdlg-cerrar]')?.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { full.pause(); if (loop?.classList.contains('is-on')) loop.play().catch(() => {}); });
+  }
+</script>

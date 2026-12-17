@@ -1,10 +1,9 @@
 ---
 // Retrato del doctor en WebP con respaldo JPG. Guía de fotografía: luz fría, fondo clínico real, ligeramente desaturado.
-interface Props { kind?: 'cuadrado' | 'retrato' | 'consulta'; alt?: string; sizes?: string; eager?: boolean; class?: string }
+interface Props { kind?: 'cuadrado' | 'consulta'; alt?: string; sizes?: string; eager?: boolean; class?: string }
 const { kind = 'cuadrado', alt = 'El Dr. Juan Luis Vicente, con pijama de UCI y fonendoscopio, en una unidad de cuidados intensivos', sizes = '(min-width: 1024px) 560px, 100vw', eager = false, class: cls = '' } = Astro.props;
 const sets = {
   cuadrado: { w: [480, 800, 1200], base: '/img/dr-jlv-', fallback: '/img/dr-jlv-800.jpg', wh: [1200, 1200] },
-  retrato: { w: [640, 960], base: '/img/dr-jlv-retrato-', fallback: '/img/dr-jlv-retrato-640.jpg', wh: [960, 1200] },
   // Foto del 14 dic 2026: pijama verde, en consulta.
   consulta: { w: [480, 800, 1200], base: '/img/dr-jlv-consulta-', fallback: '/img/dr-jlv-consulta-800.jpg', wh: [1200, 1491] },
 };
