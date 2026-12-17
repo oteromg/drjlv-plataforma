@@ -2,21 +2,18 @@
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import GuiaCard from '../components/GuiaCard.astro';
-import CursoCard from '../components/CursoCard.astro';
 import InteresDialog from '../components/InteresDialog.astro';
 import AprenderForm from '../components/AprenderForm.astro';
 import TestStrip from '../components/TestStrip.astro';
 import Icon from '../components/Icon.astro';
-import { categorias, guias, cursos, guiaUci, type Guia } from '../data/productos';
+import { categorias, guias, guiaUci, type Guia } from '../data/productos';
 // Cursos y guías (doctor, 14 dic 2026): 01 título · 02 tres categorías · 03 destacados o en valoración ·
 // 04 ¿Qué te gustaría aprender? · 05 Test de Reserva gratis · 06 pie.
 // Fuera hasta validar demanda: Curso de RCP (pasa a guías), Programa Reserva y Prehabilitación; sin fechas de 2027
 // ni promesas generales de pago único, acceso para siempre o garantía.
 // Los dos primeros productos que el doctor quiere sondear (audio del 14 dic): Guía UCI y primeros auxilios.
-const destacados: Guia[] = [
-  { ...guiaUci, tipo: 'curso-video', tema: 'dia-a-dia' },
-  guias.find((g) => g.id === 'guia-rcp')!,
-];
+// 17 dic 2026: solo compromisos reales (Guía UCI y las guías de primeros auxilios y emergencias).
+const destacados: Guia[] = [{ ...guiaUci, tipo: 'curso-video', tema: 'primeros-auxilios' }, ...guias];
 ---
 <Base title="Cursos y guías" description="Guías prácticas y formación sanitaria del Dr. Juan Luis Vicente para quienes cuidan de los suyos y para profesionales de la salud.">
   <header class="wrap page-head">
@@ -42,10 +39,9 @@ const destacados: Guia[] = [
 
   <section class="sec">
     <div class="wrap">
-      <SectionHead kicker="Próximamente"><Fragment slot="title">Ayúdame a decidir qué preparo <span class="jlv-em">primero</span></Fragment>Si alguno te interesa, pulsa «Me interesa». Sin compromiso de compra.</SectionHead>
+      <SectionHead kicker="Próximamente"><Fragment slot="title">Lo que estoy <span class="jlv-em">preparando</span></Fragment>Pulsa «Avisarme del lanzamiento» y te escribo en cuanto esté listo.</SectionHead>
       <div class="sec__body grid grid--3">
         {destacados.map((g) => <GuiaCard g={g} />)}
-        {cursos.map((c) => <CursoCard c={c} />)}
       </div>
     </div>
   </section>

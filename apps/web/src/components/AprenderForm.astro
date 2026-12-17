@@ -1,14 +1,15 @@
 ---
 // "¿Qué te gustaría aprender?" (doctor, 14 dic 2026): investigar necesidades en lugar del aviso genérico.
 import { site } from '../config/site';
-import { perfiles } from '../data/productos';
-interface Props { id?: string }
-const { id = 'aprender' } = Astro.props;
+import { perfiles, temasPropuestos } from '../data/productos';
+// guias: temas para marcar + «Otros» (página de guías). Sin la prop, solo texto libre (formación sanitaria).
+interface Props { id?: string; texto?: string; guias?: boolean }
+const { id = 'aprender', texto = 'Estoy preparando nuevos cursos y guías. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollar primero.', guias = false } = Astro.props;
 ---
 <form class="jlv-interes apr" id={id} data-endpoint={site.formularios.interes} data-tipo="propuesta" novalidate>
   <div class="apr__head">
     <h2 class="h-l">¿Qué te gustaría <span class="jlv-em">aprender</span>?</h2>
-    <p class="lead">Estoy preparando nuevos cursos y guías. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollar primero.</p>
+    <p class="lead">{texto}</p>
   </div>
   <fieldset class="apr__perfil">
     <legend>¿Cuál es tu perfil?</legend>
@@ -16,9 +17,17 @@ const { id = 'aprender' } = Astro.props;
       {perfiles.filter((p) => p.id !== 'fisioterapia').map((p, i) => <label class="ifm__opt"><input type="radio" name="perfil" value={p.id} checked={i === 0} /><span>{p.label}</span></label>)}
     </div>
   </fieldset>
+  {guias && (
+    <fieldset class="apr__perfil">
+      <legend>¿Qué temas te interesan?</legend>
+      <div class="apr__temas">
+        {temasPropuestos.map((t) => <label class="jlv-check"><input type="checkbox" name="temas" value={t} /><span>{t}</span></label>)}
+      </div>
+    </fieldset>
+  )}
   <div class="jlv-field">
-    <label for={`${id}-tema`}>¿Sobre qué te gustaría aprender?</label>
-    <textarea class="jlv-input" id={`${id}-tema`} name="tema" rows="4" maxlength="2000" placeholder="Por ejemplo: cómo actuar si mi padre se atraganta, o ventilación mecánica para enfermería" required></textarea>
+    <label for={`${id}-tema`}>{guias ? 'Otros temas (opcional)' : '¿Sobre qué te gustaría aprender?'}</label>
+    <textarea class="jlv-input" id={`${id}-tema`} name="tema" rows={guias ? 3 : 4} maxlength="1500" placeholder={guias ? 'Cuéntame cualquier otro tema que te gustaría aprender' : 'Por ejemplo: cómo actuar si mi padre se atraganta, o ventilación mecánica para enfermería'}></textarea>
   </div>
   <div class="jlv-field">
     <label for={`${id}-email`}>Correo electrónico</label>
@@ -35,6 +44,7 @@ const { id = 'aprender' } = Astro.props;
   .apr{display:flex;flex-direction:column;gap:var(--space-6)}
   .apr__head{display:flex;flex-direction:column;gap:var(--space-3)}
   .apr__perfil{border:0;margin:0;padding:0}
+  .apr__temas{display:grid;gap:var(--space-2)}
   .apr__perfil legend{padding:0;margin-bottom:var(--space-3);font-weight:600}
   .ifm__opt{position:relative}
   .ifm__opt input{position:absolute;opacity:0;inset:0;cursor:pointer}

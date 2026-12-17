@@ -10,16 +10,17 @@ import { cursos, perfiles, areas } from '../data/productos';
 const profesiones = perfiles.filter((p) => p.sanitario);
 const areasConCursos = areas.filter((a) => cursos.some((c) => c.area === a.id));
 const conArea = areasConCursos.length > 3;
+const hay = cursos.length > 0;
 ---
-<Base title="Formación sanitaria" description="Cursos online y recursos formativos para enfermería, medicina, TCAE y otras profesiones sanitarias." cta={{ href: '#catalogo', label: 'Ver los cursos', note: 'Próximamente' }}>
+<Base title="Formación sanitaria" description="Cursos online y recursos formativos para enfermería, medicina, TCAE y otras profesiones sanitarias." cta={hay ? { href: '#catalogo', label: 'Ver los cursos', note: 'Próximamente' } : { href: '#aprender', label: 'Proponer un tema', note: 'Próximamente' }}>
   <header class="wrap page-head">
     <p class="jlv-eyebrow"><a href="/cursos-y-guias">Cursos y guías</a> · Formación sanitaria</p>
     <h1 class="h-xl">Formación para profesionales que quieren seguir <span class="jlv-em">aprendiendo</span></h1>
     <p class="lead">Cursos online y recursos formativos para ampliar tus conocimientos y aplicarlos en la práctica clínica.</p>
-    <p class="note">Estoy preparando los primeros cursos. Pulsa «Avisarme» para saber cuándo abren, y cuéntame más abajo qué te gustaría aprender: me ayuda a decidir cuáles preparo después.</p>
+    <p class="note">{hay ? 'Estoy preparando los primeros cursos. Pulsa «Avisarme» para saber cuándo abren, y cuéntame más abajo qué te gustaría aprender: me ayuda a decidir cuáles preparo después.' : 'Estoy preparando los primeros cursos de formación sanitaria. Cuéntame qué te gustaría aprender: me ayuda a decidir cuáles preparo primero.'}</p>
   </header>
 
-  <section class="wrap" id="catalogo">
+  {hay && <section class="wrap" id="catalogo">
     <div class="filtros" aria-label="Filtrar cursos">
       <fieldset>
         <legend>¿Cuál es tu categoría profesional?</legend>
@@ -48,7 +49,7 @@ const conArea = areasConCursos.length > 3;
     </div>
     <div class="grid grid--3 lista">{cursos.map((c) => <CursoCard c={c} />)}</div>
     <p class="vacio" hidden><Icon name="search-x" size={22} /> Todavía no hay cursos con esos filtros. Cuéntame abajo qué te gustaría aprender.</p>
-  </section>
+  </section>}
 
   <section class="sec">
     <div class="wrap narrow"><div class="jlv-panel box"><AprenderForm /></div></div>

@@ -1,6 +1,6 @@
 // POST /api/lead · alta en la lista (y, si viene del test, guarda las respuestas con consentimiento de salud).
 import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
-import { evaluar, TEST_VERSION, CONSENTIMIENTOS } from '../../src/data/test';
+import { evaluar, prioridades, textosResultado, niveles, dimensiones, frailTexto, TEST_VERSION, CONSENTIMIENTOS, type Evaluacion } from '../../src/data/test';
 
 const INTERESES = new Set(['general', 'cartas', 'test', 'guia-uci', 'club', 'prehab', 'lanzamientos']);
 
@@ -34,7 +34,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
       method: 'POST',
       body: JSON.stringify({
         p_email: email, p_nombre: nombre, p_interes: interes, p_ruta: ruta, p_link_slug: r,
-        p_texto_marketing: marketing ? CONSENTIMIENTOS.marketing.version : null,
+        p_texto_marketing: marketing ? (test ? CONSENTIMIENTOS.marketingTest.version : CONSENTIMIENTOS.marketing.version) : null,
         p_texto_salud: test ? CONSENTIMIENTOS.salud.version : null,
         p_test: test,
       }),
@@ -51,7 +51,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         sender: { name: 'Dr. Juan Luis Vicente', email: env.SENDER_EMAIL },
         to: [{ email, name: nombre || undefined }],
         templateId: Number(env.BREVO_INFORME_TEMPLATE_ID),
-        params: { NOMBRE: nombre, RESULTADO: test.resultado, PUNTOS: test.puntuacion, PERFIL: (test.respuestas as { evaluacion: { perfil: unknown } }).evaluacion.perfil, RESPUESTAS: test.respuestas },
+        params: informe(nombre, (test.respuestas as { evaluacion: Evaluacion }).evaluacion),
       }).catch((e) => console.error(e)),
     );
   }
@@ -71,3 +71,20 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
 
   return json({ ok: true, ...(test ? { resultado: test.resultado, puntuacion: test.puntuacion } : {}) });
 };
+
+/** Parámetros del informe por correo: los mismos textos que la pantalla de resultado (src/data/test.ts). */
+function informe(nombre: string, ev: Evaluacion) {
+  const pr = prioridades(ev);
+  return {
+    NOMBRE: nombre,
+    TITULO: textosResultado.titulo,
+    LEYENDA: textosResultado.leyenda,
+    PERFIL: (Object.keys(dimensiones) as (keyof typeof dimensiones)[]).map((d) => ({ dimension: dimensiones[d], nivel: ev.perfil[d], texto: niveles[ev.perfil[d]] })),
+    FRAIL_PUNTOS: ev.frail,
+    FRAIL_TEXTO: frailTexto[ev.clasificacion],
+    FRAIL_NOTA: textosResultado.frail,
+    PRIORIDADES: pr.items,
+    NOTA_PRUEBAS: pr.nota || '',
+    AVISO: textosResultado.aviso,
+  };
+}

@@ -9,14 +9,14 @@ import { guias, temasGuias } from '../data/productos';
 // B. Guías prácticas de salud: catálogo visual con portadas de la misma identidad.
 // Preparado para guías sueltas, paquetes temáticos y, más adelante, cursos en vídeo para población general.
 ---
-<Base title="Guías prácticas de salud" description="Guías breves, visuales y fáciles de consultar sobre primeros auxilios, prevención y situaciones de la vida cotidiana." cta={{ href: '#primeros-auxilios', label: 'Ver las guías', note: 'En valoración' }}>
+<Base title="Guías prácticas de salud" description="Recursos visuales y fáciles de consultar para aprender a actuar ante una emergencia y entender mejor tu salud." cta={{ href: '#primeros-auxilios', label: 'Ver las guías', note: 'En preparación' }}>
   <header class="wrap page-head">
     <p class="jlv-eyebrow"><a href="/cursos-y-guias">Cursos y guías</a> · Guías prácticas</p>
     <h1 class="h-xl">Guías prácticas para cuidar de ti y de los <span class="jlv-em">tuyos</span></h1>
-    <p class="lead">Guías breves, visuales y fáciles de consultar sobre primeros auxilios, prevención y situaciones de la vida cotidiana. PDF descargables.</p>
-    <p class="note">Estoy decidiendo cuáles preparo primero. Si alguna te interesa, pulsa «Me interesa»: sin compromiso de compra.</p>
+    <p class="lead">Recursos visuales y fáciles de consultar para aprender a actuar ante una emergencia y entender mejor tu salud.</p>
+    <p class="note">Estoy preparando estas guías. Pulsa «Avisarme del lanzamiento» y te escribo en cuanto estén listas.</p>
   </header>
-  {temasGuias.map((t) => (
+  {temasGuias.filter((t) => guias.some((g) => g.tema === t.id)).map((t) => (
     <section class="sec sec--tight" id={t.id}>
       <div class="wrap">
         <SectionHead><Fragment slot="title">{t.label}</Fragment></SectionHead>
@@ -25,7 +25,7 @@ import { guias, temasGuias } from '../data/productos';
     </section>
   ))}
   <section class="sec sec--sand">
-    <div class="wrap narrow"><div class="jlv-panel box"><AprenderForm /></div></div>
+    <div class="wrap narrow"><div class="jlv-panel box"><AprenderForm guias texto="Estoy preparando nuevas guías prácticas de salud. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollaré a continuación." /></div></div>
   </section>
   <TestStrip />
   <InteresDialog />
