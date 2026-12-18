@@ -4,7 +4,7 @@
 import { site } from '../config/site';
 import { perfiles } from '../data/productos';
 interface Props { id: string; producto?: string; precio?: string; boton?: string; ok?: string }
-const { id, producto = '', precio = '', boton = 'Me interesa', ok = 'Apuntado. Gracias: tu interés me ayuda a decidir qué preparar primero. Te escribiré cuando esté listo.' } = Astro.props;
+const { id, producto = '', precio = '', boton = 'Me interesa', ok = '¡Ya estás en la lista de espera! Te avisaré por correo electrónico en cuanto esté disponible.' } = Astro.props;
 ---
 <form class="jlv-interes ifm" id={id} data-endpoint={site.formularios.interes} data-tipo="producto" novalidate>
   <input type="hidden" name="producto" value={producto} />
