@@ -11,8 +11,8 @@ export const site = {
     instagram: 'https://www.instagram.com/dr.juanluisvicente/',
     youtube: 'https://www.youtube.com/@dr.juanluisvicente',
   },
-  // PENDIENTE: email de contacto en el dominio del doctor.
-  email: 'hola@[dominio-del-doctor]',
+  // PENDIENTE: hola@drjuanluisvicente.com cuando el dominio y el reenvío de correo estén activos. Vacío = no se muestra.
+  email: '',
   // PENDIENTE: enlaces de Cal.com (fase 5). Hasta entonces, los de TidyCal actuales.
   reservas: {
     prequirurgica: '#pendiente-cal-prequirurgica',
