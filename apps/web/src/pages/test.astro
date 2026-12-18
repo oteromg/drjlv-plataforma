@@ -4,6 +4,9 @@ import Callout from '../components/Callout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { preguntas, dimensiones, CONSENTIMIENTOS, textosResultado } from '../data/test';
+import { programaReserva } from '../data/productos';
+import { reserva } from '../config/materiales';
+const { planPdf, video, poster } = reserva;
 // Test de Reserva v2: parte 1 (preguntas rápidas, escala FRAIL) y parte 2 (tres pruebas físicas opcionales).
 const p1 = preguntas.filter((q) => q.parte === 1);
 const p2 = preguntas.filter((q) => q.parte === 2);
@@ -92,6 +95,23 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
         <p class="muted" id="res-nd" hidden></p>
       </div>
 
+      {video && (
+        <div class="vid">
+          <h3 class="h-s">Te explico tus resultados</h3>
+          <video controls preload="none" playsinline poster={poster || undefined} src={video}></video>
+        </div>
+      )}
+      {planPdf && (
+        <div class="plan">
+          <span class="bubble bubble--solid"><Icon name="file-text" size={24} /></span>
+          <div class="plan__copy">
+            <h3 class="h-s">{textosResultado.plan.titulo}</h3>
+            <p>{textosResultado.plan.texto}</p>
+          </div>
+          <a class="jlv-btn jlv-btn--primary" href={planPdf} download>{textosResultado.plan.boton} <Icon name="download" size={20} /></a>
+        </div>
+      )}
+
       <div class="jlv-panel jlv-panel--main">
         <form class="lead" id="test-email" novalidate data-endpoint={site.formularios.lista} data-interes="test">
           <p class="lead__t">Recibe tu perfil de reserva por correo</p>
@@ -102,9 +122,14 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
           </div>
           <label class="jlv-check"><input type="checkbox" id="te-salud" name="consentimiento_salud" /><span>{CONSENTIMIENTOS.salud.texto} <a href="/privacidad">Privacidad</a>.</span></label>
           <label class="jlv-check"><input type="checkbox" id="te-lista" name="consentimiento" /><span>{CONSENTIMIENTOS.marketingTest.texto}</span></label>
+          <div class="espera">
+            <p class="espera__t">{programaReserva.pregunta}</p>
+            <p class="espera__x">{programaReserva.texto}</p>
+            <label class="jlv-check"><input type="checkbox" id="te-reserva" name="lista_reserva" /><span>{programaReserva.casilla}</span></label>
+          </div>
           <div class="hp" aria-hidden="true"><label for="te-web">No rellenar</label><input id="te-web" name="web" tabindex="-1" autocomplete="off" /></div>
           <button class="jlv-btn jlv-btn--primary" type="submit">Recibir mi informe</button>
-          <p class="lead__ok" role="status" hidden>Hecho. Tu informe llegará en unos minutos. Mira también en promociones o spam.</p>
+          <p class="lead__ok" role="status" hidden>Hecho. Tu informe llegará en unos minutos. Mira también en promociones o spam.<span class="lead__ok2" hidden> Te avisaré cuando {programaReserva.titulo} esté disponible.</span></p>
         </form>
       </div>
       <div class="actions"><a class="jlv-btn jlv-btn--secondary" href="/cursos-y-guias">Ver cursos y guías</a><button class="jlv-btn jlv-btn--ghost" type="button" data-go="0" data-reset>Repetir el test</button></div>
@@ -208,12 +233,13 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
     if (!ok.checked) { ok.focus(); (ok.closest('.jlv-check') as HTMLElement).style.color = 'var(--critical)'; return; }
     const btn = f.querySelector<HTMLButtonElement>('button')!, label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Enviando…';
-    const done = () => { btn.hidden = true; (f.querySelector('.lead__ok') as HTMLElement).hidden = false; };
+    const reserva = (f.querySelector('#te-reserva') as HTMLInputElement).checked;
+    const done = () => { btn.hidden = true; (f.querySelector('.lead__ok2') as HTMLElement).hidden = !reserva; (f.querySelector('.lead__ok') as HTMLElement).hidden = false; };
     if (!f.dataset.endpoint) { setTimeout(done, 500); return; }
     const w = window as unknown as { __r?: () => string };
     fetch(f.dataset.endpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: (f.querySelector('#te-nombre') as HTMLInputElement).value, email: em.value.trim(), interes: 'test', consentimiento_salud: true, consentimiento: (f.querySelector('#te-lista') as HTMLInputElement).checked, respuestas: respuestas(), ruta: location.pathname, r: w.__r ? w.__r() : '', web: (f.querySelector('#te-web') as HTMLInputElement).value }),
+      body: JSON.stringify({ nombre: (f.querySelector('#te-nombre') as HTMLInputElement).value, email: em.value.trim(), interes: 'test', consentimiento_salud: true, consentimiento: (f.querySelector('#te-lista') as HTMLInputElement).checked, lista_reserva: reserva, respuestas: respuestas(), ruta: location.pathname, r: w.__r ? w.__r() : '', web: (f.querySelector('#te-web') as HTMLInputElement).value }),
     })
       .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || ''); done(); }))
       .catch((err) => { btn.disabled = false; btn.textContent = label; hint.textContent = 'Error: ' + (err?.message || 'no se ha podido enviar. Prueba de nuevo en un momento.'); fld.classList.add('jlv-field--error'); });
@@ -263,6 +289,17 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
   .prior li::marker{color:var(--vital)}
   .prior p{margin:0}
   .res .jlv-panel--main{padding:var(--space-6)}
+  .vid{display:flex;flex-direction:column;gap:var(--space-3)}
+  .vid video{width:100%;aspect-ratio:16/9;border-radius:var(--radius-lg);background:var(--vital-deep)}
+  .plan{display:grid;gap:var(--space-4);align-items:center;padding:var(--space-6);background:var(--brand-soft);border:1px solid var(--vital-line);border-radius:var(--radius-xl)}
+  .plan__copy{display:flex;flex-direction:column;gap:var(--space-2)}
+  .plan__copy h3,.plan__copy p{margin:0}
+  .plan .jlv-btn{justify-self:start}
+  @media (min-width:760px){.plan{grid-template-columns:auto minmax(0,1fr)}.plan .jlv-btn{grid-column:2}}
+  .espera{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4);border-radius:var(--radius-md);background:var(--panel-2)}
+  .espera__t{margin:0;font-weight:700}
+  .espera__x{margin:0;color:var(--muted);font-size:var(--text-small)}
+  .espera .jlv-check{margin-top:var(--space-2)}
   .lead{display:flex;flex-direction:column;gap:var(--space-4)}
   .lead__t{margin:0;font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
   .lead__x{margin:0;color:var(--muted)}

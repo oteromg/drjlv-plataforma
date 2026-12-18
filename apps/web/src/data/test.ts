@@ -185,6 +185,8 @@ export const textosResultado = {
   favorableNoEntrena: 'Tu perfil es favorable en las áreas evaluadas. Si puedes, incorpora poco a poco ejercicios de fuerza.',
   pruebasOmitidas: 'Tu perfil refleja los datos disponibles. Las pruebas que hayas omitido quedan sin evaluar.',
   aviso: 'Los colores son orientativos. La combinación de preguntas y pruebas no se ha validado como escala clínica. El resultado no mide directamente tu reserva fisiológica ni predice cómo responderías a una enfermedad grave. No sustituye una valoración médica. Ante una emergencia, llama al 112.',
+  // Bloque tras «¿Qué deberías priorizar?» y en el correo del informe (doctor, 18 dic 2026).
+  plan: { titulo: 'Tu reserva física. ¿Por dónde empezar?', texto: 'Elige un primer paso según tu resultado y organiza tu semana con esta guía gratuita de cuatro páginas.', boton: 'Descargar mi plan de 7 días' },
 };
 
 export type Prioridad = { titulo: string | null; texto: string };
@@ -207,5 +209,7 @@ export const CONSENTIMIENTOS = {
   marketing: { version: 'lista-2026-11-28', texto: 'Acepto recibir emails del Dr. Juan Luis Vicente y la política de privacidad.' },
   // Casilla opcional del test, separada del consentimiento para el informe.
   marketingTest: { version: 'lista-test-2026-12-17', texto: 'Quiero recibir Cartas desde la UCI y novedades sobre cursos y guías. Puedo darme de baja cuando quiera.' },
+  // Lista de espera del programa Construye tu reserva (doctor, 18 dic 2026): casilla opcional, aparte de las Cartas y del informe.
+  avisoReserva: { version: 'aviso-construye-reserva-2026-12-18', texto: 'Quiero que me avises por correo cuando esté disponible el programa Construye tu reserva.' },
   salud: { version: 'salud-2026-12-15', texto: 'Doy mi consentimiento explícito para que se guarden mis respuestas del test (datos de salud, incluidas mis enfermedades) con el único fin de enviarme el informe. Puedo pedir que se borren cuando quiera.' },
 };

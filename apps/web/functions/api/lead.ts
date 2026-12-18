@@ -1,5 +1,7 @@
 // POST /api/lead · alta en la lista (y, si viene del test, guarda las respuestas con consentimiento de salud).
-import { type Env, json, clean, slugOk, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
+import { type Env, json, clean, slugOk, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres } from '../_lib/util';
+import { programaReserva } from '../../src/data/productos';
+import { reserva } from '../../src/config/materiales';
 import { evaluar, prioridades, textosResultado, niveles, dimensiones, frailTexto, TEST_VERSION, CONSENTIMIENTOS, type Evaluacion } from '../../src/data/test';
 
 const INTERESES = new Set(['general', 'cartas', 'test', 'guia-uci', 'club', 'prehab', 'lanzamientos']);
@@ -17,6 +19,8 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
   const ruta = clean(body.ruta, 200) || '/';
   const r = slugOk(body.r);
   const marketing = body.consentimiento === true;
+  // Casilla opcional del informe: lista de espera de Construye tu reserva. Sin respuestas de salud.
+  const listaReserva = interes === 'test' && body.lista_reserva === true;
   if (interes !== 'test' && !marketing) return json({ error: 'Falta aceptar la política de privacidad.' }, 422);
 
   let test: null | { version: string; respuestas: Record<string, unknown>; puntuacion: number; resultado: string } = null;
@@ -39,6 +43,13 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         p_test: test,
       }),
     });
+    if (listaReserva) {
+      const contactId = await supabase(env, 'rpc/registrar_contacto', {
+        method: 'POST',
+        body: JSON.stringify({ p_email: email, p_nombre: nombre, p_interes: programaReserva.id, p_ruta: ruta, p_link_slug: r, p_texto_marketing: CONSENTIMIENTOS.avisoReserva.version }),
+      });
+      await senalInteres(env, { contact_id: contactId, tipo: 'producto', producto: programaReserva.id, novedades: true, ruta, link_slug: await linkActivo(env, r) });
+    }
   } catch (e) {
     console.error(e);
     return json({ error: 'No se ha podido guardar. Prueba de nuevo en un momento.' }, 502);
@@ -51,17 +62,17 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         sender: { name: 'Dr. Juan Luis Vicente', email: env.SENDER_EMAIL },
         to: [{ email, name: nombre || undefined }],
         templateId: Number(env.BREVO_INFORME_TEMPLATE_ID),
-        params: informe(nombre, (test.respuestas as { evaluacion: Evaluacion }).evaluacion),
+        params: informe(nombre, (test.respuestas as { evaluacion: Evaluacion }).evaluacion, env.SITE_URL || new URL(request.url).origin),
       }).catch((e) => console.error(e)),
     );
   }
 
   // Brevo: doble confirmación y alta en la lista (solo con consentimiento de marketing). No bloquea la respuesta.
-  if (marketing && env.BREVO_API_KEY && env.BREVO_LIST_ID && env.BREVO_DOI_TEMPLATE_ID) {
+  if ((marketing || listaReserva) && env.BREVO_API_KEY && env.BREVO_LIST_ID && env.BREVO_DOI_TEMPLATE_ID) {
     waitUntil(
       brevo(env, 'contacts/doubleOptinConfirmation', {
         email,
-        attributes: { NOMBRE: nombre, INTERES: interes, ...(test ? { RESULTADO_TEST: test.resultado, PUNTOS_TEST: test.puntuacion } : {}) },
+        attributes: { NOMBRE: nombre, INTERES: marketing ? interes : programaReserva.id, ...(listaReserva ? { AVISO_RESERVA: true } : {}), ...(test ? { RESULTADO_TEST: test.resultado, PUNTOS_TEST: test.puntuacion } : {}) },
         includeListIds: [Number(env.BREVO_LIST_ID)],
         templateId: Number(env.BREVO_DOI_TEMPLATE_ID),
         redirectionUrl: `${env.SITE_URL || new URL(request.url).origin}/gracias`,
@@ -73,7 +84,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
 };
 
 /** Parámetros del informe por correo: los mismos textos que la pantalla de resultado (src/data/test.ts). */
-function informe(nombre: string, ev: Evaluacion) {
+function informe(nombre: string, ev: Evaluacion, base: string) {
   const pr = prioridades(ev);
   return {
     NOMBRE: nombre,
@@ -86,5 +97,9 @@ function informe(nombre: string, ev: Evaluacion) {
     PRIORIDADES: pr.items,
     NOTA_PRUEBAS: pr.nota || '',
     AVISO: textosResultado.aviso,
+    // Plan de 7 días (PDF del doctor). Vacío hasta que esté publicado: la plantilla solo muestra el bloque si hay enlace.
+    PLAN_TITULO: textosResultado.plan.titulo,
+    PLAN_TEXTO: textosResultado.plan.texto,
+    PLAN_URL: reserva.planPdf ? new URL(reserva.planPdf, base).toString() : '',
   };
 }

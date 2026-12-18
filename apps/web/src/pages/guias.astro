@@ -5,6 +5,8 @@ import GuiaCard from '../components/GuiaCard.astro';
 import InteresDialog from '../components/InteresDialog.astro';
 import AprenderForm from '../components/AprenderForm.astro';
 import TestStrip from '../components/TestStrip.astro';
+import EsperaReserva from '../components/EsperaReserva.astro';
+import Icon from '../components/Icon.astro';
 import { guias, temasGuias } from '../data/productos';
 // B. Guías prácticas de salud: catálogo visual con portadas de la misma identidad.
 // Preparado para guías sueltas, paquetes temáticos y, más adelante, cursos en vídeo para población general.
@@ -16,6 +18,19 @@ import { guias, temasGuias } from '../data/productos';
     <p class="lead">Recursos visuales y fáciles de consultar para aprender a actuar ante una emergencia y entender mejor tu salud.</p>
     <p class="note">Estoy preparando estas guías. Pulsa «Avisarme del lanzamiento» y te escribo en cuanto estén listas.</p>
   </header>
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="tem">
+        <span class="bubble bubble--solid"><Icon name="siren" size={26} /></span>
+        <div class="tem__copy">
+          <p class="jlv-eyebrow">Test gratuito</p>
+          <h2 class="h-m">¿Sabrías qué hacer en una emergencia?</h2>
+          <p>10 situaciones cotidianas. Descubre qué has acertado y qué te conviene repasar.</p>
+        </div>
+        <a class="jlv-btn jlv-btn--primary" href="/test-primeros-auxilios">Hacer el test gratis <Icon name="arrow-right" size={20} /></a>
+      </div>
+    </div>
+  </section>
   {temasGuias.filter((t) => guias.some((g) => g.tema === t.id)).map((t) => (
     <section class="sec sec--tight" id={t.id}>
       <div class="wrap">
@@ -25,7 +40,7 @@ import { guias, temasGuias } from '../data/productos';
     </section>
   ))}
   <section class="sec sec--sand">
-    <div class="wrap narrow"><div class="jlv-panel box"><AprenderForm guias texto="Estoy preparando nuevas guías prácticas de salud. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollaré a continuación." /></div></div>
+    <div class="wrap narrow stack"><EsperaReserva /><div class="jlv-panel box"><AprenderForm guias texto="Estoy preparando nuevas guías prácticas de salud. Cuéntame qué temas te interesan y ayúdame a decidir cuáles desarrollaré a continuación." /></div></div>
   </section>
   <TestStrip />
   <InteresDialog />
@@ -33,5 +48,12 @@ import { guias, temasGuias } from '../data/productos';
 <style>
   .page-head .jlv-eyebrow a{color:inherit;text-decoration:none}
   .note{margin:0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--brand-soft);color:var(--ink);max-width:60ch}
+  .stack{display:flex;flex-direction:column;gap:var(--space-8)}
+  .tem{display:grid;gap:var(--space-4);align-items:center;padding:var(--space-6);background:var(--brand-soft);border:1px solid var(--vital-line);border-radius:var(--radius-xl)}
+  .tem__copy{display:flex;flex-direction:column;gap:var(--space-2)}
+  .tem__copy p,.tem__copy h2{margin:0}
+  .tem__copy p:last-child{color:var(--muted)}
+  .tem .jlv-btn{justify-self:start}
+  @media (min-width:900px){.tem{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--space-8);padding:var(--space-8) var(--space-12)}}
   .box{padding:var(--space-6)}@media (min-width:640px){.box{padding:var(--space-12)}}
 </style>
