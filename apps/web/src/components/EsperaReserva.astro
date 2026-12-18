@@ -1,0 +1,42 @@
+---
+// Lista de espera de Construye tu reserva (doctor, 18 dic 2026). Se abre desde el PDF del plan de 7 días:
+// /guias?aviso=reserva#aprender. Mismo texto y casilla que el informe del Test de Reserva. Sin precio ni fecha.
+import { site } from '../config/site';
+import { programaReserva } from '../data/productos';
+---
+<div class="jlv-panel esp" id="aviso-reserva" hidden>
+  <form class="jlv-interes ifm" id="esp-form" data-endpoint={site.formularios.interes} data-tipo="producto" novalidate>
+    <input type="hidden" name="producto" value={programaReserva.id} />
+    <p class="jlv-eyebrow">Lista de espera · {programaReserva.titulo}</p>
+    <h2 class="h-l">{programaReserva.pregunta}</h2>
+    <p class="lead">{programaReserva.texto}</p>
+    <div class="jlv-field">
+      <label for="esp-email">Correo electrónico</label>
+      <input class="jlv-input" id="esp-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="carmen@correo.es" required />
+      <span class="jlv-field__hint">Solo para avisarte. Consulta la <a href="/privacidad">política de privacidad</a>.</span>
+    </div>
+    <label class="jlv-check"><input type="checkbox" name="consentimiento" required /><span>{programaReserva.casilla}</span></label>
+    <div class="hp" aria-hidden="true"><label for="esp-web">No rellenar</label><input id="esp-web" name="web" tabindex="-1" autocomplete="off" /></div>
+    <button class="jlv-btn jlv-btn--primary" type="submit">Apuntarme a la lista de espera</button>
+    <p class="esp__ok" role="status" hidden>{programaReserva.ok}</p>
+  </form>
+</div>
+<style>
+  .esp{padding:var(--space-6)}@media (min-width:640px){.esp{padding:var(--space-12)}}
+  .esp[hidden]{display:none}
+  .esp{scroll-margin-top:96px}
+  .ifm{display:flex;flex-direction:column;gap:var(--space-4)}
+  .ifm .jlv-eyebrow,.ifm h2,.ifm .lead{margin:0}
+  .ifm .jlv-btn{align-self:flex-start}
+  .esp__ok{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--vital-line);background:var(--vital-soft);border-radius:var(--radius-sm);color:var(--ink)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<script>
+  import '../scripts/interes.js';
+  // Solo se muestra al llegar desde el PDF (?aviso=reserva).
+  if (new URLSearchParams(location.search).get('aviso') === 'reserva') {
+    const b = document.getElementById('aviso-reserva')!;
+    b.hidden = false;
+    requestAnimationFrame(() => b.scrollIntoView({ block: 'start' }));
+  }
+</script>

@@ -1,0 +1,232 @@
+---
+// Test de emergencias (doctor, 18 dic 2026): puerta de entrada de las guías de primeros auxilios y emergencias.
+// Todo ocurre en el navegador: las respuestas no se envían ni se guardan.
+import Base from '../layouts/Base.astro';
+import Callout from '../components/Callout.astro';
+import Icon from '../components/Icon.astro';
+import InteresDialog from '../components/InteresDialog.astro';
+import { casos, mensajes, bloques, type Bloque } from '../data/test-emergencias';
+import { guias, estados } from '../data/productos';
+const guia = (b: Bloque) => guias.find((g) => g.id === bloques[b].guia)!;
+const fuentes = [
+  ['Resuscitation Council UK · Primeros auxilios 2025', 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines'],
+  ['Resuscitation Council UK · Soporte vital básico 2025', 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines'],
+  ['NHS · Quemaduras', 'https://www.nhs.uk/conditions/Burns-and-scalds/'],
+  ['NHS · Convulsiones', 'https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/'],
+  ['NHS · Dificultad respiratoria', 'https://www.nhs.uk/symptoms/shortness-of-breath/'],
+  ['Comunidad de Madrid · Ictus y AIT', 'https://www.comunidad.madrid/sites/default/files/aud/sanidad/guia_de_practica_clinica_para_el_manejo_de_pacientes_con_ictus_en_atencion_primaria._informacion_para_pacientes.pdf'],
+];
+---
+<Base title="¿Sabrías qué hacer en una emergencia?" description="Test gratuito: 10 situaciones cotidianas para descubrir qué sabes de primeros auxilios y emergencias, y qué te conviene repasar." cta={false}>
+  <section class="wrap narrow te" id="te">
+    <div class="step" data-v="intro">
+      <p class="jlv-eyebrow">Test gratuito · 10 casos de adultos</p>
+      <h1 class="h-xl">¿Sabrías qué hacer en una <span class="jlv-em">emergencia</span>?</h1>
+      <p class="lead">Ponte a prueba con 10 situaciones cotidianas. Descubre qué has acertado y qué te conviene repasar.</p>
+      <ul class="ticks">
+        <li><Icon name="list-checks" size={20} /><span>Elige una de las cuatro opciones en cada caso. Verás la explicación al momento y, al final, tus dos resultados sobre cinco.</span></li>
+        <li><Icon name="lock" size={20} /><span>Tus respuestas se quedan en esta pestaña.</span></li>
+      </ul>
+      <p class="muted">Este ejercicio repasa conocimientos. No acredita habilidades prácticas ni sustituye un curso presencial.</p>
+      <button class="jlv-btn jlv-btn--primary" type="button" data-start>Hacer el test gratis <Icon name="arrow-right" size={20} /></button>
+    </div>
+
+    <div class="step" data-v="caso" hidden>
+      <div class="jlv-progress">
+        <div class="jlv-progress__meta"><span id="c-n">Caso 1 de 10</span><span id="c-b"></span></div>
+        <div class="jlv-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Casos completados" id="c-track"><div class="jlv-progress__bar" id="c-bar"></div></div>
+      </div>
+      <h2 class="h-m" id="c-q" tabindex="-1"></h2>
+      <div class="opts" id="c-ops"></div>
+    </div>
+
+    <div class="step" data-v="fb" hidden>
+      <p class="jlv-eyebrow" id="f-n"></p>
+      <h2 class="h-l" id="f-t" tabindex="-1"></h2>
+      <div class="fb" id="f-box"><b id="f-ok"></b><p id="f-r"></p></div>
+      <p id="f-w"></p>
+      <button class="jlv-btn jlv-btn--primary" type="button" data-next>Siguiente caso <Icon name="arrow-right" size={20} /></button>
+    </div>
+
+    <div class="step res" data-v="res" hidden>
+      <p class="jlv-eyebrow">Tu resultado</p>
+      <h2 class="h-xl" id="r-total" tabindex="-1">0 de 10 aciertos</h2>
+      <div class="msg"><h3 class="h-m" id="r-mt"></h3><p id="r-mx"></p></div>
+      <ul class="blq">
+        {(Object.keys(bloques) as Bloque[]).map((b) => <li data-b={b}><span>{bloques[b].corto}</span><b><span data-n>0</span>/5</b></li>)}
+      </ul>
+      <p class="muted">Esta puntuación refleja tus respuestas a diez casos. No acredita destreza práctica.</p>
+
+      <h3 class="h-m" id="r-guias-t">Explora las dos guías</h3>
+      <div class="gs" id="r-guias">
+        {(Object.keys(bloques) as Bloque[]).map((b) => {
+          const g = guia(b);
+          const e = estados[g.estado];
+          return (
+            <article class="gx" data-b={b}>
+              <span class="gx__tag" hidden>Para repasar primero</span>
+              <span class="bubble"><Icon name={g.icono} size={24} /></span>
+              <h4>{g.titulo}</h4>
+              <p class="muted">{g.formato} · {e.texto}</p>
+              <div class="gx__act">
+                <button class="jlv-btn jlv-btn--primary" type="button" data-interes={g.id} data-nombre={g.titulo} data-precio={g.estado === 'valoracion' ? g.precio : ''} data-estado={e.texto} data-boton={e.boton}>{e.boton}</button>
+                <a class="jlv-btn jlv-btn--ghost" href={`/guias#${g.id}`}>Ver la guía</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <h3 class="h-m">Repasa tus respuestas</h3>
+      <div class="rev" id="r-rev"></div>
+      <button class="jlv-btn jlv-btn--secondary" type="button" data-start>Repetir el test</button>
+    </div>
+
+    <Callout>En una emergencia real en España, llama al 112 y sigue sus indicaciones.</Callout>
+    <details class="src">
+      <summary>Fuentes y alcance</summary>
+      <p>Casos educativos de adultos · Diciembre de 2026. Las referencias británicas se han adaptado al 112 de España.</p>
+      <ul>{fuentes.map(([t, u]) => <li><a href={u} rel="noopener" target="_blank">{t}</a></li>)}</ul>
+    </details>
+  </section>
+  <InteresDialog />
+  <script is:inline type="application/json" id="te-data" set:html={JSON.stringify({ casos, mensajes, bloques })}></script>
+</Base>
+<script>
+  type Caso = { bloque: string; titulo: string; pregunta: string; opciones: string[]; correcta: number; explicacion: string };
+  type Datos = { casos: Caso[]; mensajes: { hasta: number; titulo: string; texto: string }[]; bloques: Record<string, { corto: string }> };
+  const D: Datos = JSON.parse(document.getElementById('te-data')!.textContent!);
+  const root = document.getElementById('te')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  let answers: number[] = [];
+
+  const view = (v: string, focus: string) => {
+    root.querySelectorAll<HTMLElement>('.step').forEach((s) => (s.hidden = s.dataset.v !== v));
+    window.scrollTo({ top: root.offsetTop - 80 });
+    $(focus).focus({ preventScroll: true });
+  };
+
+  const ask = () => {
+    const i = answers.length;
+    if (i === D.casos.length) return finish();
+    const c = D.casos[i];
+    $('c-n').textContent = `Caso ${i + 1} de ${D.casos.length}`;
+    $('c-b').textContent = D.bloques[c.bloque].corto;
+    $('c-track').setAttribute('aria-valuenow', String(i));
+    $('c-bar').style.width = `${(i / D.casos.length) * 100}%`;
+    $('c-q').textContent = c.pregunta;
+    const ops = $('c-ops');
+    ops.innerHTML = '';
+    c.opciones.forEach((o, j) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      const l = document.createElement('span'); l.className = 'opt__l'; l.textContent = 'ABCD'[j];
+      const t = document.createElement('span'); t.textContent = o;
+      b.append(l, t);
+      b.addEventListener('click', () => answer(j));
+      ops.append(b);
+    });
+    view('caso', 'c-q');
+  };
+
+  const answer = (j: number) => {
+    const i = answers.length;
+    const c = D.casos[i];
+    answers.push(j);
+    const ok = j === c.correcta;
+    $('f-n').textContent = `Caso ${i + 1} de ${D.casos.length} · ${D.bloques[c.bloque].corto}`;
+    $('f-t').textContent = c.titulo;
+    $('f-box').dataset.ok = String(ok);
+    $('f-ok').textContent = ok ? 'Correcto' : 'Para repasar';
+    $('f-r').textContent = c.opciones[c.correcta];
+    $('f-w').textContent = c.explicacion;
+    root.querySelector<HTMLButtonElement>('[data-next]')!.firstChild!.textContent = i === D.casos.length - 1 ? 'Ver mi resultado ' : 'Siguiente caso ';
+    view('fb', 'f-t');
+  };
+
+  const finish = () => {
+    const score: Record<string, number> = { 'primeros-auxilios': 0, emergencias: 0 };
+    D.casos.forEach((c, i) => (score[c.bloque] += Number(answers[i] === c.correcta)));
+    const total = score['primeros-auxilios'] + score.emergencias;
+    const m = D.mensajes.find((x) => total <= x.hasta)!;
+    $('r-total').textContent = `${total} de ${D.casos.length} aciertos`;
+    $('r-mt').textContent = m.titulo;
+    $('r-mx').textContent = m.texto;
+    root.querySelectorAll<HTMLElement>('.blq li').forEach((li) => (li.querySelector('[data-n]')!.textContent = String(score[li.dataset.b!])));
+    // Destaca la guía con menos aciertos. En empate (también 10/10) las dos pesan igual y en el orden de siempre.
+    const tie = score['primeros-auxilios'] === score.emergencias;
+    const first = score['primeros-auxilios'] <= score.emergencias ? 'primeros-auxilios' : 'emergencias';
+    $('r-guias-t').textContent = tie ? 'Explora las dos guías' : `Te propongo empezar por ${D.bloques[first].corto.toLowerCase()}`;
+    const gs = $('r-guias');
+    gs.querySelectorAll<HTMLElement>('.gx').forEach((g) => {
+      const top = !tie && g.dataset.b === first;
+      g.classList.toggle('gx--top', top);
+      g.querySelector<HTMLElement>('.gx__tag')!.hidden = !top;
+      g.style.order = top ? '-1' : '0';
+    });
+    const rev = $('r-rev');
+    rev.innerHTML = '';
+    D.casos.forEach((c, i) => {
+      const d = document.createElement('details');
+      const s = document.createElement('summary');
+      const ok = answers[i] === c.correcta;
+      s.textContent = `${i + 1}. ${c.titulo} · ${ok ? 'Acierto' : 'Repasar'}`;
+      s.dataset.ok = String(ok);
+      const q = document.createElement('p'); q.textContent = c.pregunta;
+      const r = document.createElement('p'); const b = document.createElement('b'); b.textContent = c.opciones[c.correcta]; r.append(b);
+      const w = document.createElement('p'); w.textContent = c.explicacion;
+      d.append(s, q, r, w);
+      rev.append(d);
+    });
+    view('res', 'r-total');
+  };
+
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-start]')) { answers = []; ask(); }
+    else if (t.closest('[data-next]')) ask();
+  });
+</script>
+<style>
+  .te{padding-block:var(--space-8) var(--space-16);display:flex;flex-direction:column;gap:var(--space-8)}
+  .step{display:flex;flex-direction:column;gap:var(--space-6);min-width:0}
+  .step[hidden]{display:none}
+  .step .jlv-eyebrow,.step h1,.step h2,.step h3,.step p{margin:0}
+  .step > .jlv-btn{align-self:flex-start}
+  [tabindex="-1"]:focus{outline:none}
+  .opts{display:grid;gap:var(--space-3)}
+  .opt{display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font:500 18px/1.4 var(--font-body);color:var(--ink);text-align:left;box-shadow:var(--shadow-card);transition:border-color .2s,background .2s}
+  .opt:hover{background:var(--panel-2);border-color:var(--vital)}
+  .opt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .opt__l{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--vital);font-weight:700;font-size:15px}
+  .fb{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg)}
+  .fb[data-ok="true"]{background:var(--brand-soft);border:1px solid var(--vital-line)}
+  .fb[data-ok="false"]{background:var(--alarm-soft)}
+  .fb[data-ok="true"] b{color:var(--vital)}
+  .fb[data-ok="false"] b{color:var(--serious)}
+  .res .h-xl{font-variant-numeric:tabular-nums}
+  .msg{display:flex;flex-direction:column;gap:var(--space-2)}
+  .msg p{color:var(--muted)}
+  .blq{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+  @media (min-width:560px){.blq{grid-template-columns:1fr 1fr}}
+  .blq li{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) var(--space-6);background:var(--panel-2);border-radius:var(--radius-lg);font-weight:600}
+  .blq b{font-size:22px;color:var(--vital);font-variant-numeric:tabular-nums}
+  .gs{display:grid;gap:var(--space-4)}
+  @media (min-width:640px){.gs{grid-template-columns:1fr 1fr}}
+  .gx{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+  .gx--top{border:2px solid var(--vital)}
+  .gx h4{margin:0;font-size:20px;line-height:1.25}
+  .gx p{margin:0;font-size:var(--text-small)}
+  .gx__tag{font-size:14px;font-weight:600;color:var(--vital)}
+  .gx__tag[hidden]{display:none}
+  .gx__act{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:auto}
+  .rev details{border-bottom:1px solid var(--line);padding-block:var(--space-3)}
+  .rev summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .rev summary[data-ok="false"]{color:var(--serious)}
+  .rev p{margin:var(--space-2) 0 0}
+  .src{font-size:var(--text-small);color:var(--muted)}
+  .src summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .src ul{margin:var(--space-2) 0 0;padding-left:20px;display:grid;gap:var(--space-2)}
+  .src a{color:var(--vital)}
+</style>

@@ -1,9 +1,9 @@
 // POST /api/interes · validación de demanda.
 //   tipo 'producto'  → "Me interesa" en un producto (perfil y si le encaja el precio previsto). Implica aceptar emails sobre él.
 //   tipo 'propuesta' → "¿Qué te gustaría aprender?" (perfil y tema libre). Las novedades por email son opcionales.
-import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
+import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres } from '../_lib/util';
 import { CONSENTIMIENTOS } from '../../src/data/test';
-import { productoIds, perfiles } from '../../src/data/productos';
+import { productoIds, perfiles, programaReserva } from '../../src/data/productos';
 
 const PRODUCTOS = new Set(productoIds);
 const PERFILES = new Set(perfiles.map((p) => p.id as string));
@@ -37,17 +37,10 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
       method: 'POST',
       body: JSON.stringify({
         p_email: email, p_nombre: nombre, p_interes: tipo === 'producto' ? producto : 'propuesta', p_ruta: ruta, p_link_slug: r ?? '',
-        p_texto_marketing: marketing ? CONSENTIMIENTOS.marketing.version : null,
+        p_texto_marketing: marketing ? (producto === programaReserva.id ? CONSENTIMIENTOS.avisoReserva.version : CONSENTIMIENTOS.marketing.version) : null,
       }),
     });
-    await supabase(env, 'interest_signals', {
-      method: 'POST',
-      headers: { prefer: 'return=minimal' },
-      body: JSON.stringify({
-        contact_id: contactId, tipo, producto: producto || null, perfil, precio, tema: tema || null,
-        novedades: marketing, ruta, link_slug: r,
-      }),
-    });
+    await senalInteres(env, { contact_id: contactId, tipo, producto, perfil, precio, tema, novedades: marketing, ruta, link_slug: r });
   } catch (e) {
     console.error(e);
     return json({ error: 'No se ha podido guardar. Prueba de nuevo en un momento.' }, 502);

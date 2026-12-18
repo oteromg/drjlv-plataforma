@@ -67,3 +67,17 @@ export async function brevo(env: Env, path: string, body: unknown) {
 
 export const device = (ua: string) =>
   /ipad|tablet/i.test(ua) ? 'tableta' : /mobi|android|iphone/i.test(ua) ? 'movil' : ua ? 'escritorio' : 'otro';
+
+/** Guarda una señal de interés (lista de espera o «Me interesa»). Una sola por persona y producto: si ya existe, no se duplica. */
+export async function senalInteres(env: Env, s: { contact_id: string; tipo: 'producto' | 'propuesta'; producto?: string | null; perfil?: string | null; precio?: string | null; tema?: string | null; novedades: boolean; ruta: string; link_slug: string | null }) {
+  if (s.tipo === 'producto' && s.producto) {
+    const prev = (await supabase(env, `interest_signals?contact_id=eq.${encodeURIComponent(s.contact_id)}&tipo=eq.producto&producto=eq.${encodeURIComponent(s.producto)}&select=id&limit=1`)) as { id: string }[];
+    if (prev.length) {
+      // Ya estaba apuntada: solo se actualiza lo que ahora sí contesta (perfil o precio).
+      const cambios = Object.fromEntries(Object.entries({ perfil: s.perfil, precio: s.precio }).filter(([, v]) => v));
+      if (Object.keys(cambios).length) await supabase(env, `interest_signals?id=eq.${prev[0].id}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify(cambios) });
+      return;
+    }
+  }
+  await supabase(env, 'interest_signals', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ ...s, producto: s.producto || null, tema: s.tema || null }) });
+}

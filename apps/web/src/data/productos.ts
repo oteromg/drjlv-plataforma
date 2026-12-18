@@ -129,5 +129,16 @@ export const categorias = [
   },
 ];
 
+// D. Programa de reserva física (doctor, 18 dic 2026): el producto que sigue al Test de Reserva.
+// Solo lista de espera, sin precio ni fecha. El mismo nombre en la web, el informe y el PDF del plan de 7 días.
+export const programaReserva = {
+  id: 'construye-tu-reserva',
+  titulo: 'Construye tu reserva',
+  pregunta: '¿Quieres aprender a mejorar tu reserva física?',
+  texto: 'Estoy preparando Construye tu reserva, un programa con vídeos y ejercicios prácticos para ayudarte a conservar tu fuerza y autonomía a partir de los 50 años. Hablaremos también de alimentación, suplementación y descanso.',
+  casilla: 'Quiero que me avises por correo cuando esté disponible el programa Construye tu reserva.',
+  ok: 'Te avisaré cuando esté disponible.',
+};
+
 /** Ids válidos para el formulario de interés (los comprueba la función /api/interes). */
-export const productoIds = [guiaUci.id, ...guias.map((g) => g.id), ...cursos.map((c) => c.id), 'club'];
+export const productoIds = [guiaUci.id, ...guias.map((g) => g.id), ...cursos.map((c) => c.id), programaReserva.id, 'club'];
