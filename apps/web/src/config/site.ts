@@ -13,6 +13,17 @@ export const site = {
   },
   // PENDIENTE: hola@drjuanluisvicente.com cuando el dominio y el reenvío de correo estén activos. Vacío = no se muestra.
   email: '',
+  // Titular de la web (LSSI y RGPD). PENDIENTE (doctor): mientras falte un dato, las páginas legales muestran el aviso de borrador.
+  titular: {
+    nombre: '', // nombre completo o razón social
+    nif: '',
+    direccion: '', // domicilio a efectos de notificaciones
+    emailPrivacidad: '', // buzón para ejercer los derechos de protección de datos
+    colegiado: '', // n.º de colegiado
+    colegio: '', // p. ej. «Ilustre Colegio Oficial de Médicos de Madrid»
+    titulo: 'Licenciado en Medicina, especialista en Medicina Intensiva y doctor (Ph.D)', // PENDIENTE: que el doctor lo confirme
+    pais: 'España', // Estado que expidió el título
+  },
   // PENDIENTE: enlaces de Cal.com (fase 5). Hasta entonces, los de TidyCal actuales.
   reservas: {
     prequirurgica: '#pendiente-cal-prequirurgica',

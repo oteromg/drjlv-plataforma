@@ -1,20 +1,42 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import Titular from '../components/Titular.astro';
+import { site } from '../config/site';
+const mail = site.titular.emailPrivacidad;
 ---
 <Legal title="Política de privacidad">
-  <h2>Responsable</h2>
-  <p>[Nombre o sociedad del Dr. Juan Luis Vicente], NIF [pendiente], [dirección]. Contacto: [email de privacidad].</p>
-  <h2>Qué datos tratamos y para qué</h2>
+  <h2>Responsable del tratamiento</h2>
+  <Titular />
+  <h2>Qué datos tratamos, para qué y con qué base</h2>
   <ul>
-    <li><b>Lista de correo:</b> nombre y email, para enviarte las Cartas desde la UCI y avisos de cursos y guías. Base: tu consentimiento.</li>
-    <li><b>Interés en cursos y guías:</b> email, perfil (por ejemplo, familiar de paciente o enfermería), si te encaja el precio previsto y los temas que propones, para decidir qué preparar y avisarte cuando esté listo. Base: tu consentimiento.</li>
-    <li><b>Test de Reserva:</b> tus respuestas, que son datos de salud (incluidas las enfermedades que marques). Solo se guardan si das tu consentimiento explícito, y solo para enviarte el informe. Base: consentimiento explícito (art. 9.2.a RGPD).</li>
-    <li><b>Compras:</b> datos de facturación, para gestionar el pedido y emitir la factura. Base: contrato y obligación legal.</li>
+    <li><b>Cartas desde la UCI:</b> nombre y correo, para enviarte la newsletter y novedades de cursos y guías. Base: tu consentimiento. Confirmas el alta desde tu correo.</li>
+    <li><b>Listas de espera y «Me interesa»:</b> correo, perfil (por ejemplo, familiar de paciente o enfermería) y si te encaja el precio previsto, para avisarte cuando el producto esté disponible y decidir qué preparar. Incluye la lista de Construye tu reserva. Base: tu consentimiento.</li>
+    <li><b>«¿Qué te gustaría aprender?»:</b> correo, perfil y los temas que propones, para responderte y decidir qué preparar. Si lo marcas, también novedades sobre esos temas. Base: tu consentimiento.</li>
+    <li><b>Test de Reserva:</b> tus respuestas, que son datos de salud (incluidas las enfermedades que marques). Solo se guardan si das tu consentimiento explícito, y solo para enviarte el informe. Base: consentimiento explícito (art. 9.2.a del RGPD). Se guardan separadas del resto de datos.</li>
+    <li><b>Test de emergencias:</b> tus respuestas no salen de tu navegador. No guardamos nada.</li>
+    <li><b>Formulario de contacto:</b> nombre, correo, organización y mensaje, para responderte. Base: tu solicitud y nuestro interés legítimo en atenderla.</li>
+    <li><b>Estadísticas de visitas:</b> página vista, web de origen y enlace de campaña, contados por día. No guardamos tu IP ni creamos perfiles. Base: interés legítimo en saber qué contenidos son útiles.</li>
+    <li><b>Compras:</b> datos de facturación, para gestionar el pedido, darte acceso y emitir la factura. Base: contrato y obligación legal.</li>
   </ul>
-  <h2>Dónde se guardan</h2>
-  <p>En servidores de la Unión Europea. Proveedores: Supabase (base de datos, región UE), Brevo (email), Stripe (pagos), Cloudflare (alojamiento). Los datos del test se guardan separados del resto.</p>
-  <h2>Cuánto tiempo</h2>
-  <p>Hasta que te des de baja o pidas el borrado. Los datos de facturación, el tiempo que marca la ley.</p>
+  <h2>Quién más accede a los datos</h2>
+  <p>No vendemos ni cedemos tus datos. Los tratan, solo por encargo nuestro y con contrato, estos proveedores:</p>
+  <ul>
+    <li><b>Supabase:</b> base de datos, en servidores de la Unión Europea.</li>
+    <li><b>Brevo:</b> envío de correos. Empresa francesa, con servidores en la Unión Europea.</li>
+    <li><b>Cloudflare:</b> alojamiento de la web y protección frente a ataques.</li>
+    <li><b>Stripe:</b> pagos, cuando haya productos a la venta.</li>
+  </ul>
+  <p>Cloudflare y Stripe pueden tratar datos fuera del Espacio Económico Europeo. Lo hacen con las garantías del RGPD: el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea.</p>
+  <h2>Cuánto tiempo los guardamos</h2>
+  <ul>
+    <li>Lista de correo y listas de espera: hasta que te des de baja o pidas el borrado.</li>
+    <li>Respuestas del Test de Reserva: hasta que pidas su borrado o retires tu consentimiento.</li>
+    <li>Mensajes de contacto: el tiempo necesario para atenderte.</li>
+    <li>Datos de facturación: el plazo que marca la ley.</li>
+  </ul>
   <h2>Tus derechos</h2>
-  <p>Puedes acceder, rectificar, borrar, oponerte, limitar y llevarte tus datos escribiendo a [email de privacidad]. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+  <p>Puedes acceder, rectificar, borrar, oponerte, limitar el tratamiento y llevarte tus datos. También puedes retirar tu consentimiento cuando quieras, sin que afecte a lo anterior. Cada correo trae un enlace para darte de baja. Para todo lo demás, escribe a {mail ? <a href={`mailto:${mail}`}>{mail}</a> : '[pendiente]'}.</p>
+  <p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+  <h2>Menores</h2>
+  <p>La web está pensada para mayores de 14 años. Si tienes menos, pide a tu madre, padre o tutor que lo haga por ti.</p>
 </Legal>

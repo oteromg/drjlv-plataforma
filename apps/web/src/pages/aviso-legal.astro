@@ -1,11 +1,30 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import Titular from '../components/Titular.astro';
+import { site } from '../config/site';
+const t = site.titular;
+const v = (x: string) => x || '[pendiente]';
 ---
 <Legal title="Aviso legal">
-  <h2>Titular</h2>
-  <p>[Nombre o sociedad], NIF [pendiente], [dirección], [email]. Colegiado n.º [pendiente] del Colegio de Médicos de [provincia].</p>
-  <h2>Condiciones de compra</h2>
-  <p>El precio, la forma de pago, el acceso y las condiciones de devolución de cada curso o guía se indican en su página antes de la compra.</p>
+  <h2>Quién está detrás de esta web</h2>
+  <p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información (LSSI), estos son los datos del titular:</p>
+  <Titular />
+  <h2>Datos profesionales</h2>
+  <ul>
+    <li><b>Profesión:</b> médico. Título: {t.titulo}, expedido en {t.pais}.</li>
+    <li><b>Colegio profesional:</b> {v(t.colegio)}, n.º de colegiado {v(t.colegiado)}.</li>
+    <li><b>Normas profesionales:</b> Código de Deontología Médica de la Organización Médica Colegial de España, disponible en <a href="https://www.cgcom.es" rel="noopener">cgcom.es</a>.</li>
+  </ul>
+  <h2>Para qué sirve esta web</h2>
+  <p>Divulgación médica, recursos educativos para pacientes y familias, y formación. El contenido es informativo y no sustituye la atención de un profesional sanitario. Lee el <a href="/aviso-medico">aviso médico</a>.</p>
+  <h2>Uso de la web</h2>
+  <p>Te comprometes a usar la web de buena fe y a no dañarla ni impedir que otros la usen. Los tests son herramientas orientativas y sus resultados no son un diagnóstico.</p>
+  <h2>Enlaces a otras webs</h2>
+  <p>Algunas páginas enlazan a fuentes externas, como guías clínicas u organismos públicos. No respondo del contenido de esas webs.</p>
+  <h2>Cursos y guías de pago</h2>
+  <p>Antes de cada compra se indican en su página el precio con impuestos, el formato, la forma de acceso y las condiciones. Los pagos se procesan con Stripe y no guardo los datos de tu tarjeta. En los contenidos digitales, el derecho de desistimiento se pierde cuando empiezas a acceder al contenido con tu consentimiento previo y expreso.</p>
   <h2>Propiedad intelectual</h2>
-  <p>Los textos, vídeos, guías y el logotipo pertenecen al Dr. Juan Luis Vicente. No se pueden reproducir sin permiso.</p>
+  <p>Los textos, vídeos, guías, tests, imágenes y el logotipo pertenecen al Dr. Juan Luis Vicente o se usan con permiso. No se pueden copiar, distribuir ni modificar sin autorización por escrito. Puedes compartir los enlaces de la web.</p>
+  <h2>Ley aplicable</h2>
+  <p>Se aplica la ley española. Si eres consumidor, puedes reclamar ante los juzgados de tu domicilio.</p>
 </Legal>
