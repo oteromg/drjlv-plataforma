@@ -13,15 +13,15 @@ export const site = {
   },
   // PENDIENTE: hola@drjuanluisvicente.com cuando el dominio y el reenvío de correo estén activos. Vacío = no se muestra.
   email: '',
-  // Titular de la web (LSSI y RGPD). PENDIENTE (doctor): mientras falte un dato, las páginas legales muestran el aviso de borrador.
+  // Titular de la web (LSSI y RGPD), datos del doctor del 19 dic 2026. Si falta un dato, las páginas legales muestran el aviso de borrador.
   titular: {
-    nombre: '', // nombre completo o razón social
-    nif: '',
-    direccion: '', // domicilio a efectos de notificaciones
-    emailPrivacidad: '', // buzón para ejercer los derechos de protección de datos
-    colegiado: '', // n.º de colegiado
-    colegio: '', // p. ej. «Ilustre Colegio Oficial de Médicos de Madrid»
-    titulo: 'Licenciado en Medicina, especialista en Medicina Intensiva y doctor (Ph.D)', // PENDIENTE: que el doctor lo confirme
+    nombre: 'Juan Luis Vicente Arranz', // nombre completo o razón social
+    nif: '70249511J',
+    direccion: 'C/ Concejal García Feo, 30, portal 5, 4.º A. 35011 Las Palmas de Gran Canaria', // domicilio a efectos de notificaciones
+    emailPrivacidad: 'jlvicentearranz@gmail.com', // buzón para ejercer los derechos de protección de datos
+    colegiado: '353508205', // n.º de colegiado
+    colegio: 'Colegio Oficial de Médicos de Las Palmas',
+    titulo: 'Graduado en Medicina, especialista en Medicina Intensiva y doctor en Investigación en Biomedicina por la Universidad de Las Palmas de Gran Canaria', // confirmado por el doctor (19 dic 2026)
     pais: 'España', // Estado que expidió el título
   },
   // PENDIENTE: enlaces de Cal.com (fase 5). Hasta entonces, los de TidyCal actuales.
