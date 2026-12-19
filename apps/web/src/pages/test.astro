@@ -6,7 +6,7 @@ import { site } from '../config/site';
 import { preguntas, dimensiones, CONSENTIMIENTOS, textosResultado } from '../data/test';
 import { programaReserva } from '../data/productos';
 import { reserva } from '../config/materiales';
-const { planPdf, video, poster } = reserva;
+const { planPdf } = reserva;
 // Test de Reserva v2: parte 1 (preguntas rápidas, escala FRAIL) y parte 2 (tres pruebas físicas opcionales).
 const p1 = preguntas.filter((q) => q.parte === 1);
 const p2 = preguntas.filter((q) => q.parte === 2);
@@ -95,12 +95,6 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
         <p class="muted" id="res-nd" hidden></p>
       </div>
 
-      {video && (
-        <div class="vid">
-          <h3 class="h-s">Te explico tus resultados</h3>
-          <video controls preload="none" playsinline poster={poster || undefined} src={video}></video>
-        </div>
-      )}
       {planPdf && (
         <div class="plan">
           <span class="bubble bubble--solid"><Icon name="file-text" size={24} /></span>
@@ -289,8 +283,6 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
   .prior li::marker{color:var(--vital)}
   .prior p{margin:0}
   .res .jlv-panel--main{padding:var(--space-6)}
-  .vid{display:flex;flex-direction:column;gap:var(--space-3)}
-  .vid video{width:100%;aspect-ratio:16/9;border-radius:var(--radius-lg);background:var(--vital-deep)}
   .plan{display:grid;gap:var(--space-4);align-items:center;padding:var(--space-6);background:var(--brand-soft);border:1px solid var(--vital-line);border-radius:var(--radius-xl)}
   .plan__copy{display:flex;flex-direction:column;gap:var(--space-2)}
   .plan__copy h3,.plan__copy p{margin:0}

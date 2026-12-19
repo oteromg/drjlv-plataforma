@@ -186,7 +186,7 @@ export const textosResultado = {
   pruebasOmitidas: 'Tu perfil refleja los datos disponibles. Las pruebas que hayas omitido quedan sin evaluar.',
   aviso: 'Los colores son orientativos. La combinación de preguntas y pruebas no se ha validado como escala clínica. El resultado no mide directamente tu reserva fisiológica ni predice cómo responderías a una enfermedad grave. No sustituye una valoración médica. Ante una emergencia, llama al 112.',
   // Bloque tras «¿Qué deberías priorizar?» y en el correo del informe (doctor, 18 dic 2026).
-  plan: { titulo: 'Tu reserva física. ¿Por dónde empezar?', texto: 'Elige un primer paso según tu resultado y organiza tu semana con esta guía gratuita de cuatro páginas.', boton: 'Descargar mi plan de 7 días' },
+  plan: { titulo: 'Tu reserva física. ¿Por dónde empezar?', texto: 'Descubre qué significa tu resultado y qué puedes hacer hoy con esta guía gratuita de seis páginas.', boton: 'Descargar mi guía gratuita' },
 };
 
 export type Prioridad = { titulo: string | null; texto: string };
