@@ -30,7 +30,7 @@ import { site } from '../config/site';
         <button class="jlv-btn jlv-btn--primary" type="submit">Enviar mensaje</button>
         <p class="ok" role="status" hidden>Mensaje enviado. Te respondo en 48 horas laborables.</p>
       </form>
-      <p class="muted alt">¿Prefieres el correo? <span class="mono">{site.email}</span></p>
+      {site.email && <p class="muted alt">¿Prefieres el correo? <span class="mono">{site.email}</span></p>}
       <Callout>No atiendo consultas médicas por este formulario. Si es urgente, llama al 112.</Callout>
     </div>
   </section>
