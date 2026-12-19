@@ -1,7 +1,7 @@
 // POST /api/contacto · formulario de empresas y prensa. Guarda el mensaje y avisa por email.
 import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo } from '../_lib/util';
 
-const MOTIVOS = new Set(['Taller de RCP', 'Colaboración con marca', 'Prensa', 'Otro']);
+const MOTIVOS = new Set(['Colaboración con marca', 'Prensa', 'Otro']);
 
 export const onRequestPost = async ({ request, env, waitUntil }: { request: Request; env: Env; waitUntil: (p: Promise<unknown>) => void }) => {
   if (!sameOrigin(request)) return json({ error: 'origen no permitido' }, 403);

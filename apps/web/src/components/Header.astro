@@ -22,7 +22,6 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
   <div class="hdr__drawer" id="menu-movil" hidden>
     <nav class="wrap" aria-label="Menú móvil">
       {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}><span>{n.label}{n.pronto && <span class="hdr__soon">Pronto</span>}</span><Icon name="arrow-right" size={20} /></a>)}
-      <a href="/empresas">Empresas y prensa<Icon name="arrow-right" size={20} /></a>
       <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test</a>
     </nav>
   </div>
