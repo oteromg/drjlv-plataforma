@@ -196,10 +196,11 @@ const fuentes = [
   .step > .jlv-btn{align-self:flex-start}
   [tabindex="-1"]:focus{outline:none}
   .opts{display:grid;gap:var(--space-3)}
-  .opt{display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font:500 18px/1.4 var(--font-body);color:var(--ink);text-align:left;box-shadow:var(--shadow-card);transition:border-color .2s,background .2s}
-  .opt:hover{background:var(--panel-2);border-color:var(--vital)}
-  .opt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-  .opt__l{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--vital);font-weight:700;font-size:15px}
+  /* Opciones y repaso se crean con JS: sin :global no reciben los estilos con ámbito de Astro. */
+  .opts :global(.opt){display:flex;align-items:center;gap:var(--space-3);min-height:60px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);cursor:pointer;font:500 18px/1.4 var(--font-body);color:var(--ink);text-align:left;box-shadow:var(--shadow-card);transition:border-color .2s,background .2s}
+  .opts :global(.opt:hover){background:var(--panel-2);border-color:var(--vital)}
+  .opts :global(.opt:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+  .opts :global(.opt__l){flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--brand-soft);color:var(--vital);font-weight:700;font-size:15px}
   .fb{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4) var(--space-6);border-radius:var(--radius-lg)}
   .fb[data-ok="true"]{background:var(--brand-soft);border:1px solid var(--vital-line)}
   .fb[data-ok="false"]{background:var(--alarm-soft)}
@@ -221,10 +222,10 @@ const fuentes = [
   .gx__tag{font-size:14px;font-weight:600;color:var(--vital)}
   .gx__tag[hidden]{display:none}
   .gx__act{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:auto}
-  .rev details{border-bottom:1px solid var(--line);padding-block:var(--space-3)}
-  .rev summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-  .rev summary[data-ok="false"]{color:var(--serious)}
-  .rev p{margin:var(--space-2) 0 0}
+  .rev :global(details){border-bottom:1px solid var(--line);padding-block:var(--space-3)}
+  .rev :global(summary){cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .rev :global(summary[data-ok="false"]){color:var(--serious)}
+  .rev :global(p){margin:var(--space-2) 0 0}
   .src{font-size:var(--text-small);color:var(--muted)}
   .src summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
   .src ul{margin:var(--space-2) 0 0;padding-left:20px;display:grid;gap:var(--space-2)}
