@@ -13,12 +13,12 @@ export const site = {
   },
   // Correo público (reenvío con Cloudflare Email Routing). Vacío = no se muestra.
   email: 'info@drjuanluisvicente.com',
-  // Titular de la web (LSSI y RGPD), datos del doctor del 19 dic 2026. Si falta un dato, las páginas legales muestran el aviso de borrador.
+  // Titular de la web (LSSI y RGPD). El doctor pidió (23 dic 2026) no publicar domicilio ni NIF: vacíos = no se muestran.
   titular: {
     nombre: 'Juan Luis Vicente Arranz', // nombre completo o razón social
-    nif: '70249511J',
-    direccion: 'C/ Concejal García Feo, 30, portal 5, 4.º A. 35011 Las Palmas de Gran Canaria', // domicilio a efectos de notificaciones
-    emailPrivacidad: 'jlvicentearranz@gmail.com', // buzón para ejercer los derechos de protección de datos
+    nif: '', // no se publica (decisión del doctor)
+    direccion: '', // no se publica (decisión del doctor)
+    emailPrivacidad: 'info@drjuanluisvicente.com', // buzón para ejercer los derechos de protección de datos
     colegiado: '353508205', // n.º de colegiado
     colegio: 'Colegio Oficial de Médicos de Las Palmas',
     titulo: 'Graduado en Medicina, especialista en Medicina Intensiva y doctor en Investigación en Biomedicina por la Universidad de Las Palmas de Gran Canaria', // confirmado por el doctor (19 dic 2026)
