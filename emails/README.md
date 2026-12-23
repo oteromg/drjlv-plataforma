@@ -15,6 +15,6 @@ Asuntos propuestos:
 - Confirmación: «Confirma tu correo, por favor»
 - Bienvenida: «Ya estás dentro. Esto es lo que te llegará»
 
-Remitente: Dr. Juan Luis Vicente · `SENDER_EMAIL` (por ejemplo, hola@drjuanluisvicente.com, con el dominio autenticado en Brevo).
+Remitente: Dr. Juan Luis Vicente · `SENDER_EMAIL` (info@drjuanluisvicente.com, con el dominio autenticado en Brevo).
 
 Atributos de contacto que hay que crear en Brevo (Contactos › Configuración › Atributos): `NOMBRE` (texto), `INTERES` (texto), `PERFIL` (texto), `RESULTADO_TEST` (texto), `PUNTOS_TEST` (número) y `AVISO_RESERVA` (booleano).

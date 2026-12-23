@@ -11,8 +11,8 @@ export const site = {
     instagram: 'https://www.instagram.com/dr.juanluisvicente/',
     youtube: 'https://www.youtube.com/@dr.juanluisvicente',
   },
-  // PENDIENTE: hola@drjuanluisvicente.com cuando el dominio y el reenvío de correo estén activos. Vacío = no se muestra.
-  email: '',
+  // Correo público (reenvío con Cloudflare Email Routing). Vacío = no se muestra.
+  email: 'info@drjuanluisvicente.com',
   // Titular de la web (LSSI y RGPD), datos del doctor del 19 dic 2026. Si falta un dato, las páginas legales muestran el aviso de borrador.
   titular: {
     nombre: 'Juan Luis Vicente Arranz', // nombre completo o razón social
