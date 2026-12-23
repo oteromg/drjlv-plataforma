@@ -1,7 +1,11 @@
 ---
 import Base from './Base.astro';
+import { site } from '../config/site';
 interface Props { title: string; updated?: string }
-const { title, updated = '28 nov 2026' } = Astro.props;
+const { title, updated = '19 dic 2026' } = Astro.props;
+// El aviso de borrador se quita solo cuando están todos los datos del titular (src/config/site.ts).
+const t = site.titular;
+const completo = [t.nombre, t.nif, t.direccion, t.emailPrivacidad, t.colegiado, t.colegio].every(Boolean);
 ---
 <Base title={title} cta={false}>
   <header class="wrap narrow page-head">
@@ -9,7 +13,7 @@ const { title, updated = '28 nov 2026' } = Astro.props;
     <h1 class="h-l">{title}</h1>
   </header>
   <article class="wrap narrow prose">
-    <div class="draft"><b>Borrador</b><span>Plantilla. Debe revisarla un abogado antes de publicar. Los datos entre corchetes los aporta el doctor.</span></div>
+    {!completo && <div class="draft"><b>Borrador</b><span>Faltan los datos del titular. Se completan antes de publicar.</span></div>}
     <slot />
   </article>
 </Base>

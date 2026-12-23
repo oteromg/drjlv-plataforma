@@ -1,0 +1,12 @@
+---
+// Datos del titular para las páginas legales. Un dato vacío se muestra como [pendiente].
+import { site } from '../config/site';
+const t = site.titular;
+const v = (x: string) => x || '[pendiente]';
+---
+<ul>
+  <li><b>Titular:</b> {v(t.nombre)}</li>
+  <li><b>NIF:</b> {v(t.nif)}</li>
+  <li><b>Domicilio:</b> {v(t.direccion)}</li>
+  <li><b>Correo electrónico:</b> {t.emailPrivacidad ? <a href={`mailto:${t.emailPrivacidad}`}>{t.emailPrivacidad}</a> : '[pendiente]'}</li>
+</ul>

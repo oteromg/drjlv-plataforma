@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ya estás dentro</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap');body{margin:0;background:#FAFAF7}a{color:#0A6E65}@media (max-width:620px){.p{padding:24px 20px!important}}</style></head>
+<body style="margin:0;background:#FAFAF7;font-family:Figtree,Arial,Helvetica,sans-serif;color:#13201D">
+<div style="display:none;max-height:0;overflow:hidden">Esto es lo que te llegará y cada cuánto.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="padding:0 4px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td><img src="https://drjuanluisvicente.com/icono-192.png" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
+<td style="padding-left:12px"><div style="font-weight:700;font-size:17px;line-height:1.2">Dr. Juan Luis Vicente</div><div style="font-weight:500;font-size:13px;color:#4B5A55">Médico UCI · Ph.D</div></td>
+</tr></table></td></tr>
+<tr><td class="p" style="background:#FFFFFF;border:1px solid #E3E8E5;border-radius:20px;padding:36px 40px;font-size:17px;line-height:1.6">
+<p style="margin:0 0 16px">{% if contact.NOMBRE %}Hola, {{ contact.NOMBRE }}:{% else %}Hola:{% endif %}</p>
+<h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em">Ya estás dentro</h1>
+<p style="margin:0 0 16px">Soy Juan Luis, médico de UCI. Gracias por confirmar tu correo.</p>
+<p style="margin:0 0 16px">Te escribiré cuando tenga algo útil que contarte: casos que veo en la UCI y lo que podemos aprender de ellos, cómo cuidar tu reserva física y qué hacer ante una emergencia. No escribo todas las semanas, solo cuando merece la pena.</p>
+<p style="margin:0 0 16px">{% if contact.INTERES == "guia-uci" or contact.INTERES == "construye-tu-reserva" or contact.INTERES == "guia-primeros-auxilios" or contact.INTERES == "guia-emergencias" %}Y en cuanto esté lista la guía o el programa que esperas, serás de los primeros en saberlo.{% else %}Si quieres saber cómo está tu reserva física, puedes empezar por el test gratuito.{% endif %}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 8px"><tr><td style="background:#4FD1C5;border-radius:999px"><a href="https://drjuanluisvicente.com/test" style="display:inline-block;padding:15px 28px;font-weight:700;font-size:16px;color:#0B2E2A;text-decoration:none">Hacer el Test de Reserva</a></td></tr></table>
+<p style="margin:20px 0 0">Un abrazo,<br><b>Juan Luis</b></p>
+</td></tr>
+<tr><td style="padding:20px 8px;font-size:13px;line-height:1.5;color:#5E6C67">Recibes este correo porque te has apuntado en drjuanluisvicente.com. <a href="{{ unsubscribe }}" style="color:#5E6C67">Darme de baja</a>.<br>La información tiene fines educativos y no sustituye la valoración de un profesional sanitario. En caso de emergencia, llama al 112.<br><a href="https://drjuanluisvicente.com/privacidad" style="color:#5E6C67">Privacidad</a></td></tr>
+</table></td></tr></table></body></html>

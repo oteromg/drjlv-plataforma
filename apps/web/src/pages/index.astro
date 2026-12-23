@@ -11,8 +11,9 @@ import { site } from '../config/site';
 // Portada (doctor, 14 dic 2026): 01 hero · 02 segmentación · 03 de qué hablo · 04 frase · 05 comunidad · 06 sobre mí · 07 cartas · 08 pie.
 // Sin precios: el precio solo aparece donde se decide.
 const caminos = [
-  { icon: 'activity', t: 'Quiero conocer mi reserva', d: 'Descubre cómo está tu reserva física con unas preguntas sencillas.', href: '/test', cta: 'Hacer el test gratis', main: true },
-  { icon: 'heart-handshake', t: 'Quiero aprender a cuidar', d: 'Aprende primeros auxilios, prevención y cómo actuar ante una emergencia.', href: '/guias', cta: 'Explorar formación' },
+  { icon: 'activity', t: '¿Cuánta reserva tiene tu cuerpo?', d: 'Descubre cómo está tu reserva física con unas preguntas sencillas.', href: '/test', cta: 'Hacer el test gratis', main: true },
+  // Test de emergencias destacado en portada (doctor y Miguel, 19 dic 2026): primeros auxilios es su pilar con más vistas.
+  { icon: 'siren', t: '¿Sabrías qué hacer en una emergencia?', d: 'Ponte a prueba con 10 situaciones cotidianas y descubre qué te conviene repasar.', href: '/test-primeros-auxilios', cta: 'Hacer el test gratis', main: true },
   { icon: 'hospital', t: 'Tengo un familiar en la UCI', d: 'Comprende qué está pasando y qué puedes preguntar al equipo médico.', href: '/guia-uci', cta: 'Acceder a la guía' },
   { icon: 'stethoscope', t: 'Soy profesional sanitario', d: 'Amplía tus conocimientos con formación, recursos clínicos y actualidad científica.', href: '/formacion', cta: 'Explorar recursos' },
 ];
@@ -40,7 +41,7 @@ const redes = [
         <h1 class="h-xl">La medicina es compleja. <span class="jlv-em">Entenderla</span> no debería serlo.</h1>
         <p class="lead">Un punto de encuentro para pacientes, familias y profesionales sanitarios que quieren aprender, resolver dudas y estar al día en medicina.</p>
         <div class="actions actions--stack">
-          <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el test gratis <Icon name="arrow-right" size={20} /></a>
+          <a class="jlv-btn jlv-btn--primary" href="/test">Hacer el Test de Reserva <Icon name="arrow-right" size={20} /></a>
           <a class="jlv-btn jlv-btn--secondary" href="/guia-uci">Tengo a alguien en la UCI <Icon name="arrow-right" size={20} /></a>
         </div>
         <dl class="facts">
@@ -99,7 +100,7 @@ const redes = [
 
   <section class="sec sec--sand">
     <div class="wrap about">
-      <div class="about__photo"><Photo kind="consulta" sizes="(min-width: 900px) 400px, 100vw" alt="El Dr. Juan Luis Vicente con el pijama verde de la UCI, en su consulta" /></div>
+      <div class="about__photo"><Photo kind="uci" sizes="(min-width: 900px) 400px, 100vw" alt="El Dr. Juan Luis Vicente con el pijama verde de la UCI y el fonendoscopio, de brazos cruzados en un box de cuidados intensivos" /></div>
       <div class="about__copy">
         <p class="jlv-eyebrow">Sobre mí</p>
         <h2 class="h-l">Detrás del pijama de la UCI</h2>

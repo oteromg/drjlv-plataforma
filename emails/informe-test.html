@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tu perfil de reserva física</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap');body{margin:0;background:#FAFAF7}a{color:#0A6E65}@media (max-width:620px){.p{padding:24px 20px!important}}</style></head>
+<body style="margin:0;background:#FAFAF7;font-family:Figtree,Arial,Helvetica,sans-serif;color:#13201D">
+<div style="display:none;max-height:0;overflow:hidden">Tus resultados del Test de Reserva y por dónde empezar.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF7"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+<tr><td style="padding:0 4px 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td><img src="https://drjuanluisvicente.com/icono-192.png" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
+<td style="padding-left:12px"><div style="font-weight:700;font-size:17px;line-height:1.2">Dr. Juan Luis Vicente</div><div style="font-weight:500;font-size:13px;color:#4B5A55">Médico UCI · Ph.D</div></td>
+</tr></table></td></tr>
+<tr><td class="p" style="background:#FFFFFF;border:1px solid #E3E8E5;border-radius:20px;padding:36px 40px;font-size:17px;line-height:1.6">
+<p style="margin:0 0 16px">{% if params.NOMBRE %}Hola, {{ params.NOMBRE }}:{% else %}Hola:{% endif %}</p><h1 style="margin:0 0 12px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.02em">{{ params.TITULO }}</h1>
+<p style="margin:0 0 20px;color:#4B5A55">Gracias por hacer el Test de Reserva. Aquí tienes tus resultados para consultarlos con calma.</p>
+<p style="margin:0 0 12px;font-size:15px;color:#4B5A55">{{ params.LEYENDA }}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px">
+{% for p in params.PERFIL %}<tr><td style="padding:12px 16px;border:1px solid #E3E8E5;border-radius:12px;font-weight:700;font-size:16px">{{ p.dimension }}</td>
+<td align="right" style="padding:12px 0 12px 8px;white-space:nowrap">{% if p.nivel == "favorable" %}<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#E8F7F4;color:#0A6E65;font-weight:700;font-size:14px">{{ p.texto }}</span>{% elif p.nivel == "mejorable" %}<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#FDF1E4;color:#B4530A;font-weight:700;font-size:14px">{{ p.texto }}</span>{% elif p.nivel == "atencion" %}<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#FBE9E7;color:#B42318;font-weight:700;font-size:14px">{{ p.texto }}</span>{% else %}<span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#F2F5F3;color:#5E6C67;font-weight:700;font-size:14px">{{ p.texto }}</span>{% endif %}</td></tr>
+<tr><td colspan="2" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>{% endfor %}
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:#F2F5F3;border-radius:12px"><tr>
+<td valign="top" style="padding:16px 0 16px 20px;font-size:28px;font-weight:700;color:#0A6E65;white-space:nowrap">{{ params.FRAIL_PUNTOS }}/5</td>
+<td style="padding:16px 20px"><div style="font-weight:700">{{ params.FRAIL_TEXTO }}</div><div style="font-size:14px;color:#5E6C67">{{ params.FRAIL_NOTA }}</div></td></tr></table>
+<h2 style="margin:0 0 8px;font-size:21px;font-weight:700">¿Qué deberías priorizar?</h2>
+<ul style="margin:0 0 12px;padding-left:20px">{% for it in params.PRIORIDADES %}<li style="margin:0 0 10px">{% if it.titulo %}<b>{{ it.titulo }}.</b> {% endif %}{{ it.texto }}</li>{% endfor %}</ul>
+{% if params.NOTA_PRUEBAS %}<p style="margin:0 0 20px;font-size:15px;color:#5E6C67">{{ params.NOTA_PRUEBAS }}</p>{% endif %}
+{% if params.PLAN_URL %}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 24px;background:#E8F7F4;border:1px solid #9FDDD5;border-radius:16px"><tr><td style="padding:24px">
+<div style="font-weight:700;font-size:19px;margin:0 0 6px">{{ params.PLAN_TITULO }}</div><p style="margin:0 0 12px;color:#4B5A55">{{ params.PLAN_TEXTO }}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 8px"><tr><td style="background:#4FD1C5;border-radius:999px"><a href="{{ params.PLAN_URL }}" style="display:inline-block;padding:15px 28px;font-weight:700;font-size:16px;color:#0B2E2A;text-decoration:none">Descargar mi guía gratuita</a></td></tr></table></td></tr></table>{% endif %}
+<p style="margin:0 0 20px;padding:14px 16px;border-radius:12px;background:#F4F1EB;font-size:14px;color:#4B5A55">{{ params.AVISO }}</p>
+<p style="margin:0">Un abrazo,<br><b>Juan Luis</b></p>
+</td></tr>
+<tr><td style="padding:20px 8px;font-size:13px;line-height:1.5;color:#5E6C67">Recibes este correo porque has pedido el informe del Test de Reserva en drjuanluisvicente.com. No es una suscripción.<br>La información tiene fines educativos y no sustituye la valoración de un profesional sanitario. En caso de emergencia, llama al 112.<br><a href="https://drjuanluisvicente.com/privacidad" style="color:#5E6C67">Privacidad</a></td></tr>
+</table></td></tr></table></body></html>
