@@ -8,7 +8,7 @@
 //    Una prueba no hecha nunca cuenta como normal: aparece como «Sin dato».
 //  · Edad, sexo y ejercicio de fuerza: sin puntos; sirven para personalizar el informe.
 // Es una herramienta divulgativa propia, no una escala clínica validada. Ausencia de fragilidad ≠ «reserva buena».
-// BORRADOR: puntos de corte de las pruebas físicas pendientes de la revisión científica que pidió el doctor.
+// Test orientativo (doctor, 24 dic 2026): sin banner de borrador; se mantiene el aviso de que la combinación no está validada clínicamente.
 // 17 dic 2026: textos revisados por el doctor según la actualización de 2026 del Ministerio de Sanidad (mismas opciones, puntuación y cortes).
 export const TEST_VERSION = 'reserva-v2-2026-12-17';
 
@@ -74,7 +74,7 @@ export const preguntas: Pregunta[] = [
     aviso: 'Hazla solo si puedes hacerla con seguridad.',
     ops: [{ t: '10 segundos o menos', v: 'le10' }, { t: 'Más de 10 y hasta 15 segundos', v: '10a15' }, { t: 'Más de 15 segundos', v: 'gt15' }, { t: 'No puedo hacerlo sin usar los brazos', v: 'no' }, NO_HECHA] },
   { id: 'equilibrio', parte: 2, tipo: 'una', t: '¿Aguantas 10 segundos de pie sobre una sola pierna sin apoyarte?',
-    ayuda: 'Con los ojos abiertos, junto a una encimera firme y con alguien a tu lado, intenta mantenerte 10 segundos sobre cada pierna por separado. Si pierdes estabilidad, apóyate y detente. Si dudas de tu seguridad, omite la prueba.',
+    ayuda: 'Con los ojos abiertos, junto a una encimera firme y con alguien a tu lado, intenta mantenerte 10 segundos sobre cada pierna por separado. Puedes hacer hasta tres intentos por pierna, siempre que resulte seguro. Si pierdes estabilidad, apóyate y detente. Si dudas de tu seguridad, omite la prueba.',
     aviso: 'Hazla solo con alguien cerca que pueda ayudarte si pierdes el equilibrio.',
     ops: [{ t: 'Sí, con las dos piernas', v: 'dos' }, { t: 'Solo con una de las piernas', v: 'una' }, { t: 'No, con ninguna', v: 'ninguna' }, NO_HECHA] },
   { id: 'marcha', parte: 2, tipo: 'una', t: '¿Cuánto tardas en caminar cuatro metros a tu paso habitual?',
