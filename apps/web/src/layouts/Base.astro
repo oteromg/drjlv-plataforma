@@ -44,10 +44,49 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/i
 <Footer />
 {cta && <MobileCTA {...cta} />}
 <script is:inline define:vars={{ pv: site.formularios.analitica }}>
-  // Atribución sin cookies: el ?r= de los enlaces /r/ se guarda en esta pestaña y viaja con los formularios.
-  (function(){try{var u=new URL(location.href),r=u.searchParams.get('r');if(r&&/^[a-z0-9][a-z0-9-]{1,48}$/.test(r)){sessionStorage.setItem('r',r);u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
-  window.__r=function(){try{return sessionStorage.getItem('r')||''}catch(e){return ''}};
-  if(pv&&navigator.sendBeacon){var ref=document.referrer||'';navigator.sendBeacon(pv,new Blob([JSON.stringify({ruta:location.pathname,ref:ref,r:window.__r()})],{type:'application/json'}))}})();
+  // Atribución y medición sin cookies. En esta pestaña se guarda el ?r= de los enlaces /r/ y la web o red de la que vienes ('' = directo);
+  // viajan con los formularios y con los contadores. No se guarda nada que identifique a nadie.
+  (function(){
+    var get=function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set=function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}};
+    var host=function(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+    var entrada=false;
+    try{
+      var u=new URL(location.href),r=u.searchParams.get('r')||'',utm=(u.searchParams.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,80);
+      if(!/^[a-z0-9][a-z0-9-]{1,48}$/.test(r))r='';
+      var ref=host(document.referrer),fuera=ref&&ref!==host(location.href)?ref:'',nav=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate',antes=get('o');
+      // Empieza una visita al abrir la web en una pestaña nueva o al volver a ella desde fuera. Recargar o ir atrás no cuenta.
+      entrada=antes===null?!ref||!!fuera||!!r:nav==='navigate'&&!!(r||utm||fuera);
+      if(entrada){
+        // Las apps de las redes no suelen decir de dónde vienes: se reconoce su navegador.
+        var ua=navigator.userAgent,app=/Instagram/i.test(ua)?'app-instagram':/TikTok|musical_ly|Bytedance/i.test(ua)?'app-tiktok':/FBAN|FBAV/.test(ua)?'app-facebook':/LinkedInApp/i.test(ua)?'app-linkedin':'';
+        set('o',utm||fuera||app);if(!r)set('r','');
+      }
+      if(r){set('r',r);u.searchParams.delete('r');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+    }catch(e){}
+    window.__r=function(){return get('r')||''};
+    window.__o=function(){return get('o')||''};
+    // Los navegadores del equipo (los que han entrado en /panel) no cuentan.
+    var equipo=false;try{equipo=localStorage.getItem('equipo')==='1'}catch(e){}
+    var vistos={};
+    window.__ev=function(ev,obj,e){
+      var k=ev+'|'+(obj||'');if(!pv||equipo||vistos[k]||!navigator.sendBeacon)return;vistos[k]=1; // una vez por página
+      navigator.sendBeacon(pv,new Blob([JSON.stringify({ev:ev,obj:obj||'',e:!!e,ruta:location.pathname,r:window.__r(),o:window.__o()})],{type:'application/json'}));
+    };
+    window.__ev('pagina','',entrada);
+    // «intento» = abrir «Me interesa» o empezar a rellenar un formulario.
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('button[data-interes],a[href]');if(!t)return;
+      if(t.dataset.interes)return window.__ev('intento',t.dataset.interes);
+      var h=t.getAttribute('href');
+      if(h.indexOf('/descargas/')===0)return window.__ev('descarga',h.split('/').pop());
+      var m=/(tiktok|instagram|youtube)\.com/.exec(h);if(m)window.__ev('salida',m[1]);
+    },true);
+    document.addEventListener('focusin',function(e){
+      var f=e.target.closest&&e.target.closest('form');if(!f||f.id==='dlg-form')return;
+      var o=f.id==='form-contacto'?'contacto':f.dataset.tipo==='propuesta'?'propuesta':(f.elements.producto&&f.elements.producto.value)||f.dataset.interes;
+      if(o)window.__ev('intento',o);
+    });
+  })();
 </script>
 </body>
 </html>

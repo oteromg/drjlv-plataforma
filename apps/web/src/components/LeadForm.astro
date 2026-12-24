@@ -45,7 +45,7 @@ const { id, interes, boton = 'Apuntarme', titulo, texto, compact = false } = Ast
       var done=function(){btn.hidden=true;f.querySelector('.lead__ok').hidden=false};
       var url=f.dataset.endpoint;
       if(!url){setTimeout(done,500);return}
-      fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:f.nombre.value,email:em.value.trim(),interes:f.dataset.interes,consentimiento:true,ruta:location.pathname,r:window.__r?window.__r():'',web:f.web.value})})
+      fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:f.nombre.value,email:em.value.trim(),interes:f.dataset.interes,consentimiento:true,ruta:location.pathname,r:window.__r?window.__r():'',o:window.__o?window.__o():'',web:f.web.value})})
         .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');done()})}).catch(function(e){btn.disabled=false;btn.textContent=label;hint.textContent='Error: '+(e&&e.message?e.message:'no se ha podido enviar. Prueba de nuevo en un momento.');fld.classList.add('jlv-field--error')});
     });});})();
 </script>

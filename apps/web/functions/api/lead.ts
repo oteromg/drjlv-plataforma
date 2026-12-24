@@ -1,5 +1,5 @@
 // POST /api/lead · alta en la lista (y, si viene del test, guarda las respuestas con consentimiento de salud).
-import { type Env, json, clean, slugOk, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres } from '../_lib/util';
+import { type Env, json, clean, slugOk, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres, origenAlta } from '../_lib/util';
 import { programaReserva } from '../../src/data/productos';
 import { reserva } from '../../src/config/materiales';
 import { evaluar, prioridades, textosResultado, niveles, dimensiones, frailTexto, TEST_VERSION, CONSENTIMIENTOS, type Evaluacion } from '../../src/data/test';
@@ -34,7 +34,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
   }
 
   try {
-    await supabase(env, 'rpc/registrar_contacto', {
+    const id = await supabase(env, 'rpc/registrar_contacto', {
       method: 'POST',
       body: JSON.stringify({
         p_email: email, p_nombre: nombre, p_interes: interes, p_ruta: ruta, p_link_slug: r,
@@ -43,11 +43,13 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         p_test: test,
       }),
     });
+    await origenAlta(env, id, interes, body.o);
     if (listaReserva) {
       const contactId = await supabase(env, 'rpc/registrar_contacto', {
         method: 'POST',
         body: JSON.stringify({ p_email: email, p_nombre: nombre, p_interes: programaReserva.id, p_ruta: ruta, p_link_slug: r, p_texto_marketing: CONSENTIMIENTOS.avisoReserva.version }),
       });
+      await origenAlta(env, contactId, programaReserva.id, body.o);
       await senalInteres(env, { contact_id: contactId, tipo: 'producto', producto: programaReserva.id, novedades: true, ruta, link_slug: await linkActivo(env, r) });
     }
   } catch (e) {

@@ -128,6 +128,8 @@ const fuentes = [
       ops.append(b);
     });
     view('caso', 'c-q');
+    // Solo se cuenta el número de caso al que llega la gente, nunca lo que responde.
+    window.__ev?.(i ? 'test_paso' : 'test_inicio', i ? `emergencias-${String(i + 1).padStart(2, '0')}` : 'emergencias');
   };
 
   const answer = (j: number) => {
@@ -180,6 +182,7 @@ const fuentes = [
       rev.append(d);
     });
     view('res', 'r-total');
+    window.__ev?.('test_fin', 'emergencias');
   };
 
   root.addEventListener('click', (e) => {
