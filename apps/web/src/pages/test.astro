@@ -17,8 +17,6 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
 ---
 <Base title="Test de Reserva" description="Descubre tu perfil de reserva física: unas preguntas sencillas y tres pruebas opcionales que puedes hacer en casa. Gratis." cta={false}>
   <section class="wrap narrow test" id="test" data-res={String(RES)} data-pausa={String(PAUSA)}>
-    <div class="draft"><b>Borrador</b><span>Puntos de corte de las pruebas físicas pendientes de la revisión científica del doctor.</span></div>
-
     <div class="step" data-step="0">
       <p class="jlv-eyebrow">Test de Reserva · gratis</p>
       <h1 class="h-xl">¿Cuánta <span class="jlv-em">reserva</span> tiene tu cuerpo hoy?</h1>
@@ -31,6 +29,7 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
         <li><Icon name="lock" size={20} /><span>Tus respuestas no se guardan sin tu permiso</span></li>
         <li><Icon name="shield-check" size={20} /><span>Basado en la escala FRAIL y en pruebas físicas reconocidas</span></li>
       </ul>
+      <div class="jlv-callout orient" role="note"><span class="jlv-callout__mark">Test orientativo</span><p>Este test utiliza preguntas y pruebas físicas basadas en referencias científicas para ayudarte a identificar aspectos de tu salud y capacidad física que puedes mejorar. Los resultados son orientativos y no sustituyen una valoración médica.</p></div>
       <button class="jlv-btn jlv-btn--primary" type="button" data-go="1">Empezar el test <Icon name="arrow-right" size={20} /></button>
     </div>
 
@@ -262,6 +261,8 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
   .q__nav{display:flex;justify-content:space-between;gap:var(--space-3);position:sticky;bottom:0;padding-block:var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom,0px));background:var(--bg)}
   .q__nav .jlv-btn--primary{flex:1;max-width:260px}
   .pausa .back{align-self:flex-start}
+  .orient{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .orient p{margin:0}
   .aviso{grid-template-columns:minmax(0,1fr);justify-items:start}
   .aviso__txt{display:flex;flex-direction:column;gap:var(--space-3)}
   .aviso__txt p{margin:0}
