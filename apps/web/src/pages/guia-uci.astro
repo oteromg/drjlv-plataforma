@@ -10,8 +10,8 @@ import Icon from '../components/Icon.astro';
 // Cuando abra: abierto = true y compra = enlace de Stripe → "Acceder a la guía · 29 €".
 const abierto = false;
 const compra = '#pendiente-stripe-guia-uci';
-// PENDIENTE (doctor): enlace al capítulo gratuito. Mientras esté vacío, se muestra como «Próximamente».
-const capituloGratis = '';
+// Capítulo 1 gratuito (PDF del doctor, 24 dic 2026). Vacío = se muestra como «Próximamente».
+const capituloGratis = '/descargas/guia-uci-capitulo-1.pdf';
 const hoja = '/descargas/hoja-preguntas-parte-medico.pdf';
 const incluye = [
   { i: 'video', t: 'Vídeos breves', d: 'explicados por un médico intensivista' },
@@ -53,7 +53,7 @@ const faq = [
             ? <a class="jlv-btn jlv-btn--primary" href={compra}>Acceder a la guía · 29 € <Icon name="arrow-right" size={20} /></a>
             : <a class="jlv-btn jlv-btn--primary" href="#interes">Quiero conocer la guía <Icon name="arrow-right" size={20} /></a>}
           {capituloGratis
-            ? <a class="jlv-btn jlv-btn--secondary" href={capituloGratis}>Ver un capítulo gratuito <Icon name="arrow-right" size={20} /></a>
+            ? <a class="jlv-btn jlv-btn--secondary" href={capituloGratis} target="_blank" rel="noopener">Leer el capítulo 1 gratis <Icon name="arrow-right" size={20} /></a>
             : <span class="jlv-btn jlv-btn--secondary cap-pronto" aria-disabled="true">Capítulo gratuito <span class="jlv-badge jlv-badge--soft">Próximamente</span></span>}
         </div>
       </div>
