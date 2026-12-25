@@ -60,7 +60,7 @@ const hoyMadrid = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Euro
 
 const CANALES: Record<string, string> = {
   instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', linkedin: 'LinkedIn', facebook: 'Facebook', whatsapp: 'WhatsApp',
-  buscadores: 'Buscadores', ia: 'Asistentes de IA', correo: 'Correo', 'otras-webs': 'Otras webs', directo: 'Directo o sin identificar', 'sin-dato': 'Sin dato (medición antigua)',
+  buscadores: 'Buscadores', ia: 'Asistentes de IA', correo: 'Correo', 'otras-webs': 'Otras webs', directo: 'Directo o sin identificar', 'sin-dato': 'Origen no registrado (antes del 25 dic)',
 };
 const canal = (c: string) => CANALES[c] ?? c;
 const origenTexto = (o: string) => (o === '' ? 'Sin web de origen' : o.startsWith('app-') ? `App de ${canal(o.slice(4))}` : o);
