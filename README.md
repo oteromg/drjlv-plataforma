@@ -4,7 +4,7 @@ Monorepo de la web y la plataforma. Marca madre: **Dr. Juan Luis Vicente**. Rese
 
 ```
 apps/web                 Web pública (Astro, estática). Cloudflare Pages.
-apps/web/functions       API en Cloudflare Pages Functions: /api/lead, /api/contacto, /api/pv, /r/<slug>
+apps/web/functions       API en Cloudflare Pages Functions: /api/lead, /api/interes, /api/contacto, /api/pv, /api/panel/*, /r/<slug>
 supabase/migrations      Base de datos (contactos, consentimientos, enlaces, clics, test en esquema `salud`)
 packages/design-tokens   Sistema de diseño v2 "Clara": tokens.css, components.css, tokens.json
 scripts/check-design.mjs Control: rechaza colores, fuentes o clases fuera del sistema
@@ -39,6 +39,17 @@ npm run build      # control del sistema de diseño + build en apps/web/dist
 3. `/api/lead` registra contacto, interés y consentimiento con la versión exacta del texto aceptado. Si viene del test, recalcula la puntuación en el servidor y guarda las respuestas en `salud.test_submissions` solo con consentimiento explícito.
 4. La vista `atribucion_iniciativas` da clics y contactos por vídeo o bio.
 5. Derecho de supresión: `select borrar_contacto('email')` borra el contacto y sus respuestas del test.
+
+## Panel interno (`/panel`)
+
+Métricas del negocio para Miguel y el doctor: resumen, tráfico, enlaces, productos, tests y correo. No enseña correos, nombres ni respuestas del Test de Reserva.
+
+- **Dar acceso**, en el editor SQL de Supabase: `insert into panel_usuarios (email, nombre) values ('persona@correo.es', 'Nombre');`. Para quitarlo: `update panel_usuarios set activo = false where email = '…';`.
+- **Entrar**: con un código de un solo uso que llega por correo (Brevo, con `SENDER_EMAIL`). La sesión dura 30 días.
+- **Medición**: `/api/pv` suma contadores por día en `eventos_diarios`, sin cookies ni identificadores. No cuentan los bots, las vistas previas `*.pages.dev` ni los navegadores que han entrado en el panel.
+- **Canales**: se calculan al leer con la función `canal_de()`. Al crear un enlace en `links`, rellena también `red`.
+- **Objetivos**: `apps/web/src/data/objetivos.ts`.
+- **Despliegue**: aplicar primero la migración `20261224000001_panel_metricas.sql` y después publicar la web.
 
 ## Páginas
 

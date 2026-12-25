@@ -1,5 +1,5 @@
 // GET /r/<slug> · enlace corto con atribución. Registra el clic (sin IP) y lleva a la página con ?r=<slug>.
-import { type Env, slugOk, supabase, device } from '../_lib/util';
+import { type Env, slugOk, supabase, device, esBot } from '../_lib/util';
 
 export const onRequestGet = async ({ request, env, params, waitUntil }: { request: Request; env: Env; params: { slug: string }; waitUntil: (p: Promise<unknown>) => void }) => {
   const slug = slugOk(String(params.slug || '').toLowerCase());
@@ -15,9 +15,10 @@ export const onRequestGet = async ({ request, env, params, waitUntil }: { reques
     return Response.redirect(home.toString(), 302);
   }
   const cf = (request as unknown as { cf?: { country?: string } }).cf;
-  waitUntil(supabase(env, 'clicks', {
+  const ua = request.headers.get('user-agent') || '';
+  if (!esBot(ua)) waitUntil(supabase(env, 'clicks', {
     method: 'POST', headers: { prefer: 'return=minimal' },
-    body: JSON.stringify({ link_slug: slug, pais: cf?.country ?? null, referer: (request.headers.get('referer') || '').slice(0, 200) || null, dispositivo: device(request.headers.get('user-agent') || '') }),
+    body: JSON.stringify({ link_slug: slug, pais: cf?.country ?? null, referer: (request.headers.get('referer') || '').slice(0, 200) || null, dispositivo: device(ua) }),
   }).catch((e) => console.error(e)));
   const url = new URL(destino, request.url);
   url.searchParams.set('r', slug);

@@ -1,0 +1,99 @@
+---
+// Panel interno de métricas (24 dic 2026). La página no lleva ningún dato: los pide a /api/panel/* con la sesión abierta.
+// No usa Base.astro a propósito: sin menú público y sin contar sus propias visitas.
+import '@fontsource-variable/figtree';
+import '@drjlv/design-tokens/tokens.css';
+import '@drjlv/design-tokens/components.css';
+import '../styles/site.css';
+import '../styles/panel.css';
+import Logo from '../components/Logo.astro';
+import { guiaUci, guias, cursos, programaReserva, perfiles } from '../data/productos';
+import { preguntas } from '../data/test';
+import { casos } from '../data/test-emergencias';
+import { objetivos, decision, lanzamiento } from '../data/objetivos';
+
+const euros = (p?: string) => Number((p || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+const p1 = preguntas.filter((q) => q.parte === 1).length;
+const p2 = preguntas.filter((q) => q.parte === 2).length;
+const n2 = (n: number) => String(n).padStart(2, '0');
+const config = {
+  productos: [
+    { id: guiaUci.id, titulo: guiaUci.titulo, ruta: '/guia-uci', precio: euros(guiaUci.precio), preguntaPrecio: true },
+    ...guias.map((g) => ({ id: g.id, titulo: g.titulo, ruta: '/guias', precio: euros(g.precio), preguntaPrecio: g.estado === 'valoracion' })),
+    ...cursos.map((c) => ({ id: c.id, titulo: c.titulo, ruta: '/formacion', precio: euros(c.precio), preguntaPrecio: c.estado === 'valoracion' })),
+    { id: programaReserva.id, titulo: programaReserva.titulo, ruta: '', precio: 0, preguntaPrecio: false },
+    { id: 'club', titulo: 'Club', ruta: '/club', precio: 0, preguntaPrecio: false },
+  ],
+  perfiles: Object.fromEntries(perfiles.map((p) => [p.id, p.label])),
+  objetivos, decision, lanzamiento,
+  // Mismos pasos que src/pages/test.astro y src/pages/test-primeros-auxilios.astro.
+  tests: [
+    {
+      id: 'reserva', titulo: 'Test de Reserva', ruta: '/test',
+      pasos: [
+        ['test_inicio', 'reserva', 'Empiezan (pregunta 1)'],
+        ...Array.from({ length: p1 - 1 }, (_, i) => ['test_paso', `reserva-${n2(i + 2)}`, `Pregunta ${i + 2}`]),
+        ['test_paso', `reserva-${n2(p1 + 1)}`, 'Terminan las preguntas'],
+      ],
+      // Las pruebas son opcionales: van aparte para que no parezca que se pierde gente.
+      opcional: Array.from({ length: p2 }, (_, i) => ['test_paso', `reserva-${n2(p1 + 2 + i)}`, `Prueba física ${i + 1}`]),
+    },
+    {
+      id: 'emergencias', titulo: 'Test de emergencias', ruta: '/test-primeros-auxilios',
+      pasos: [
+        ['test_inicio', 'emergencias', 'Empiezan (caso 1)'],
+        ...Array.from({ length: casos.length - 1 }, (_, i) => ['test_paso', `emergencias-${n2(i + 2)}`, `Caso ${i + 2}`]),
+      ],
+      opcional: [],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es" data-theme="clara">
+<head>
+<meta charset="utf-8" />
+<title>Panel · Dr. Juan Luis Vicente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#FAFAF7" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header class="pn-top wrap">
+  <Logo variant="responsive" />
+  <div class="pn-top__user" id="pn-user" hidden><span id="pn-nombre"></span><button class="jlv-btn jlv-btn--ghost jlv-btn--sm" type="button" id="pn-salir">Salir</button></div>
+</header>
+
+<main class="wrap" id="contenido">
+  <section class="pn-login" id="pn-login" hidden>
+    <h1 class="h-l">Panel interno</h1>
+    <form class="jlv-panel pn-form" id="pn-form" novalidate>
+      <div class="jlv-field">
+        <label for="pn-email">Tu correo</label>
+        <input class="jlv-input" id="pn-email" type="email" autocomplete="email" inputmode="email" required />
+        <span class="jlv-field__hint" id="pn-hint">Te enviaré un código para entrar.</span>
+      </div>
+      <div class="jlv-field" id="pn-cod-f" hidden>
+        <label for="pn-codigo">Código de 8 cifras</label>
+        <input class="jlv-input jlv-num" id="pn-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="0000 0000" />
+      </div>
+      <p class="pn-err" id="pn-err" role="alert" hidden></p>
+      <button class="jlv-btn jlv-btn--primary" type="submit" id="pn-enviar">Enviarme el código</button>
+      <button class="jlv-btn jlv-btn--ghost" type="button" id="pn-otro" hidden>Pedir otro código</button>
+    </form>
+  </section>
+
+  <div id="pn-app" hidden>
+    <h1 class="sr">Panel de métricas</h1>
+    <nav class="pn-tabs" id="pn-tabs" aria-label="Vistas del panel"></nav>
+    <div class="pn-filtros" id="pn-filtros"></div>
+    <p class="pn-err" id="pn-aviso" role="alert" hidden></p>
+    <div class="pn-vista" id="pn-vista" aria-live="polite"></div>
+  </div>
+  <noscript><p>El panel necesita JavaScript.</p></noscript>
+</main>
+<script is:inline type="application/json" id="pn-config" set:html={JSON.stringify(config)}></script>
+<script>import '../scripts/panel.ts';</script>
+</body>
+</html>

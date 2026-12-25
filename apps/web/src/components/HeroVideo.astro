@@ -99,6 +99,7 @@ const srcset = (ext: string) => [480, 800, 1080].map((w) => `/img/dr-jlv-video-$
       // La imagen del reproductor se pide al abrir: un <video poster> la descargaría con la página.
       if (!full.poster) full.poster = full.dataset.poster || '';
       dlg.showModal();
+      window.__ev?.('video', 'presentacion');
       full.play().catch(() => {});
     };
     // Toda la imagen abre el vídeo; el botón es la vía de teclado y lector de pantalla (su clic sube hasta aquí).

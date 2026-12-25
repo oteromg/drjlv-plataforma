@@ -65,6 +65,24 @@ export async function brevo(env: Env, path: string, body: unknown) {
   try { return text ? JSON.parse(text) : null; } catch { return null; }
 }
 
+/** Bots y vistas previas de enlaces (WhatsApp, Telegram, Facebook…): no son personas. */
+export const esBot = (ua: string) => /bot|crawl|spider|preview|facebookexternalhit|whatsapp\/|headless/i.test(ua);
+
+/** De dónde viene la visita: web, app o utm_source. '' = directo; null = no se sabe. */
+export const origenOk = (v: unknown): string | null =>
+  typeof v === 'string' && /^[a-z0-9._-]{0,80}$/.test(v.toLowerCase()) ? v.toLowerCase().replace(/^www\./, '') : null;
+
+/** Anota qué origen trajo un alta (solo la primera vez). Si falla, el alta ya está guardada y no se pierde. */
+export async function origenAlta(env: Env, contactId: unknown, interes: string, v: unknown) {
+  const origen = origenOk(v);
+  if (origen === null || typeof contactId !== 'string') return;
+  try {
+    await supabase(env, `contact_interests?contact_id=eq.${encodeURIComponent(contactId)}&interes=eq.${encodeURIComponent(interes)}&origen=is.null`, {
+      method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ origen }),
+    });
+  } catch (e) { console.error(e); }
+}
+
 export const device = (ua: string) =>
   /ipad|tablet/i.test(ua) ? 'tableta' : /mobi|android|iphone/i.test(ua) ? 'movil' : ua ? 'escritorio' : 'otro';
 

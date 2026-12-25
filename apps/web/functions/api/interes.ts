@@ -1,7 +1,7 @@
 // POST /api/interes · validación de demanda.
 //   tipo 'producto'  → "Me interesa" en un producto (perfil y si le encaja el precio previsto). Implica aceptar emails sobre él.
 //   tipo 'propuesta' → "¿Qué te gustaría aprender?" (perfil y tema libre). Las novedades por email son opcionales.
-import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres } from '../_lib/util';
+import { type Env, json, clean, linkActivo, EMAIL_RE, sameOrigin, supabase, brevo, senalInteres, origenAlta } from '../_lib/util';
 import { CONSENTIMIENTOS } from '../../src/data/test';
 import { productoIds, perfiles, programaReserva } from '../../src/data/productos';
 
@@ -40,6 +40,7 @@ export const onRequestPost = async ({ request, env, waitUntil }: { request: Requ
         p_texto_marketing: marketing ? (producto === programaReserva.id ? CONSENTIMIENTOS.avisoReserva.version : CONSENTIMIENTOS.marketing.version) : null,
       }),
     });
+    await origenAlta(env, contactId, tipo === 'producto' ? producto : 'propuesta', b.o);
     await senalInteres(env, { contact_id: contactId, tipo, producto, perfil, precio, tema, novedades: marketing, ruta, link_slug: r });
   } catch (e) {
     console.error(e);

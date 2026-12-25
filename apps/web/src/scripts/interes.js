@@ -15,7 +15,7 @@
       var btn=f.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Enviando…';
       var done=function(){btn.hidden=true;var n=f.querySelector('.ifm__note');if(n)n.hidden=true;f.querySelector('[role=status]').hidden=false};
       var pr=f.querySelector('input[name=precio]:checked'),nov=f.querySelector('input[name=novedades]');
-      var data={tipo:f.dataset.tipo,producto:(f.producto&&f.producto.value)||'',perfil:(f.perfil&&f.perfil.value)||(f.querySelector('input[name=perfil]:checked')||{}).value||'',precio:pr?pr.value:'',tema:tema?temaTxt:'',novedades:!!(nov&&nov.checked),email:em.value.trim(),consentimiento:true,ruta:location.pathname,r:window.__r?window.__r():'',web:f.web.value};
+      var data={tipo:f.dataset.tipo,producto:(f.producto&&f.producto.value)||'',perfil:(f.perfil&&f.perfil.value)||(f.querySelector('input[name=perfil]:checked')||{}).value||'',precio:pr?pr.value:'',tema:tema?temaTxt:'',novedades:!!(nov&&nov.checked),email:em.value.trim(),consentimiento:true,ruta:location.pathname,r:window.__r?window.__r():'',o:window.__o?window.__o():'',web:f.web.value};
       var url=f.dataset.endpoint;
       if(!url){setTimeout(done,500);return}
       fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})

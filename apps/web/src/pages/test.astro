@@ -159,6 +159,8 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
     const h = cur?.querySelector<HTMLElement>('legend,h1,h2');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     if (n === RES) resultado();
+    // Solo se cuenta a qué paso llega la gente, nunca lo que responde.
+    if (n !== '0') window.__ev?.(n === RES ? 'test_fin' : n === '1' ? 'test_inicio' : 'test_paso', n === RES || n === '1' ? 'reserva' : `reserva-${n.padStart(2, '0')}`);
   };
 
   const resultado = () => {
@@ -229,10 +231,10 @@ const paso = (q: (typeof preguntas)[number]) => (q.parte === 1 ? p1.indexOf(q) +
     const reserva = (f.querySelector('#te-reserva') as HTMLInputElement).checked;
     const done = () => { btn.hidden = true; (f.querySelector('.lead__ok2') as HTMLElement).hidden = !reserva; (f.querySelector('.lead__ok') as HTMLElement).hidden = false; };
     if (!f.dataset.endpoint) { setTimeout(done, 500); return; }
-    const w = window as unknown as { __r?: () => string };
+    const w = window as unknown as { __r?: () => string; __o?: () => string };
     fetch(f.dataset.endpoint, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: (f.querySelector('#te-nombre') as HTMLInputElement).value, email: em.value.trim(), interes: 'test', consentimiento_salud: true, consentimiento: (f.querySelector('#te-lista') as HTMLInputElement).checked, lista_reserva: reserva, respuestas: respuestas(), ruta: location.pathname, r: w.__r ? w.__r() : '', web: (f.querySelector('#te-web') as HTMLInputElement).value }),
+      body: JSON.stringify({ nombre: (f.querySelector('#te-nombre') as HTMLInputElement).value, email: em.value.trim(), interes: 'test', consentimiento_salud: true, consentimiento: (f.querySelector('#te-lista') as HTMLInputElement).checked, lista_reserva: reserva, respuestas: respuestas(), ruta: location.pathname, r: w.__r ? w.__r() : '', o: w.__o ? w.__o() : '', web: (f.querySelector('#te-web') as HTMLInputElement).value }),
     })
       .then((r) => r.json().then((j) => { if (!r.ok) throw new Error(j.error || ''); done(); }))
       .catch((err) => { btn.disabled = false; btn.textContent = label; hint.textContent = 'Error: ' + (err?.message || 'no se ha podido enviar. Prueba de nuevo en un momento.'); fld.classList.add('jlv-field--error'); });
