@@ -280,7 +280,7 @@ const pinta: Record<Vista, (d: Datos) => Hijo[]> = {
   trafico(d) {
     const salidas = d.eventos.filter((e) => e.evento === 'salida' || e.evento === 'descarga' || e.evento === 'video');
     const ACC: Record<string, (o: string) => string> = { salida: (o) => `Salen a ${canal(o)}`, video: () => 'Ven el vídeo de presentación', descarga: (o) => `Descargan ${({ 'tu_reserva_fisica.pdf': 'la guía Tu reserva física', 'guia-uci-capitulo-1.pdf': 'el capítulo 1 de la Guía UCI', 'hoja-preguntas-parte-medico.pdf': 'la hoja de preguntas para el parte médico' } as Record<string, string>)[o] ?? o}` };
-    const DISP: Record<string, string> = { movil: 'Móvil', escritorio: 'Ordenador', tableta: 'Tableta', otro: 'Otro' };
+    const DISP: Record<string, string> = { '': 'Sin dato', movil: 'Móvil', escritorio: 'Ordenador', tableta: 'Tableta', otro: 'Otro' };
     const paises = new Intl.DisplayNames('es', { type: 'region', fallback: 'code' });
     const pais = (p: string) => { if (!p || p === 'XX') return 'Sin dato'; if (p === 'T1') return 'Red Tor'; try { return paises.of(p) ?? p; } catch { return p; } };
     const cab = ['Visitas', 'Páginas', 'Clics en Me interesa', 'Apuntados', 'Personas nuevas', 'Conversión'];
@@ -417,11 +417,11 @@ function pintar() {
   const avisos: Hijo[] = [];
   if (!d.medicion_desde || d.desde < d.medicion_desde) {
     avisos.push(h('p', { class: 'pn-nota' }, d.medicion_desde
-      ? `Las visitas, los canales y los clics se miden desde el ${fecha(d.medicion_desde, { day: 'numeric', month: 'long' })}. De antes solo hay páginas vistas, y muchas eran pruebas nuestras.`
-      : 'La medición nueva acaba de empezar: las visitas, los canales y los clics aparecerán con la próxima visita a la web.'));
+      ? `Las visitas, los canales y los clics se miden desde el ${fecha(d.medicion_desde, { day: 'numeric', month: 'long' })}. De antes solo constan las que llegaron desde otra web o red, además de las páginas vistas, y muchas eran pruebas nuestras.`
+      : 'La medición completa acaba de empezar y todavía no ha registrado ninguna visita. De antes solo constan las que llegaron desde otra web o red, además de las páginas vistas.'));
   }
   if (v === 'correo' && !correo) void cargarCorreo();
-  $('pn-vista').replaceChildren(...([...pinta[v](d), ...avisos].filter(Boolean) as Node[]));
+  $('pn-vista').replaceChildren(...([...avisos, ...pinta[v](d)].filter(Boolean) as Node[]));
 }
 addEventListener('hashchange', () => { if (datos) { pintar(); scrollTo(0, 0); } });
 let ancho = innerWidth;
