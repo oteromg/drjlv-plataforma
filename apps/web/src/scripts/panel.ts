@@ -25,7 +25,7 @@ type Datos = {
   mensajes: { motivo: string; n: number }[];
   acumulado: { personas: number; productos: Record<string, { altas: number; compraria: number }> };
 };
-type Correo = { configurado: boolean; confirmados: number; bajas: number; cartas: { asunto: string; fecha: string | null; entregados: number; abiertos: number; clics: number; bajas: number }[] };
+type Correo = { configurado: boolean; avisos: string[]; confirmados: number | null; bajas: number | null; cartas: { asunto: string; fecha: string | null; entregados: number; abiertos: number; clics: number; bajas: number }[] | null };
 
 const cfg: Config = JSON.parse(document.getElementById('pn-config')!.textContent!);
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -367,13 +367,15 @@ const pinta: Record<Vista, (d: Datos) => Hijo[]> = {
     const msj = tarjeta('Mensajes de empresas y prensa', 'En el periodo elegido. Los mensajes llegan al correo.', barras(d.mensajes.map((m) => ({ t: m.motivo, n: m.n })), 'Ningún mensaje en este periodo.'));
     if ('error' in correo) return [h('p', { class: 'pn-err' }, correo.error), h('div', { class: 'pn-2' }, otras, msj)];
     if (!correo.configurado) return [vacio('Brevo no está conectado en Cloudflare.'), h('div', { class: 'pn-2' }, otras, msj)];
+    const valor = (n: number | null) => (n === null ? '—' : num(n));
     return [
+      ...correo.avisos.map((a) => h('p', { class: 'pn-err' }, a)),
       h('div', { class: 'pn-kpis' },
-        kpi('En la lista ahora', num(correo.confirmados), h('span', { class: 'pn-kpi__d' }, 'Han confirmado desde su correo')),
+        kpi('En la lista ahora', valor(correo.confirmados), h('span', { class: 'pn-kpi__d' }, 'Han confirmado desde su correo')),
         kpi('Han dejado su correo', num(d.acumulado.personas), h('span', { class: 'pn-kpi__d' }, 'Desde el principio, confirmados o no')),
-        kpi('Bajas de la lista', num(correo.bajas), h('span', { class: 'pn-kpi__d' }, 'Desde el principio'))),
+        kpi('Bajas de la lista', valor(correo.bajas), h('span', { class: 'pn-kpi__d' }, 'Desde el principio'))),
       tarjeta('Cartas enviadas', 'Las 20 últimas. Apple abre correos por su cuenta, así que fíate más de los clics que de las aperturas.',
-        tabla(['Asunto', 'Enviada', 'Entregados', 'Abren', 'Hacen clic', 'Bajas'], correo.cartas.map((c) => [{ c: 'txt', v: c.asunto }, c.fecha ? momento(c.fecha) : '—', num(c.entregados), `${num(c.abiertos)} · ${pct(c.abiertos, c.entregados)}`, `${num(c.clics)} · ${pct(c.clics, c.entregados)}`, num(c.bajas)]), 'Todavía no se ha enviado ninguna carta.', [1])),
+        !correo.cartas ? vacio('No se han podido leer.') : tabla(['Asunto', 'Enviada', 'Entregados', 'Abren', 'Hacen clic', 'Bajas'], correo.cartas.map((c) => [{ c: 'txt', v: c.asunto }, c.fecha ? momento(c.fecha) : '—', num(c.entregados), `${num(c.abiertos)} · ${pct(c.abiertos, c.entregados)}`, `${num(c.clics)} · ${pct(c.clics, c.entregados)}`, num(c.bajas)]), 'Todavía no se ha enviado ninguna carta.', [1])),
       h('div', { class: 'pn-2' }, otras, msj),
     ];
   },
