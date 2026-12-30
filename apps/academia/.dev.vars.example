@@ -1,0 +1,6 @@
+# Copia a .dev.vars para probar en local. En Cloudflare Pages van como variables cifradas del proyecto de la academia.
+SUPABASE_URL=https://<ref>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=
+BREVO_API_KEY=
+SENDER_EMAIL=info@<dominio>
+VDOCIPHER_API_SECRET=

@@ -1,0 +1,36 @@
+---
+import '@fontsource-variable/figtree';
+import '@drjlv/design-tokens/tokens.css';
+import '@drjlv/design-tokens/components.css';
+import '../styles/academia.css';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+// El HTML es solo el marco: ningún curso, título ni enlace viaja aquí. Todo llega de /api con la sesión abierta.
+const require = createRequire(import.meta.url);
+const iconos = ['house', 'book-open', 'file-text', 'user-round', 'play', 'check', 'chevron-left', 'chevron-right', 'arrow-right', 'download', 'smartphone', 'log-out', 'plus', 'monitor-play'];
+const sprite = iconos.map((n) => {
+  const s = readFileSync(require.resolve(`lucide-static/icons/${n}.svg`), 'utf8');
+  return `<symbol id="i-${n}" viewBox="0 0 24 24">${s.slice(s.indexOf('>', s.indexOf('<svg')) + 1, s.lastIndexOf('</svg>'))}</symbol>`;
+}).join('');
+---
+<!doctype html>
+<html lang="es" data-theme="clara">
+<head>
+<meta charset="utf-8" />
+<title>Academia · Dr. Juan Luis Vicente</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Tus cursos y guías del Dr. Juan Luis Vicente." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#FAFAF7" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
+</head>
+<body>
+<svg hidden><defs set:html={sprite} /></svg>
+<div id="app"><p class="cargando">Abriendo la academia…</p></div>
+<noscript><p class="cargando">Para ver la academia, activa JavaScript en tu navegador.</p></noscript>
+<script>import '../scripts/app';</script>
+</body>
+</html>

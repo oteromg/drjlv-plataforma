@@ -1,0 +1,20 @@
+{
+  "name": "@drjlv/academia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "tsc -p functions"
+  },
+  "dependencies": {
+    "@drjlv/design-tokens": "1.0.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "astro": "^7.4.13",
+    "lucide-static": "^1.83.0",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

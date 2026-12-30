@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run check:design && npm run build -w apps/web",
-    "check:design": "node scripts/check-design.mjs"
+    "check:design": "node scripts/check-design.mjs",
+    "build:academia": "npm run check:design && npm run check -w apps/academia && npm run build -w apps/academia",
+    "test:academia": "bash scripts/test-academia.sh",
+    "dev:academia": "npm run dev -w apps/academia"
   }
 }
