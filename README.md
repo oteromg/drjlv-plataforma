@@ -5,6 +5,7 @@ Monorepo de la web y la plataforma. Marca madre: **Dr. Juan Luis Vicente**. Rese
 ```
 apps/web                 Web pública (Astro, estática). Cloudflare Pages.
 apps/web/functions       API en Cloudflare Pages Functions: /api/lead, /api/interes, /api/contacto, /api/pv, /api/panel/*, /r/<slug>
+apps/academia            Academia de cursos de pago (Astro + Pages Functions). Otro proyecto de Cloudflare Pages.
 supabase/migrations      Base de datos (contactos, consentimientos, enlaces, clics, test en esquema `salud`)
 packages/design-tokens   Sistema de diseño v2 "Clara": tokens.css, components.css, tokens.json
 scripts/check-design.mjs Control: rechaza colores, fuentes o clases fuera del sistema
@@ -50,6 +51,25 @@ Métricas del negocio para Miguel y el doctor: resumen, tráfico, enlaces, produ
 - **Canales**: se calculan al leer con la función `canal_de()`. Al crear un enlace en `links`, rellena también `red`.
 - **Objetivos**: `apps/web/src/data/objetivos.ts`.
 - **Despliegue**: aplicar primero la migración `20261224000001_panel_metricas.sql` y después publicar la web.
+
+## Academia (`apps/academia`)
+
+Cursos de pago en `academia.drjuanluisvicente.com`. El HTML es solo el marco: cursos, textos, vídeos y PDF llegan de `/api/*` con la sesión abierta.
+
+- **Permisos**: las tablas viven en el esquema `academia`, que la API de Supabase no expone. El servidor llama a las funciones `public.academia_*` y cada una comprueba la compra dentro de la base de datos.
+- **Entrada**: código de 6 cifras por correo (10 minutos, 5 intentos). Hasta 3 dispositivos: el cuarto cierra el que lleva más tiempo sin usarse.
+- **Vídeo**: VdoCipher, con cifrado DRM y el nombre del alumno encima. Cada permiso vale para una reproducción y caduca en 5 minutos. Un solo vídeo a la vez por persona.
+- **PDF**: los originales están en el almacén privado `academia` y nunca se entregan. Cada alumno recibe una copia con su nombre y su pedido en todas las páginas.
+- **Dar acceso a mano**, en el editor SQL de Supabase: `select academia_dar_acceso('persona@correo.es', 'Nombre Apellido', 'guia-uci');`
+- **Retirar una compra**: `update academia.pedidos set estado = 'devuelto' where numero = 2001;`
+- **Probar los permisos**: `npm run test:academia`, con un PostgreSQL vacío y las variables `PGHOST`, `PGUSER`…
+
+Despliegue: aplicar `supabase/migrations/20261230000001_academia.sql` y crear otro proyecto de Cloudflare Pages:
+- Directorio raíz: `apps/academia`. Salida: `dist`.
+- Comando de build: `npm --prefix ../.. ci && npm --prefix ../.. run build:academia`
+- Variables cifradas: las de `apps/academia/.dev.vars.example`.
+- Límite de peticiones del WAF solo en `/api/acceso`: el vídeo avisa cada 15 segundos y un límite general lo cortaría.
+- Firmar un PDF supera los 10 ms de CPU del plan gratuito de Workers: hace falta el de pago.
 
 ## Páginas
 

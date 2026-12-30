@@ -6,6 +6,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: prueba }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,3 +21,8 @@ jobs:
         run: npm run check:design
       - name: Build
         run: npm run build -w apps/web
+      - name: Build de la academia
+        run: npm run build:academia
+      - name: Permisos de la academia
+        run: npm run test:academia
+        env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: prueba }
